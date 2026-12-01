@@ -25,10 +25,18 @@ import type {
 export const MOCK_STORAGE_KEY = 'fae_dev_mock_store_v1'
 
 export const isMockDataEnabled = (): boolean => {
-  if (import.meta.env.VITE_APP_ENV === 'production') {
+  if (import.meta.env.VITE_ENABLE_MOCK_DATA === 'false') {
     return false
   }
-  return import.meta.env.VITE_ENABLE_MOCK_DATA === 'true'
+  if (import.meta.env.VITE_ENABLE_MOCK_DATA === 'true') {
+    return true
+  }
+  // In unit tests, require explicit opt-in via VITE_ENABLE_MOCK_DATA=true
+  if (import.meta.env.MODE === 'test') {
+    return false
+  }
+  // In browser/deployed builds without a configured backend API origin, enable demo mock data
+  return !import.meta.env.VITE_API_BASE_URL
 }
 
 export interface MockStoreState {

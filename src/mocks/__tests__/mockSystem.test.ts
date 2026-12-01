@@ -19,14 +19,18 @@ describe('Centralized Temporary Mock Data System', () => {
     vi.unstubAllEnvs()
   })
 
-  it('is disabled by default and in production builds', () => {
+  it('is disabled when VITE_ENABLE_MOCK_DATA=false or when a live VITE_API_BASE_URL is configured', () => {
+    vi.stubEnv('MODE', 'production')
     vi.stubEnv('VITE_ENABLE_MOCK_DATA', 'false')
     expect(isMockDataEnabled()).toBe(false)
     expect(() => getMockStore()).toThrow()
 
-    vi.stubEnv('VITE_ENABLE_MOCK_DATA', 'true')
-    vi.stubEnv('VITE_APP_ENV', 'production')
+    vi.stubEnv('VITE_ENABLE_MOCK_DATA', '')
+    vi.stubEnv('VITE_API_BASE_URL', 'https://api.finauditease.ng')
     expect(isMockDataEnabled()).toBe(false)
+
+    vi.stubEnv('VITE_API_BASE_URL', '')
+    expect(isMockDataEnabled()).toBe(true)
   })
 
   it('populates all application services when VITE_ENABLE_MOCK_DATA=true in non-production', async () => {
