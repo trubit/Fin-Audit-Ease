@@ -105,14 +105,14 @@
   --color-info-100: #E0F2FE;
   --color-info-50:  #F0F9FF;
 
-  /* Official Global Typography (Times New Roman Mandatory Implementation) */
-  --font-serif: "Times New Roman", Times, serif;
-  --font-display: "Times New Roman", Times, serif;
-  --font-heading: "Times New Roman", Times, serif;
-  --font-body: "Times New Roman", Times, serif;
-  --font-family-display: "Times New Roman", Times, serif;
-  --font-family-sans: "Times New Roman", Times, serif;
-  --font-family-serif: "Times New Roman", Times, serif;
+  /* Official Global Typography (Poppins Mandatory Implementation) */
+  --font-serif: "Poppins", sans-serif;
+  --font-display: "Poppins", sans-serif;
+  --font-heading: "Poppins", sans-serif;
+  --font-body: "Poppins", sans-serif;
+  --font-family-display: "Poppins", sans-serif;
+  --font-family-sans: "Poppins", sans-serif;
+  --font-family-serif: "Poppins", sans-serif;
   --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
 
   /* Font Scale — Enhanced Legibility for Clients & Users */

@@ -24,6 +24,7 @@ import { useUIStore } from '@/store/uiStore'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import { useAdminAuth } from '@/features/admin-auth/hooks/useAdminAuth'
 import { formatUserRole } from '@/features/auth/utils/roleUtils'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import './AdminSidebar.css'
 
 interface AdminNavItem {
@@ -208,27 +209,32 @@ export const AdminSidebar: React.FC = () => {
       >
         <div className="admin-sidebar-content">
           {/* Admin Role Orientation Card */}
-          {activeUser && (
-            <div
-              className="admin-sidebar-role-card"
-              title={`${formatUserRole(activeUser.role, t)} • ${activeUser.organizationName || activeUser.fullName}`}
-            >
-              <div className="admin-sidebar-role-icon" aria-hidden="true">
-                <ShieldCheck size={18} />
+          {activeUser && (() => {
+            const localizedOrg = activeUser.organizationName
+              ? localizeRecordText(t, 'organizations', activeUser.organizationName, activeUser.organizationName)
+              : 'Sabi Africa Innovations Limited'
+            return (
+              <div
+                className="admin-sidebar-role-card"
+                title={`${formatUserRole(activeUser.role, t)} | ${localizedOrg}`}
+              >
+                <div className="admin-sidebar-role-icon" aria-hidden="true">
+                  <ShieldCheck size={18} />
+                </div>
+                <div className="admin-sidebar-role-meta">
+                  <span className="admin-sidebar-role-label">
+                    {formatUserRole(activeUser.role, t)}
+                  </span>
+                  <span
+                    className="admin-sidebar-role-org"
+                    title={localizedOrg}
+                  >
+                    {localizedOrg}
+                  </span>
+                </div>
               </div>
-              <div className="admin-sidebar-role-meta">
-                <span className="admin-sidebar-role-label">
-                  {formatUserRole(activeUser.role, t)}
-                </span>
-                <span
-                  className="admin-sidebar-role-org"
-                  title={activeUser.organizationName || 'Sabi Africa Innovations Limited'}
-                >
-                  {activeUser.organizationName || 'Sabi Africa Innovations Limited'}
-                </span>
-              </div>
-            </div>
-          )}
+            )
+          })()}
 
           {/* Nav Groups */}
           <nav aria-label="Administrator Links" style={{ display: 'flex', flexDirection: 'column', flex: 1 }}>

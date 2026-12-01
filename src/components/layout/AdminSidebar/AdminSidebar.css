@@ -14,7 +14,7 @@
   transition: width var(--transition-normal, 200ms ease), min-width var(--transition-normal, 200ms ease);
   z-index: 40;
   user-select: none;
-  font-family: var(--font-body, "Times New Roman", Times, serif);
+  font-family: var(--font-body, "Poppins", sans-serif);
 }
 
 .admin-sidebar.is-collapsed {

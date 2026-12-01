@@ -2,7 +2,7 @@
 @import './reset.css';
 @import './typography.css';
 
-/* FinAuditEase Official Font: Times New Roman Enforced Globally */
+/* FinAuditEase Official Font: Poppins Enforced Globally */
 *, *::before, *::after {
   font-family: inherit;
 }
@@ -16,7 +16,7 @@ button,
 select,
 textarea,
 optgroup {
-  font-family: var(--font-body, "Times New Roman", Times, serif);
+  font-family: var(--font-body, "Poppins", sans-serif);
 }
 
 /* Smooth in-page scrolling with sticky header clearance */
@@ -325,6 +325,23 @@ section[id] {
   border-radius: var(--radius-lg);
   padding: var(--spacing-6);
   box-shadow: var(--shadow-xs);
+  transition: box-shadow var(--transition-base), border-color var(--transition-base);
+}
+
+/* Modal & Dialog Subtle Appearance */
+@keyframes modalFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+[role="dialog"] {
+  animation: modalFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 /* Input Foundation */
@@ -365,35 +382,43 @@ section[id] {
   display: inline-flex;
   align-items: center;
   gap: var(--spacing-1);
-  padding: 0.125rem 0.5rem;
+  padding: 0.25rem 0.5625rem;
   font-size: var(--font-size-xs);
-  font-weight: 500;
-  border-radius: var(--radius-full);
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  border-radius: var(--radius-sm, 6px);
+  border: 1px solid transparent;
 }
 
 .badge-neutral {
   background-color: var(--color-slate-100);
   color: var(--color-slate-700);
+  border-color: var(--color-slate-200);
 }
 
 .badge-success {
   background-color: var(--color-success-100);
   color: var(--color-success-700);
+  border-color: rgba(4, 120, 87, 0.2);
 }
 
 .badge-warning {
   background-color: var(--color-warning-100);
   color: var(--color-warning-700);
+  border-color: rgba(180, 83, 9, 0.2);
 }
 
 .badge-danger {
   background-color: var(--color-danger-100);
   color: var(--color-danger-700);
+  border-color: rgba(185, 28, 28, 0.2);
 }
 
 .badge-info {
   background-color: var(--color-info-100);
   color: var(--color-info-700);
+  border-color: rgba(2, 132, 199, 0.2);
 }
 
 /* Table Foundation */
@@ -407,6 +432,7 @@ section[id] {
 
 .table {
   width: 100%;
+  min-width: 48rem;
   text-align: left;
   font-family: var(--font-body);
   font-size: var(--font-size-sm);
@@ -419,12 +445,22 @@ section[id] {
   font-weight: 600;
   color: var(--text-muted);
   border-bottom: 1px solid var(--border-subtle);
+  white-space: nowrap;
 }
 
 .table td {
   padding: var(--spacing-4);
   border-bottom: 1px solid var(--border-subtle);
   color: var(--text-main);
+  vertical-align: top;
+  line-height: 1.5;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+
+.table th:first-child,
+.table td:first-child {
+  min-width: 14rem;
 }
 
 .table tr:last-child td {

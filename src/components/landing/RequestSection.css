@@ -44,7 +44,7 @@
   background-color: var(--brand-green-50, #f0fdf4);
   border: 1px solid var(--brand-green-200, #a7f3d0);
   padding: 0.25rem 0.6rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-sm, 6px);
 }
 
 .request-card-priority-badge {

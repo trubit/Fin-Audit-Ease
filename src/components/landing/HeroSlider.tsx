@@ -147,7 +147,6 @@ export const HeroSlider: React.FC = () => {
         {/* Left Side: Editorial Story Typography */}
         <div className="hero-slider-content" aria-live="polite">
           <div className="hero-slider-badge">
-            <span className="hero-slider-badge-dot" />
             <span>{t(activeSlide.tagKey)}</span>
           </div>
 

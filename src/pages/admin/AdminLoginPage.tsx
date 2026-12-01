@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next'
 import { useAdminAuth } from '@/features/admin-auth/hooks/useAdminAuth'
 import { PasswordInput } from '@/features/auth/components/PasswordInput/PasswordInput'
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher/LanguageSwitcher'
+import { BrandHierarchyLockup } from '@/components/common/BrandHierarchyLockup/BrandHierarchyLockup'
 import { AppApiError } from '@/services/api/apiErrors'
 import { isDevAuthEnabled } from '@/features/dev-auth/utils/isDevAuthEnabled'
 import { devAuthService } from '@/features/dev-auth/services/devAuthService'
@@ -117,7 +118,7 @@ export const AdminLoginPage: React.FC = () => {
             aria-label="FinAuditEase | Powered by Sabi Africa Innovations Limited"
           >
             <img
-              src="/images/sabi-africa-logo.jpg"
+              src="/images/sabi-africa-logo.png"
               alt="Sabi Africa Innovations Limited Logo"
               className="admin-auth-header-logo"
               width="38"
@@ -144,6 +145,8 @@ export const AdminLoginPage: React.FC = () => {
         aria-label="FinAuditEase Administration Platform Authentication"
       >
         <div className="admin-login-card-container">
+          <BrandHierarchyLockup linkTo="" />
+
           {/* Eyebrow Security Pill */}
           <div className="admin-login-eyebrow-wrapper">
             <span className="admin-login-eyebrow">

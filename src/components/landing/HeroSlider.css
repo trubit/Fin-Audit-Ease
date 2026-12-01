@@ -59,7 +59,7 @@
 }
 
 .hero-slider-title {
-  font-family: var(--font-serif, "Times New Roman", Times, serif);
+  font-family: var(--font-display, "Poppins", sans-serif);
   font-weight: 400;
   font-size: clamp(2rem, 3.2vw, 2.75rem);
   line-height: 1.18;

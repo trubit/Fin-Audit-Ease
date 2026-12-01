@@ -18,7 +18,7 @@ const AdminRouteSuspenseFallback: React.FC = () => (
       justifyContent: 'center',
       gap: '1rem',
       color: 'var(--color-neutral-600, #4b5563)',
-      fontFamily: 'var(--font-body, "Times New Roman", Times, serif)',
+      fontFamily: 'var(--font-body, "Poppins", sans-serif)',
     }}
   >
     <div

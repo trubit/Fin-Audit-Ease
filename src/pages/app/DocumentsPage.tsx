@@ -22,6 +22,35 @@ import './DocumentsPage.css'
 
 const DOCUMENTS_PAGE_SIZE = 10
 
+function formatDocumentClassification(
+  classification: string,
+  t: (key: string, defaultValue: string) => string
+): string {
+  switch (classification) {
+    case 'BANK_STATEMENT':
+      return t('documents.classBankStatement', 'Bank Statement')
+    case 'TRIAL_BALANCE':
+      return t('documents.classTrialBalance', 'Trial Balance')
+    case 'GENERAL_LEDGER':
+      return t('documents.classGeneralLedger', 'General Ledger')
+    case 'INVOICE':
+      return t('documents.classInvoice', 'Invoice')
+    case 'CONTRACT':
+      return t('documents.classContract', 'Contract')
+    case 'TAX_RETURN':
+      return t('documents.classTaxReturn', 'Tax Return')
+    case 'RECONCILIATION_SCHEDULE':
+      return t('documents.classReconciliation', 'Reconciliation Schedule')
+    case 'OTHER':
+      return t('documents.classOther', 'Other')
+    default:
+      return classification
+        .replace(/_/g, ' ')
+        .toLowerCase()
+        .replace(/\b\w/g, (ch) => ch.toUpperCase())
+  }
+}
+
 export const DocumentsPage: React.FC = () => {
   const { t } = useTranslation()
   const { showToast } = useToast()
@@ -467,52 +496,53 @@ export const DocumentsPage: React.FC = () => {
                             )}
                           </div>
                         </td>
-                        <td style={{ padding: 'var(--spacing-3) var(--spacing-4)' }}>
+                        <td style={{ padding: 'var(--spacing-3) var(--spacing-4)', whiteSpace: 'nowrap' }}>
                           {doc.forwardedFrom === 'AUDIT_APPROVAL' ? (
                             <span
                               className="badge badge-success"
-                              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}
                               title={doc.reviewNotes || 'Approved by statutory auditor'}
                             >
-                              <ShieldCheck size={12} aria-hidden="true" />
+                              <ShieldCheck size={12} style={{ flexShrink: 0 }} aria-hidden="true" />
                               <span>{t('documents.sourceAuditorApproved', 'Auditor Approved')}</span>
                             </span>
                           ) : doc.forwardedFrom === 'SUPERVISOR_APPROVAL' ? (
                             <span
                               className="badge badge-info"
-                              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}
                               title={doc.reviewNotes || 'Approved by accounting supervisor'}
                             >
-                              <CheckCircle2 size={12} aria-hidden="true" />
+                              <CheckCircle2 size={12} style={{ flexShrink: 0 }} aria-hidden="true" />
                               <span>{t('documents.sourceSupervisorApproved', 'Supervisor Approved')}</span>
                             </span>
                           ) : (
-                            <span className="badge badge-neutral">
+                            <span className="badge badge-neutral" style={{ whiteSpace: 'nowrap' }}>
                               {t('documents.sourceExternal', 'External Schedule')}
                             </span>
                           )}
                         </td>
-                        <td style={{ padding: 'var(--spacing-3) var(--spacing-4)' }}>
-                          <Badge variant="neutral">{doc.classification}</Badge>
+                        <td style={{ padding: 'var(--spacing-3) var(--spacing-4)', whiteSpace: 'nowrap' }}>
+                          <Badge variant="neutral">{formatDocumentClassification(doc.classification, t)}</Badge>
                         </td>
-                        <td style={{ padding: 'var(--spacing-3) var(--spacing-4)', color: 'var(--text-muted)' }}>
+                        <td style={{ padding: 'var(--spacing-3) var(--spacing-4)', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                           {formatBytes(doc.fileSizeBytes)}
                         </td>
-                        <td style={{ padding: 'var(--spacing-3) var(--spacing-4)', color: 'var(--text-muted)' }}>
+                        <td style={{ padding: 'var(--spacing-3) var(--spacing-4)', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                           {doc.uploadedByUserName}
                         </td>
-                        <td style={{ padding: 'var(--spacing-3) var(--spacing-4)', color: 'var(--text-muted)' }}>
+                        <td style={{ padding: 'var(--spacing-3) var(--spacing-4)', color: 'var(--text-muted)', whiteSpace: 'nowrap' }}>
                           {formatDate(doc.createdAt)}
                         </td>
-                        <td style={{ padding: 'var(--spacing-3) var(--spacing-4)' }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
+                        <td style={{ padding: 'var(--spacing-3) var(--spacing-4)', whiteSpace: 'nowrap' }}>
+                          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)', flexWrap: 'nowrap' }}>
                             <button
                               type="button"
                               className="btn btn-outline btn-sm"
                               onClick={() => setPreviewDoc(doc)}
                               aria-label={`Preview ${doc.originalFileName || doc.fileName}`}
+                              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}
                             >
-                              <Eye size={14} aria-hidden="true" />
+                              <Eye size={14} style={{ flexShrink: 0 }} aria-hidden="true" />
                               <span>{t('common.preview', 'Preview')}</span>
                             </button>
                             <button
@@ -520,9 +550,9 @@ export const DocumentsPage: React.FC = () => {
                               className="btn btn-outline btn-sm"
                               onClick={() => setForwardDoc(doc)}
                               title="Forward document to Month-End, Pre-Audit, or Audit Request"
-                              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}
                             >
-                              <Send size={13} aria-hidden="true" />
+                              <Send size={13} style={{ flexShrink: 0 }} aria-hidden="true" />
                               <span>{t('common.forward', 'Forward')}</span>
                             </button>
                             <button
@@ -530,8 +560,9 @@ export const DocumentsPage: React.FC = () => {
                               className="btn btn-outline btn-sm"
                               onClick={() => void handleDownload(doc.id, doc.originalFileName || doc.fileName)}
                               aria-label={`${t('documents.download')} ${doc.originalFileName || doc.fileName}`}
+                              style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', whiteSpace: 'nowrap' }}
                             >
-                              <Download size={14} aria-hidden="true" />
+                              <Download size={14} style={{ flexShrink: 0 }} aria-hidden="true" />
                               <span>{t('documents.download')}</span>
                             </button>
                           </div>
@@ -548,7 +579,7 @@ export const DocumentsPage: React.FC = () => {
                   <div key={doc.id} className="document-mobile-card">
                     <div className="document-mobile-header">
                       <h3 className="document-mobile-title">{doc.originalFileName || doc.fileName}</h3>
-                      <Badge variant="neutral">{doc.classification}</Badge>
+                      <Badge variant="neutral">{formatDocumentClassification(doc.classification, t)}</Badge>
                     </div>
 
                     <div className="document-mobile-meta">

@@ -21,6 +21,7 @@ import { StatusBadge } from '@/components/common/StatusBadge/StatusBadge'
 import { AttentionCard } from '@/components/common/AttentionCard/AttentionCard'
 import { Pagination } from '@/components/common/Pagination'
 import { formatDate, getDeadlineInfo } from '@/utils/dateUtils'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import { useReviews } from '@/features/review'
 import type { ReviewStatus, ReviewItem } from '@/features/review'
 import './ReviewPage.css'
@@ -316,185 +317,102 @@ export const ReviewPage: React.FC = () => {
         />
       )}
 
-      {/* Review Queue: Desktop Table & Mobile Cards */}
+      {/* Review Queue: Responsive Enterprise Card Grid */}
       {!isLoading && !isError && filteredItems.length > 0 && (
         <>
-          {/* Desktop Table View */}
-          <div className="review-table-desktop">
-            <div style={{ overflowX: 'auto' }}>
-              <table className="checklist-table" aria-label={t('review.title', 'Auditor Review Workspace')}>
-                <thead>
-                  <tr>
-                    <th style={{ width: '30%' }}>{t('review.itemTitle', 'Submission Title')}</th>
-                    <th>{t('review.engagement', 'Engagement / Entity')}</th>
-                    <th>{t('review.status', 'Status')}</th>
-                    <th>{t('review.assignedAccountingTeamMember', 'Assignee')}</th>
-                    <th>{t('review.submissionDate', 'Submitted')}</th>
-                    <th>{t('review.dueDate', 'Due Date')}</th>
-                    <th>{t('review.feedbackNotes', 'Notes')}</th>
-                    <th style={{ textAlign: 'right' }}>{t('common.actions', 'Actions')}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {pagedItems.map((item) => {
-                    const deadlineInfo = getDeadlineInfo(item.dueDate)
-                    const isOverdue = item.dueDate && deadlineInfo.status === 'overdue' && item.status !== 'APPROVED'
-
-                    return (
-                      <tr key={item.id}>
-                        <td>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)' }}>
-                            <p style={{ fontWeight: 600, color: 'var(--color-slate-900)', margin: 0 }}>
-                              {item.title}
-                            </p>
-                            {item.priority && <StatusBadge status={item.priority} size="sm" />}
-                          </div>
-                          {item.referenceCode && (
-                            <span
-                              style={{
-                                fontFamily: 'monospace',
-                                fontSize: '11px',
-                                color: 'var(--text-muted)',
-                                marginTop: '2px',
-                                display: 'inline-block',
-                              }}
-                            >
-                              {item.referenceCode}
-                            </span>
-                          )}
-                        </td>
-                        <td>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--font-size-xs)' }}>
-                            <Building size={13} style={{ color: 'var(--color-slate-400)' }} aria-hidden="true" />
-                            <span style={{ fontWeight: 500, color: 'var(--color-slate-800)' }}>
-                              {item.engagementName || item.engagementId}
-                            </span>
-                          </div>
-                        </td>
-                        <td>
-                          <StatusBadge status={item.status} size="sm" />
-                        </td>
-                        <td>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: 'var(--font-size-xs)', color: 'var(--color-slate-700)' }}>
-                            <User size={13} style={{ color: 'var(--color-slate-400)' }} aria-hidden="true" />
-                            {item.assignedAccountingTeamMember || item.submittedByUserName}
-                          </span>
-                        </td>
-                        <td>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: 'var(--font-size-xs)' }}>
-                            <Calendar size={13} aria-hidden="true" style={{ color: 'var(--color-slate-400)' }} />
-                            {formatDate(item.submissionDate)}
-                          </span>
-                        </td>
-                        <td>
-                          {item.dueDate ? (
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--font-size-xs)' }}>
-                              <Clock
-                                size={12}
-                                aria-hidden="true"
-                                style={{
-                                  color: isOverdue ? 'var(--color-rose-600)' : 'var(--text-muted)',
-                                }}
-                              />
-                              <span style={{ color: isOverdue ? 'var(--color-rose-700)' : 'var(--color-slate-700)', fontWeight: isOverdue ? 600 : 400 }}>
-                                {formatDate(item.dueDate)}
-                              </span>
-                            </div>
-                          ) : (
-                            <span style={{ color: 'var(--text-muted)', fontSize: 'var(--font-size-xs)' }}>-</span>
-                          )}
-                        </td>
-                        <td>
-                          <span style={{ display: 'inline-flex', alignItems: 'center', gap: '4px', fontSize: 'var(--font-size-xs)' }}>
-                            <MessageSquare size={13} aria-hidden="true" style={{ color: 'var(--color-slate-400)' }} />
-                            {item.feedbackNotes.length}
-                          </span>
-                        </td>
-                        <td style={{ textAlign: 'right' }}>
-                          <Link
-                            to={`/review/${item.id}`}
-                            className="btn btn-outline btn-md"
-                            style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}
-                          >
-                            <span>{t('review.inspect', 'Inspect Evidence')}</span>
-                            <ArrowRight size={14} aria-hidden="true" />
-                          </Link>
-                        </td>
-                      </tr>
-                    )
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          {/* Mobile Stacked Card View (Section 39) */}
-          <div className="review-cards-mobile" aria-label="Review Queue Mobile View">
+          <div className="review-cards-grid" aria-label={t('review.title', 'Auditor Review Workspace')}>
             {pagedItems.map((item) => {
               const deadlineInfo = getDeadlineInfo(item.dueDate)
-              const isOverdue = item.dueDate && deadlineInfo.status === 'overdue' && item.status !== 'APPROVED'
+              const isOverdue = Boolean(
+                item.dueDate && deadlineInfo.status === 'overdue' && item.status !== 'APPROVED',
+              )
+              const localizedTitle = localizeRecordText(t, 'reviews', item.id, item.title)
+              const localizedEngagement = localizeRecordText(
+                t,
+                'engagements',
+                item.engagementId,
+                item.engagementName || item.engagementId,
+              )
 
               return (
-                <div key={item.id} className="review-mobile-card">
-                  <div className="review-mobile-header">
-                    <span
-                      style={{
-                        fontFamily: 'monospace',
-                        fontWeight: 700,
-                        fontSize: 'var(--font-size-xs)',
-                        color: 'var(--color-primary-700)',
-                      }}
-                    >
+                <article key={item.id} className="review-item-card">
+                  <div className="review-card-header">
+                    <span className="review-card-ref">
                       {item.referenceCode || item.id.substring(0, 8)}
                     </span>
-                    <div className="review-mobile-badges">
+                    <div className="review-card-badges">
                       {item.priority && <StatusBadge status={item.priority} size="sm" />}
                       <StatusBadge status={item.status} size="sm" />
                     </div>
                   </div>
 
-                  <h3 className="review-mobile-title">{item.title}</h3>
-
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)' }}>
-                    <Building size={12} aria-hidden="true" />
-                    <span>{item.engagementName || item.engagementId}</span>
+                  <div className="review-card-body">
+                    <h3 className="review-card-title">{localizedTitle}</h3>
+                    <div className="review-card-engagement">
+                      <Building size={13} style={{ flexShrink: 0, color: 'var(--color-slate-400)' }} aria-hidden="true" />
+                      <span>{localizedEngagement}</span>
+                    </div>
                   </div>
 
-                  <div className="review-mobile-meta">
-                    <div>
-                      <span style={{ display: 'block', color: 'var(--text-muted)', fontSize: '11px' }}>
+                  <div className="review-card-meta-grid">
+                    <div className="review-card-meta-item">
+                      <span className="review-card-meta-label">
                         {t('review.assignedAccountingTeamMember', 'Assignee')}
                       </span>
-                      <span style={{ fontWeight: 600, color: 'var(--color-slate-800)' }}>
-                        {item.assignedAccountingTeamMember || item.submittedByUserName}
+                      <span className="review-card-meta-value">
+                        <User size={13} style={{ flexShrink: 0, color: 'var(--color-slate-400)' }} aria-hidden="true" />
+                        <span>{item.assignedAccountingTeamMember || item.submittedByUserName}</span>
                       </span>
                     </div>
-                    <div>
-                      <span style={{ display: 'block', color: 'var(--text-muted)', fontSize: '11px' }}>
+
+                    <div className="review-card-meta-item">
+                      <span className="review-card-meta-label">
+                        {t('review.submissionDate', 'Submitted')}
+                      </span>
+                      <span className="review-card-meta-value">
+                        <Calendar size={13} style={{ flexShrink: 0, color: 'var(--color-slate-400)' }} aria-hidden="true" />
+                        <span>{formatDate(item.submissionDate)}</span>
+                      </span>
+                    </div>
+
+                    <div className="review-card-meta-item">
+                      <span className="review-card-meta-label">
                         {t('review.dueDate', 'Due Date')}
                       </span>
-                      <span
-                        style={{
-                          fontWeight: 600,
-                          color: isOverdue ? 'var(--color-danger-700)' : 'var(--color-slate-800)',
-                        }}
-                      >
-                        {item.dueDate ? formatDate(item.dueDate) : '-'}
+                      <span className={`review-card-meta-value ${isOverdue ? 'is-overdue' : ''}`}>
+                        <Clock
+                          size={13}
+                          style={{
+                            flexShrink: 0,
+                            color: isOverdue ? 'var(--color-danger-600)' : 'var(--color-slate-400)',
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>{item.dueDate ? formatDate(item.dueDate) : '-'}</span>
+                      </span>
+                    </div>
+
+                    <div className="review-card-meta-item">
+                      <span className="review-card-meta-label">
+                        {t('review.feedbackNotes', 'Notes')}
+                      </span>
+                      <span className="review-card-meta-value">
+                        <MessageSquare size={13} style={{ flexShrink: 0, color: 'var(--color-slate-400)' }} aria-hidden="true" />
+                        <span>{item.feedbackNotes.length}</span>
                       </span>
                     </div>
                   </div>
 
-                  <div className="review-mobile-actions">
+                  <div className="review-card-footer">
                     <Link
                       to={`/review/${item.id}`}
-                      className="btn btn-outline btn-md"
-                      style={{ width: '100%', justifyContent: 'center' }}
+                      className="btn btn-outline btn-md review-card-action-btn"
                     >
                       <span>{t('review.inspect', 'Inspect Evidence')}</span>
-                      <ArrowRight size={14} aria-hidden="true" />
+                      <ArrowRight size={14} style={{ flexShrink: 0 }} aria-hidden="true" />
                     </Link>
                   </div>
-                </div>
+                </article>
               )
             })}
           </div>

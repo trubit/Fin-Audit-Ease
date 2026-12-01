@@ -15,6 +15,7 @@ import { EmptyState } from '@/components/feedback/EmptyState/EmptyState'
 import { Pagination } from '@/components/common/Pagination'
 import { useAuditTrail, useExportAuditTrail, type AuditTrailFilterParams } from '@/features/auditTrail'
 import { formatDate } from '@/utils/dateUtils'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import './AdminPages.css'
 
 const PAGE_SIZE = 10
@@ -319,7 +320,7 @@ export const AdminAuditTrailPage: React.FC = () => {
                       <td>
                         <div>
                           <span style={{ fontSize: '13px', color: 'var(--slate)', display: 'block' }}>
-                            {record.description || record.action}
+                            {record.description ? localizeRecordText(t, 'auditTrail', record.id, record.description, 'description') : record.action}
                           </span>
                           {record.resourceType && (
                             <span style={{ fontSize: '11px', color: 'var(--muted)' }}>

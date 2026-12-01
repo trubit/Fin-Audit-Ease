@@ -30,7 +30,7 @@
     "dismiss": "Kore",
     "selectAll": "Zaɓi Duka",
     "refresh": "Sabunta",
-    "showingRecords": "Yana nuna {{start}}–{{end}} cikin {{total}}",
+    "showingRecords": "Yana nuna {{start}} to {{end}} cikin {{total}}",
     "previous": "Na baya",
     "next": "Na gaba",
     "first": "Shafi na farko",
@@ -62,7 +62,10 @@
     "signingOut": "Ana Rufewa...",
     "viewAll": "Duba Duka",
     "timeline": "Ranar Karewar SLA",
-    "notApplicable": "Ba a Aiwatarwa"
+    "notApplicable": "Ba a Aiwatarwa",
+    "deleting": "Ana gogewa...",
+    "confirmDelete": "Tabbatar da Gogewa",
+    "poweredBySabi": "Daga Sabi Africa Innovations Limited"
   },
   "navigation": {
     "home": "Gida",
@@ -104,7 +107,8 @@
     "weekly": "Jerin Binciken Mako-mako",
     "monthEndClose": "Jerin Rufe Ƙarshen Wata",
     "communication": "Sadarwar Bincike & Tarurruka",
-    "teamChat": "Tattaunawar Kungiya & Tarurruka"
+    "teamChat": "Tattaunawar Kungiya & Tarurruka",
+    "documentation": "Takardun Bayani"
   },
   "authentication": {
     "signInTitle": "Shiga cikin FinAuditEase",
@@ -345,7 +349,10 @@
     "allPrepCompleted": "Duk shirye-shiryen shekara sun cika daidai.",
     "weeklyQuickTitle": "Jerin Binciken Mako-mako",
     "weeklyQuickDesc": "Daidaita asusun banki, ƙidaya ƙananan kuɗi da rasitoci",
-    "openWeekly": "Bude Jerin Mako-mako"
+    "openWeekly": "Bude Jerin Mako-mako",
+    "overdueChecklists": "Jerin da Suka Wuce Wa'adi",
+    "activeWorkspacesSubtitle": "Ayyukan binciken abokan ciniki da ke gudana a halin yanzu",
+    "attentionSubtitleAccounting": "Takardun da ke buƙatar gyara ko gaggawar amsa shaida"
   },
   "engagements": {
     "title": "Ayyukan Binciken Kudi",
@@ -410,7 +417,11 @@
     "assignFieldLead": "Sanya Babban Oditan Filin Aiki",
     "assignFieldLeadDesc": "Sanya ko sake sanya odita mai lasisi domin kula da kuma gudanar da aikin fili don wannan huldar.",
     "confirmAssignment": "Tabbatar da Rabawa",
-    "saving": "Ana Adanawa..."
+    "saving": "Ana Adanawa...",
+    "onlyAuditorsCreate": "Masu binciken kuɗi da manajojin bincike kawai ke da izinin kafa sabbin ayyukan bincike.",
+    "rosterLoadError": "Ba a iya loda jerin membobi a halin yanzu ba.",
+    "identificationSection": "Bayanin Shaidar Bincike",
+    "timelinesSection": "Lokacin Bincike da Wa'adin Aiki"
   },
   "auditRequests": {
     "title": "Bukatun Bincike",
@@ -506,7 +517,12 @@
     "formallyAccepted": "An amince da wannan bukatar a hukumance kuma an sa mata hannu.",
     "evaluateSubmittedEvidence": "Kimanta shaidar takardun da aka gabatar kuma ka sa alamar an amince ko neman gyara.",
     "confirmAssignment": "Tabbatar da Rabawa",
-    "saving": "Ana Adanawa..."
+    "saving": "Ana Adanawa...",
+    "createdDate": "Ranar Ƙirƙira",
+    "attachedFiles": "Fayilolin da Aka Makala",
+    "assignRequestTitle": "Sanya Ma'aikaci ga Buƙatar Bincike",
+    "onlyAuditorsCreate": "Masu binciken kuɗi da shugabannin bincike kawai za su iya ƙirƙirar buƙatun bincike.",
+    "assignRequestDesc": "Zaɓi memba na ƙungiyar lissafin kuɗi ko ƙwararre da ke da alhakin shirya da loda shaidar wannan buƙatar."
   },
   "profile": {
     "title": "Bayanin Mai Amfani",
@@ -536,7 +552,7 @@
   "documents": {
     "title": "Ɓangaren Ajiye Takardu",
     "subtitle": "Babban ma'ajiyar takardun lissafin kudi da aka tabbatar da shaidun bincike.",
-    "uploadPlaceholder": "Tsarin Loda Takardu na ɓoye (Matsakaicin 25MB - PDF, Excel, Word, JPEG, PNG)",
+    "uploadPlaceholder": "Tsarin Loda Takardu na ɓoye",
     "chooseFile": "Zaɓi fayil",
     "orDragDrop": "ko jawo ka ajiye anan",
     "fileRequirementsHint": "Fayilolin da aka amince da su: PDF, Excel, Word, JPEG, PNG, Matsakaicin 25MB ga kowane fayil.",
@@ -554,8 +570,8 @@
     "emptyTitle": "Babu takardu a halin yanzu",
     "emptyDescription": "Babu fayilolin shaida ko jadawalin da aka haɗa a halin yanzu.",
     "classBankStatement": "Bayanin Banki",
-    "classTrialBalance": "Daidaiton Gwaji (Trial Balance)",
-    "classGeneralLedger": "Babban Littafin Lissafi (General Ledger)",
+    "classTrialBalance": "Daidaiton Gwaji",
+    "classGeneralLedger": "Babban Littafin Lissafi",
     "classInvoice": "Daftarin Bashi / Invoice",
     "classContract": "Yarjejeniyar Doka",
     "classTaxReturn": "Takardar Haraji",
@@ -598,7 +614,7 @@
     "sha256Checksum": "Lambar Tsaro ta SHA-256",
     "permanentNotice": "Takardun da aka loda suna ci gaba da kasancewa cikin tarihin binciken har abada.",
     "uploadExternalHeading": "Shigar da Takardar Waje",
-    "uploadExternalOptional": "Shigar da Takardar Waje (Na Zabi)",
+    "uploadExternalOptional": "Shigar da Takardar Waje",
     "optionalNotice": "Na zabi: Ana bukata ne kawai don takardu ko jadawalin da aka samu daga wajen manhaja. Duk wani jadawali ko takarda da aka amince a cikin FinAuditEase ana tura shi kai tsaye zuwa ma'ajiyar takardu.",
     "hideUpload": "Boye Wurin Shigarwa",
     "statusSource": "Asali & Tabbatarwa",
@@ -690,11 +706,11 @@
     "naReasonPlaceholder": "Bayyana dalilin da ya sa wannan abu bai shafi kamfanin ba (misali, \"Kamfanin ba ya amfani da na'urorin POS\").",
     "diffExplanationLabel": "Bayanin Bambancin Daidaita Kuɗi",
     "diffExplanationPlaceholder": "Bayyana duk wani abu da bai dace ba, bambancin kuɗi, ko kuskure.",
-    "completeByLabel": "Gama Kafin (Ranar Burin Cikin Gida)",
+    "completeByLabel": "Gama Kafin",
     "completeBy": "Gama kafin",
     "statutoryDueDate": "Ranar Ƙarshe ta Doka",
     "notes": "Bayanai da Faɗakarwa",
-    "timeTakenLabel": "Lokacin da aka ɗauka don gamawa (Minti)",
+    "timeTakenLabel": "Lokacin da aka ɗauka don gamawa",
     "supportingEvidence": "Hujjoji da Takardun Tallafi",
     "missingEvidenceWarning": "Wannan yana buƙatar rasitocin tallafi, bayanan banki, ko jadawali.",
     "noAttachedDocs": "Ba a haɗa takardu ba tukuna. Loda rasitoci ko jadawalin ta hanyar ma'ajiyar takardu.",
@@ -736,7 +752,7 @@
     "statusSignedOff": "An Sa Hannu kuma An Kulle",
     "statusUnderReview": "Karkashin Bita",
     "statusPendingSubmission": "Ayyukan da ke Buɗe",
-    "journeyTitle": "Tafiyar Shirye-shiryen Bincike (Watanni 6)",
+    "journeyTitle": "Tafiyar Shirye-shiryen Bincike",
     "stepRunway": "Ƙididdigar Watanni 6",
     "stepRunwayDesc": "An fara shiri",
     "stepSchedules": "Babban Jadawalin Ƙididdiga",
@@ -753,12 +769,12 @@
     "lockSignedOffNotice": "An sanya hannu kan wannan lokacin rahoto kuma an kulle shi har abada. An kashe damar gyara don kare amincin rufe babban littafin lissafi.",
     "preparerSubmittedNotice": "An gabatar da aikin mai shiryawa. Ana jiran binciken manaja da sanya hannu na yau da kullun.",
     "noteLengthWarning": "Bayanin ya wuce matsakaicin haruffa 500.",
-    "currentCloseMonth": "Oktoba 2026 (Rufewar Yanzu)",
+    "currentCloseMonth": "Oktoba 2026",
     "nextCloseMonth": "Nuwamba 2026",
     "yearEndCloseMonth": "Disamba 2026 (Ƙarshen Shekara)",
-    "catFixedAssets": "Dukiya, Masana'anta & Kayan Aiki (Kaddarorin Har Abada)",
+    "catFixedAssets": "Dukiya, Masana'anta & Kayan Aiki",
     "catBankDocs": "Takardun Banki & Tabbatarwa",
-    "catTaxDocs": "Takardun Haraji (WHT, VAT, CIT)",
+    "catTaxDocs": "Takardun Haraji",
     "catPayroll": "Albashin Ma'aikata & Kuɗaɗen Doka",
     "catReceivables": "Kuɗaɗen da Ake Bi & Rage Daraja",
     "catInventory": "Kayan Ma'ajiyar Kaya & Kimantawa",
@@ -770,7 +786,25 @@
     "verifiedSchedule": "Tabbataccen Tsari",
     "forwardedToRepoNote": "Tsarin da mai kulawa ya amince da shi wanda aka tura zuwa ma'ajiyar takardu ta tsakiya.",
     "emptyWeeklyTitle": "Babu Wuraren Bincike na Mako-mako",
-    "emptyWeeklyDesc": "Ba a yi rijistar binciken kudi na mako-mako ba tukuna."
+    "emptyWeeklyDesc": "Ba a yi rijistar binciken kudi na mako-mako ba tukuna.",
+    "documentUploadedSuccess": "An ɗora {{name}} cikin nasara.",
+    "documentUploadError": "An kasa ɗora takardar shaida.",
+    "deleteItemError": "An kasa goge abin da ke cikin jeri.",
+    "titleRequired": "Ana buƙatar taken abin jeri.",
+    "addNewItem": "Ƙara Sabon Abu",
+    "rejectedFlagTitle": "An Ƙi: Yana Buƙatar Gyara",
+    "itemTitlePlaceholder": "misali, Daidaita asusun banki na yau da kullun",
+    "itemDescription": "Bayani / Jagora",
+    "itemDescPlaceholder": "Bayyana matakan da ake buƙata ko takardun shaida...",
+    "responsibleParty": "Mai Alhaki",
+    "assigneePlaceholder": "Suna ko ƙungiya",
+    "categoryPlaceholder": "misali, Kuɗi & Banki",
+    "startDate": "Ranar Farawa",
+    "submittedDate": "Ranar Aikawa",
+    "completedDate": "Ranar Kammala",
+    "statusAwaitingReview": "Ana Jiran Dubawa",
+    "uploadDocument": "Ɗora Takarda",
+    "createItemBtn": "Ƙara Abu"
   },
   "review": {
     "title": "Ɓangaren Binciken Mai Dubawa",
@@ -801,7 +835,7 @@
     "rejectTitle": "Ƙi Shaidar Bincike",
     "approveConfirmation": "Ka tabbata kana son amincewa da \"{{title}}\"?",
     "rejectConfirmation": "Ka tabbata kana son ƙin \"{{title}}\"?",
-    "notesLabel": "Bayanan Mai Dubawa (Na Zabi)",
+    "notesLabel": "Bayanan Mai Dubawa",
     "notesPlaceholder": "Rubuta bayanai don Ƙungiyar Lissafin Kuɗi...",
     "confirmApprove": "Tabbatar Da Amincewa",
     "confirmReject": "Tabbatar Da Ƙi",
@@ -847,7 +881,7 @@
     "notApprovedOption": "Ba a Amince ba",
     "approvedTitle": "Jerin Binciken Kudi da Takardun Shaida: An Amince",
     "notApprovedTitle": "Jerin Binciken Kudi da Takardun Shaida: Ba a Amince ba",
-    "approvedNotesLabel": "Bayanin Amincewa (Na Zabi)",
+    "approvedNotesLabel": "Bayanin Amincewa",
     "reasonForNotApproved": "Dalilin Rashin Amincewa",
     "notApprovedReasonRequired": "Dole ne a bayar da dalili idan ba a amince da wannan abu ba.",
     "notApprovedReasonPlaceholder": "Bayyana a sarari dalilin da ya sa ba a amince da wannan jadawali ba da gyaran da ake buƙata...",
@@ -858,7 +892,8 @@
     "overdueAttention": "Ayyukan da Lokacin Hukuncin Mai Bincike Ya Wuce",
     "pendingAttention": "Ayyukan da ke Jiran Hukuncin Mai Bincike",
     "attentionDesc": "Duba hujjojin takardu cikin sauri don kada a tsayar da aikin ƙungiyar ƙididdiga.",
-    "filterPendingOnly": "Mayar da Hankali kan Masu Jira"
+    "filterPendingOnly": "Mayar da Hankali kan Masu Jira",
+    "rejectedBy": "Wanda ya ƙi"
   },
   "notifications": {
     "title": "Dakin Sanarwa",
@@ -1035,19 +1070,19 @@
       "heading": "Sannan binciken yana farawa.",
       "lead": "Kuma yanzu, maimakon farawa daga farko, kowa ya san inda aikin yake.",
       "subtitle": "Tsarin aikin binciken yana tafiya cikin haske da tsari, yana haɗa alkawura, buƙatu, ayyukan da aka raba, takardu, bita, shawara, da kammalawa a cikin sarkar da ba ta katsewa.",
-      "step1Title": "Alƙawari (Engagement)",
+      "step1Title": "Alƙawari",
       "step1Desc": "Mai bincike yana kafa aikin bincike, yana tsara iyakokin aiki da lokuta.",
-      "step2Title": "Buƙata (Request)",
+      "step2Title": "Buƙata",
       "step2Desc": "Mai bincike yana fitar da buƙatun takardu tare da lokutan ƙarshe da rukunoni daki-daki.",
-      "step3Title": "Raba Aiki (Assignment)",
+      "step3Title": "Raba Aiki",
       "step3Desc": "Ana damƙa buƙatu kai tsaye ga mambobin ƙungiyar lissafin kuɗi masu alhakin aikin.",
-      "step4Title": "Takarda (Document)",
+      "step4Title": "Takarda",
       "step4Desc": "Mambobin ƙungiyar lissafin kuɗi suna loda takaddun shaida kai tsaye ga kowace buƙata.",
-      "step5Title": "Bita (Review)",
+      "step5Title": "Bita",
       "step5Desc": "Mai bincike yana duba shaidun a cikin keɓantaccen ɗakin bita.",
-      "step6Title": "Shawara (Decision)",
+      "step6Title": "Shawara",
       "step6Desc": "Mai bincike yana amincewa da shaida ko ƙin karɓa tare da rubutaccen dalili mai bayyane.",
-      "step7Title": "Kammalawa (Complete)",
+      "step7Title": "Kammalawa",
       "step7Desc": "Aikin bincike ya cika dukkan buƙatu kuma an adana tarihin binciken har abada.",
       "actorAuditor": "Mai Duba Lissafi",
       "actorAccounting": "Ma'aikacin Sashen Lissafi",
@@ -1234,7 +1269,7 @@
       "event5": "An rubuta hukunci tare da dalili",
       "event6": "An kammala yarjejeniyar bincike",
       "event7": "Tarihin aiki yana nan a kowane lokaci",
-      "readonlyTitle": "Hanyar Binciken Aiki (Karatu Kawai)",
+      "readonlyTitle": "Hanyar Binciken Aiki",
       "multiYearPreserved": "An Adana Bayanan Shekaru Masu Yawa",
       "retainedForever": "An Adana Har Abada",
       "loggedAndSealed": "An Rubuta & An Rufe",
@@ -1384,10 +1419,10 @@
     "title": "Shigar Gwajin Ci Gaba",
     "subtitle": "Na ci gaba kawai, ba ingantaccen shiga ba ne. Don duba fuskar aiki kawai.",
     "notice": "Wannan gwajin ci gaba yana ba da damar duba fuskokin Odita da Tawagar Lissafin Kuɗi kafin ingantaccen tsarin bayan fage da API su kasance a shirye. Ba a tura kowane bayanan sirri ko buƙatu zuwa uwar garken ba.",
-    "auditorRole": "Matsayin Odita (Auditor)",
+    "auditorRole": "Matsayin Odita",
     "auditorDescription": "Duba allon odita, ayyukan odit, ƙirƙirar buƙatun odit, da ma'ajiyar takardu.",
     "enterAuditor": "Shiga a matsayin Odita",
-    "financeRole": "Matsayin Tawagar Lissafin Kuɗi (Accounting Team)",
+    "financeRole": "Matsayin Tawagar Lissafin Kuɗi",
     "financeDescription": "Duba allon tawagar lissafin kuɗi, ayyukan da aka ware, amsa buƙatu, da loda takardu.",
     "enterFinance": "Shiga a matsayin Tawagar Lissafin Kuɗi",
     "adminRole": "Matsayin Mai Kula da Dandalin",
@@ -1450,7 +1485,7 @@
     "returnHome": "← Koma zuwa FinAuditEase",
     "authoritativeNoticeBody": "Sabi Africa Innovations Limited tana samar da fasahar aiki ta manhaja kawai kuma ba ta ba da shawarar ƙididdiga, binciken kuɗi, haraji, doka, ko saka hannun jari ba. Sigar Ingilishi ta waɗannan Sharuɗɗa ita ce halaltacciyar takardar doka a ƙarƙashin dokar Najeriya. Idan aka sami wani bambanci a cikin fassarar, rubutun Ingilishi ne zai yi aiki.",
     "searchTerms": "Bincika sassa...",
-    "officialDocument": "Takardar Kamfani ta Doka",
+    "officialDocument": "Takardar Kamfani ta Hukuma",
     "registeredOffice": "Ofishin da aka Yi wa Rajista:",
     "generalEmail": "Babban Imel:",
     "securityEmail": "Imel ɗin Tsaro:"
@@ -1489,23 +1524,23 @@
     "badge": "Sashen Bincike"
   },
   "financeModule": {
-    "title": "Sashen Kudi",
-    "badge": "Sashen Kudi",
-    "operationsTitle": "Sashen Kudi: Ayyuka da Tabbatar da Kadarori",
-    "operationsSubtitle": "Jerin binciken ƙarshen wata na duk shekara, shirin gabanin bincike, da rijistar tabbatar da kadarori na zahiri."
+    "title": "Sashen Lissafin Kudi",
+    "badge": "Sashen Lissafin Kudi",
+    "operationsTitle": "Sashen Lissafin Kudi: Ayyuka da Kulawa",
+    "operationsSubtitle": "Jerin binciken mako-mako, ƙarshen wata na duk shekara, da shirin gabanin bincike."
   },
   "assets": {
     "registerTitle": "Rijistar Tabbatar da Kadarori",
     "registerSubtitle": "Sashen Kudi: Gwada alkaluman kwamfuta da sakamakon tabbatarwa na zahiri sannan a rubuta bambanci.",
-    "fixedAssets": "Kadarori Masu Dorewa (Fixed Assets)",
-    "currentAssets": "Kadarori Masu Gudana (Current Assets)",
+    "fixedAssets": "Kadarori Masu Dorewa",
+    "currentAssets": "Kadarori Masu Gudana",
     "verificationDate": "Ranar Tabbatarwa",
     "additions": "Ƙari",
-    "depreciation": "Raguwar Daraja (Depreciation)",
-    "amortisation": "Rage Darajar Kadara (Amortisation)",
+    "depreciation": "Raguwar Daraja",
+    "amortisation": "Rage Darajar Kadara",
     "systemFigure": "Alkaluman Kwamfuta",
     "physicalBalance": "Ma'aunin Zahiri",
-    "variance": "Bambanci (Variance)",
+    "variance": "Bambanci",
     "supportingDocuments": "Takardun Shaida Masu Taimako",
     "approved": "An Amince",
     "notApproved": "Ba a Amince ba",
@@ -1600,11 +1635,39 @@
     "backendPendingDesc": "Injiniyoyi ba su riga sun ƙaddamar da aikin sadarwa na gefen uwar garke ba. Dangane da ƙa'idodin amincin binciken kuɗi, ba ma ƙirƙirar saƙonnin bogi. Ainihin saƙonni za su bayyana da zarar an ƙaddamar da sabis ɗin.",
     "awaitingBackendContract": "Ana Jiran Ƙaddamar da Sabis na Uwar Garke",
     "attachDocument": "Haɗa Takardar Hujja",
-    "composerPlaceholderGroup": "Aika saƙo zuwa ga ƙungiyar bincike... (Danna Enter don aikawa)",
-    "composerPlaceholderPrivate": "Aika saƙon sirri... (Danna Enter don aikawa)",
+    "composerPlaceholderGroup": "Aika saƙo zuwa ga ƙungiyar bincike...",
+    "composerPlaceholderPrivate": "Aika saƙon sirri...",
     "messageContent": "Abin da ke Cikin Saƙo",
     "sendMessage": "Aika Saƙo",
     "composerRegulatoryHint": "Saƙonnin da aka aika a nan ana adana su dindindin a cikin takardun aikin bincike.",
+    "chatHeading": "Tattaunawa",
+    "filterAll": "Duka",
+    "filterUnread": "Wadanda ba a karanta ba",
+    "filterMeetingChats": "Tattaunawar taro",
+    "favourites": "Wadanda aka fi so",
+    "chatsSection": "Tattaunawa",
+    "newChat": "Sabuwar tattaunawa",
+    "recordingReady": "Rikodin yana shirye",
+    "searchInConversation": "Nemo a cikin tattaunawa",
+    "audioCall": "Taron murya",
+    "videoCall": "Taron bidiyo",
+    "conversationInfo": "Bayanin tattaunawa",
+    "meetingStartedEvent": "An fara taro",
+    "meetingEndedEvent": "An gama taro",
+    "recordingLabel": "Rikodi",
+    "playback": "Kunna",
+    "recordingUnavailable": "Babu rikodi",
+    "recordingProcessing": "Ana sarrafa rikodi...",
+    "activeMeetingPanel": "Taro Mai Gudana",
+    "muteMic": "Kashe makirufo",
+    "unmuteMic": "Kunna makirufo",
+    "turnCameraOff": "Kashe kyamara",
+    "turnCameraOn": "Kunna kyamara",
+    "shareScreen": "Raba allo",
+    "leaveMeeting": "Fita",
+    "endMeetingForAll": "Kammala taro",
+    "typeMessagePlaceholder": "Rubuta saƙo",
+    "insertEmoji": "Saka alama",
     "messageEndpointPending": "Ƙofar aika saƙonni ta gefen uwar garke tana jiran ƙaddamarwa. Ba za a iya isar da saƙo ba har sai sabis ya fara aiki.",
     "scheduleAuditMeeting": "Tsara Taron Binciken Kuɗi",
     "auditEngagement": "Aikin Binciken Kuɗi",
@@ -1646,7 +1709,7 @@
     "schedulingEndpointPending": "Wurin tsara tarurruka POST /api/v1/communication/meetings yana jiran ƙaddamarwa. Ba za a iya aika gayyata ta gaske ba har sai an kammala aikin uwar garke.",
     "auditMeetingRoom": "Ɗakin Taron Binciken Kuɗi",
     "recordingActiveAria": "Ana ɗaukar wannan taron a matsayin hujjar bincike",
-    "recordingActiveLabel": "● ANA ƊAUKAR SAUTI/BIDIYO (KAYAN HUJJA)",
+    "recordingActiveLabel": "● ANA ƊAUKAR SAUTI/BIDIYO",
     "participantConsentRequired": "Ana Buƙatar Yardar Mahalarci",
     "consentGateTitle": "Yardar Ɗaukar Sauti/Bidiyon Taron Wajibi",
     "consentGateDescription": "An ayyana wannan taron bincike a matsayin wajibi a ɗauki sauti/bidiyonsa a ƙarƙashin ƙa'idodin tabbatar da doka. Za a ɗauki sauti, bidiyo, da nunin allon kwamfuta, a sarrafa su, kuma a adana su dindindin a ma'ajiyar hujjoji.",
@@ -1664,10 +1727,10 @@
     "videoGateway": "Ƙofar Sabis na Bidiyo",
     "recordingPipeline": "Tsarin Ɗaukar Sauti na Uwar Garke",
     "consentLedger": "Littafin Nadin Izinin Mahalarta",
-    "evidenceRetention": "Adana Hujja (WORM)",
+    "evidenceRetention": "Adana Hujja",
     "active": "Yana Aiki",
     "serverPipelinePending": "Ana Jiran Sabis na Uwar Garke",
-    "consentGateOperational": "Yana Aiki (Bisa Dokar Tsari)",
+    "consentGateOperational": "Yana Aiki",
     "wormStoragePending": "Ana Jiran Ma'ajiyar WORM",
     "defaultProviderNotes": "FinAuditEase ya haramta hanyoyin bidiyo marasa aminci ko hanyoyin da ke nuna bayanan bincike na sirri a shafukan yanar gizo. Bidiyo zai fara aiki da kansa da zarar an tabbatar da ƙaddamar da ƙofar uwar garke.",
     "sessionSummary": "Taƙaitaccen Bayanin Taron",
@@ -1836,7 +1899,7 @@
       "exportCsv": "Fitar da Jerin (CSV)",
       "searchPlaceholder": "Nemi odita ta suna, kamfani, ko lamba...",
       "filterBody": "Tace ta Ƙungiyar Ƙwararru",
-      "allBodies": "Duk Ƙungiyoyin (ICAN, ANAN, ACCA, ICAEW)",
+      "allBodies": "Duk Ƙungiyoyin",
       "tableAuditor": "Odita & Kamfani",
       "tableBody": "Ƙungiyar Ƙwararru",
       "tableMembership": "Lambar Lasisi #",
@@ -1894,7 +1957,7 @@
       "description": "Kula da matakan lasisin kamfanoni, lokutan sabuntawa, da halin biyan kuɗi a duk kamfanoni.",
       "syncGateway": "Haɗa Hanyar Biyan Kuɗi",
       "exportCsv": "Fitar da Jerin (CSV)",
-      "pciNoticeTitle": "Babu Bayyana Bayanan Biyan Kuɗi (PCI-DSS)",
+      "pciNoticeTitle": "Babu Bayyana Bayanan Biyan Kuɗi",
       "pciNoticeDesc": "FinAuditEase ba ya adanawa ko nuna lambobin katin banki, CVV, ko makullin sirri na API a kan dandamali. Ana tabbatar da duk biyan kuɗi ta hanyar sa hannun webhook da aka ɓoye.",
       "syncNoticeHeader": "Iyakar Haɗin Hanyar Biyan Kuɗi",
       "gatewaySyncNotice": "Hanyar POST /api/v1/admin/subscriptions/sync tana jiran turawa a sabar. Bayanan yanzu sun dace da yarjejeniyar kamfani mai aiki.",
@@ -1923,7 +1986,7 @@
       "detailStorage": "Ma'ajiyar Doka",
       "activePaidStanding": "✓ Matsayin Biyan Kuɗi Mai Aiki",
       "seatsAllocated": "An ware {{active}} daga cikin {{max}}",
-      "wormCompliant7Yr": "Bin Ƙa'idar WORM (Adana Shekaru 7)"
+      "wormCompliant7Yr": "Bin Ƙa'idar WORM"
     },
     "auditTrail": {
       "breadcrumb": "Tarihin Ayyuka & Doka",
@@ -2029,7 +2092,7 @@
       "matrixDocumentAccess": "Shiga Takardu",
       "matrixAdminAccess": "Shiga Kwamitin Manaja",
       "securityTitle": "Manufofin Tsaro na Kamfani & Lokacin Rashin Aiki",
-      "labelInactivityTimeout": "Lokacin Rashin Aiki don Fita (Minti)",
+      "labelInactivityTimeout": "Lokacin Rashin Aiki don Fita",
       "enforce2faTitle": "Wajabta Tabbaci Mataki Biyu (2FA)",
       "saveSecurityBtn": "Aiwatar da Manufofin Tsaro",
       "languagesTitle": "Harsunan da Aka Amince & Yankuna",
@@ -2050,7 +2113,7 @@
       "matrixRoleAuditor": "Babban Odita",
       "matrixDescAuditor": "Bukatun binciken PBC, duba takardu, tabbatar da lissafi, tarurruka",
       "matrixRoleFinance": "Kungiyar Lissafin Kamfani",
-      "matrixDescFinance": "Lissafin kudi (Mako, Karshen Wata, Kafin Bincike), rajistar kadarori, loda PBC",
+      "matrixDescFinance": "Lissafin kudi, rajistar kadarori, loda PBC",
       "matrixDocFinance": "Ayyukan Kungiyar Ka Kawai",
       "securityDesc": "Tabbatar da karshen zama, tantancewa ta matakai biyu (2FA), da ka'idar kulle asusu."
     },
@@ -2134,7 +2197,7 @@
       "kpiConsent": "Rajistar Yarda da Aka Sa Hannu",
       "tableAria": "Jerin Tashoshin Sadarwa",
       "consentLedgerHeading": "Rajistar Yarda Tana Aiki",
-      "consentLedgerBody": "Dukkan mahalarta a wannan tashar sun amince da daukar sautin/bidiyo daidai da Dokar Kare Bayanai ta Najeriya (NDPR) da ka'idojin binciken kudi na kasa da kasa."
+      "consentLedgerBody": "Dukkan mahalarta a wannan tashar sun amince da daukar sautin/bidiyo daidai da Dokar Kare Bayanai ta Najeriya da ka'idojin binciken kudi na kasa da kasa."
     },
     "notifications": {
       "title": "Sanarwa & Watsa Labaran Gaggawa",
@@ -2159,7 +2222,7 @@
       "publishSuccess": "An yi nasarar buga sanarwar dandamali!",
       "targetAudience": "Masu Karbar Sanarwa",
       "audAll": "Duk Masu Amfani (Masu Binciken Kudi + Kungiyar Lissafi)",
-      "audAuditors": "Masu Binciken Kudi Kadai (Shugabanni & Manajoji)",
+      "audAuditors": "Masu Binciken Kudi Kadai",
       "audAccounting": "Kungiyar Lissafin Kamfani Kadai",
       "severity": "Matsayin Muhimmanci",
       "sevInfo": "Sanarwar Bayani",
@@ -2296,7 +2359,7 @@
     "noAuditorData": "Babu bayanan aikin mai binciken da aka rubuta.",
     "highWorkload": "Aiki Mai Yawa",
     "available": "Akwai",
-    "managerReviewQueue": "Layin Binciken Manaja (Kula da Inganci)",
+    "managerReviewQueue": "Layin Binciken Manaja",
     "openReviewCentre": "Bude Cibiyar Bincike",
     "allEvidenceReviewed": "An duba dukkan shaidun da abokin ciniki ya gabatar.",
     "zeroPendingQualityControl": "Babu amincewar kula da inganci da ke jiran aiki a layin manaja.",
@@ -2307,5 +2370,315 @@
     "tableDueDate": "Ranar Karewa",
     "tableAction": "Aiki",
     "review": "Bincika"
+  },
+  "charts": {
+    "auditRequestsTitle": "Tsarin Bukatun Bincike",
+    "auditRequestsSubtitle": "Matsayin bukatun bincike a cikin ayyukan yanzu",
+    "accountingRequestsSubtitle": "Bukatun PBC da aka ba ku da matsayin dubawa",
+    "managerPortfolioSubtitle": "Matsayin kulawa da inganci a dukkan ayyukan abokan ciniki",
+    "engagementsOverviewTitle": "Takaitaccen Ayyukan Bincike",
+    "engagementsOverviewSubtitle": "Ayyuka masu gudana, ana dubawa, sun wuce wa'adi, da kammalallu",
+    "checklistReadinessTitle": "Shirye-shiryen Jerin Lissafi",
+    "checklistReadinessSubtitle": "Kashi na kammala a Mako-mako, Ƙarshen Wata, da Kafin Bincike",
+    "adminUsersDistributionTitle": "Rarraba Matsayin Masu Amfani",
+    "adminUsersDistributionSubtitle": "Masu amfani a Bincike, Lissafi, da Gudanarwa",
+    "adminRequestHealthTitle": "Lafiyar Bukatun Bincike na Dandali",
+    "adminRequestHealthSubtitle": "Jimillar yanayin aikin PBC a dukkan ƙungiyoyi",
+    "requestsLabel": "Bukatu",
+    "noData": "Babu bayanai tukuna."
+  },
+  "demoData": {
+    "engagements": {
+      "eng-2026-001": {
+        "title": "Binciken Kuɗi na Doka na FY2026"
+      },
+      "eng-2026-002": {
+        "title": "Binciken Tsarin Gudanarwa da Kuɗin Shiga na Q3"
+      },
+      "eng-2026-003": {
+        "title": "Bitar Haraji da Biyan Kuɗin Doka na FY2026"
+      },
+      "eng-2025-004": {
+        "title": "Binciken Doka na Ƙarshen Shekarar FY2025"
+      }
+    },
+    "milestones": {
+      "ms-001": {
+        "title": "Amincewa da Tsari da Tantance Haɗari"
+      },
+      "ms-002": {
+        "title": "Gwajin Ma'aunin Gwaji da Kuɗin Banki na Tsakiyar Lokaci"
+      },
+      "ms-003": {
+        "title": "Binciken Ƙarshe na Shaidar PBC"
+      },
+      "ms-004": {
+        "title": "Daftarin Ra'ayin Bincike da Wasiƙar Gudanarwa"
+      }
+    },
+    "auditRequests": {
+      "req-2026-001": {
+        "title": "Bayanin Daidaita Asusun Banki na Oktoba da Nuwamba Mai Sa Hannu",
+        "description": "Bayar da bayanan daidaita asusun banki na NGN da USD masu sa hannu tare da takardun banki masu hatimi.",
+        "rejectionReason": "Shafi na 3 na asusun bankin Zenith ya ɓace kuma jadawalin ceki na Oktoba bai yi daidai da GL 1010 ba.",
+        "reviewNotes": "Da fatan za a loda cikakken bayanin banki mai hatimi da sabon daidaitawa."
+      },
+      "req-2026-002": {
+        "title": "Ma'aunin Gwaji da Cikakken Littafin Lissafi na Janairu zuwa Nuwamba 2026",
+        "description": "Fitar da cikakken ma'aunin gwaji da bayanan mu'amalar littafin lissafi a tsarin Excel ko CSV.",
+        "reviewNotes": "An miƙa wa Babban Mai Bincike don duba cikar bayanai."
+      },
+      "req-2026-003": {
+        "title": "Jadawalin Basussukan Abokan Ciniki da Tanadin Bashi",
+        "description": "Bayar da rabe-raben lokacin bashi da lissafin asarar bashi na IFRS 9."
+      },
+      "req-2026-004": {
+        "title": "Rasitocin Biyan Harajin PAYE, VAT da WHT na NRS da FIRS",
+        "description": "Loda rasitocin biyan haraji na FIRS da LIRS da jadawalin albashi na kowane wata.",
+        "reviewNotes": "An tabbatar da dukkan watanni 10 tare da littafin kula da haraji."
+      },
+      "req-2026-005": {
+        "title": "Kwangilolin Kuɗin Shiga 20 na Farko da Samfurin Takardun Kaya",
+        "description": "Bayar da kwangilolin abokan ciniki da takardun isar da kaya masu sa hannu."
+      },
+      "req-2026-006": {
+        "title": "Jerin Basussukan Masu Kaya da Kuɗaɗen da Ba A Biya Ba",
+        "description": "Bayar da takardun sayayya bayan ƙarshen lokaci da jadawalin kuɗaɗen da aka tara.",
+        "reviewNotes": "Da fatan za a bayyana rajistar juya kuɗi JV-2026-114."
+      }
+    },
+    "requestComments": {
+      "cmt-001": {
+        "content": "An ƙi amincewa saboda shafi na 3 na bayanin bankin Zenith ya ɓace kuma jimlar ceki ta bambanta da ₦145,000."
+      },
+      "cmt-002": {
+        "content": "An lura: sashen kuɗi yana karɓo shafi na 3 mai hatimi daga banki kuma za mu sake lodawa yau."
+      }
+    },
+    "reviews": {
+      "rev-2026-001": {
+        "title": "Bayanin Daidaita Asusun Banki na Oktoba da Nuwamba Mai Sa Hannu",
+        "description": "Takardun daidaita asusun banki da bayanan bankin Zenith masu hatimi.",
+        "rejectionReason": "Shafi na 3 na asusun bankin Zenith ya ɓace kuma jadawalin ceki na Oktoba bai yi daidai da GL 1010 ba."
+      },
+      "rev-2026-002": {
+        "title": "Ma'aunin Gwaji da Cikakken Littafin Lissafi na Janairu zuwa Nuwamba 2026",
+        "description": "Cikakken ma'aunin gwaji da bayanan littafin lissafi."
+      },
+      "rev-2026-003": {
+        "title": "Kwangilolin Kuɗin Shiga 20 na Farko da Samfurin Takardun Kaya",
+        "description": "Kwangilolin abokan ciniki da takardun isar da kaya masu sa hannu."
+      },
+      "rev-2026-004": {
+        "title": "Rasitocin Biyan Harajin PAYE, VAT da WHT na NRS da FIRS",
+        "description": "Shaidar biyan harajin doka ta hukuma."
+      }
+    },
+    "reviewFeedback": {
+      "fb-001": {
+        "comment": "Da fatan za a haɗa shafin bayanin bankin da ya ɓace da sabon jerin ceki."
+      },
+      "fb-002": {
+        "comment": "An tabbatar da rasitocin FIRS TaxPro-Max da asusun kula da haraji na GL."
+      }
+    },
+    "documents": {
+      "doc-001": {
+        "rejectionReason": "Shafi na 3 na bayanin bankin Zenith mai hatimi da daidaita FX sun ɓace.",
+        "comment": "Ana sake loda cikakken PDF mai hatimi nan ba da jimawa ba."
+      },
+      "doc-002": {
+        "comment": "Ma'aunin gwaji kafin gyara har zuwa 30 ga Nuwamba 2026."
+      }
+    },
+    "checklists": {
+      "chk-weekly-2026-w48": {
+        "title": "Tsarin Kula da Kuɗi da Daidaitawa na Mako-mako",
+        "periodLabel": "Mako na 48 (23 Nuwamba zuwa 29 Nuwamba 2026)"
+      },
+      "chk-month-end-2026-11": {
+        "title": "Jerin Ayyukan Rufe Wata",
+        "periodLabel": "Nuwamba 2026"
+      },
+      "chk-pre-audit-2026": {
+        "title": "Jerin Shirye-shiryen Kafin Bincike",
+        "periodLabel": "Shirin Binciken Doka na FY2026"
+      }
+    },
+    "checklistItems": {
+      "wk-item-1": {
+        "title": "Daidaita babban asusun bankin NGN da ƙananan kuɗin hannu",
+        "description": "Daidaita shigar da fitar kuɗin banki na yau da kullun tare da littafin kuɗi."
+      },
+      "wk-item-2": {
+        "title": "Daidaita takardun karɓar kaya da takardun kuɗin masu kaya",
+        "description": "Tabbatar da daidaiton PO, GRN da takardar biyan kuɗi kafin biya."
+      },
+      "wk-item-3": {
+        "title": "Shigar da kuɗin da aka karɓa daga abokan ciniki da share asusun jira",
+        "description": "Rarraba kuɗaɗen da abokan ciniki suka tura da share tsoffin ma'aunai.",
+        "notes": "Ana jiran bayanin kuɗaɗe biyu daga teburin kuɗin abokan ciniki."
+      },
+      "wk-item-4": {
+        "title": "Tabbatar da lissafin albashi da cirewar doka",
+        "description": "Duba cirewar PAYE, fansho da NHF tare da rajistar albashi."
+      },
+      "me-item-1": {
+        "title": "Kammala dukkan daidaitawar asusun banki da kuɗi",
+        "description": "Daidaita asusun bankin NGN da USD kuma a haɗa takardun da aka sa hannu.",
+        "rejectionReason": "Bambancin sake kimanta kuɗin waje na ₦82,400 akan asusun USD bai da bayani."
+      },
+      "me-item-2": {
+        "title": "Shigar da jadawalin raguwar daraja da kuɗin da aka biya gaba",
+        "description": "Gudanar da lissafin raguwar daraja na wata da daidaita NBV."
+      },
+      "me-item-3": {
+        "title": "Lissafa da biyan harajin PAYE da fansho na wata-wata",
+        "description": "Tabbatar da jadawalin PAYE kafin ranar 10 ga wata."
+      },
+      "me-item-4": {
+        "title": "Daidaita ma'aunin tsakanin kamfanoni da kuɗaɗen da aka tara",
+        "description": "Tabbatar babu bambanci tsakanin rassan kamfani."
+      },
+      "me-item-5": {
+        "title": "Shirya jadawalin harajin VAT da WHT na wata-wata",
+        "description": "Daidaita VAT na shiga da fita da takardun WHT kafin miƙawa."
+      },
+      "pa-item-1": {
+        "title": "Haɗa Ma'aunin Gwaji da taswirar Tsarin Asusu",
+        "description": "Tabbatar dukkan asusun GL sun dace da tsarin IFRS."
+      },
+      "pa-item-2": {
+        "title": "Haɗa wasiƙun tabbatarwar banki da jadawalin ƙarshen shekara",
+        "description": "Shirya wasiƙun tabbatarwar banki ga dukkan bankuna masu aiki.",
+        "rejectionReason": "Babu sa hannun wakili mai izini akan buƙatar tabbatarwar Access Bank."
+      },
+      "pa-item-3": {
+        "title": "Shirya jerin tabbatar da bashin abokan ciniki da masu kaya",
+        "description": "Zaɓi manyan masu bashi 25 don aika musu da wasiƙar tabbatarwa."
+      },
+      "pa-item-4": {
+        "title": "Duba gyare-gyaren binciken bara da shawarwarin gudanarwa",
+        "description": "Rubuta matsayin aiwatar da shawarwarin wasiƙar gudanarwa ta FY2025."
+      },
+      "pa-item-5": {
+        "title": "Tsara takardun shaidar biyan haraji da tarihin FIRS da NRS",
+        "description": "Haɗa takardun harajin CIT, EDT, VAT da WHT da rasitoci."
+      }
+    },
+    "notifications": {
+      "notif-001": {
+        "title": "An Ƙi Takarda: Bayanin Daidaita Asusun Banki",
+        "message": "Adebayo Ogunleye ya ƙi amincewa da PBC-2026-001. Shafi na 3 na bankin Zenith da daidaitawar GL 1010 sun ɓace."
+      },
+      "notif-002": {
+        "title": "Aikin Da Ya Wuce Lokaci: Daidaita Banki na Ƙarshen Wata",
+        "message": "Aikin ƙarshen wata #1 na Nuwamba 2026 ya wuce lokaci kuma yana buƙatar gyara."
+      },
+      "notif-003": {
+        "title": "Shaida Tana Jiran Bincike",
+        "message": "Funke Adeyemi ta loda FY2026_Unadjusted_Trial_Balance.xlsx don PBC-2026-002."
+      },
+      "notif-004": {
+        "title": "Wa'adin Biyan PAYE Na Doka Yana Gabatowa",
+        "message": "Jadawalin biyan PAYE na Nuwamba 2026 yana jiran amincewar mai kulawa kafin ranar 10."
+      },
+      "notif-005": {
+        "title": "An Amince da Shaidar Biyan Haraji",
+        "message": "Babban Mai Bincike ya amince da PBC-2026-004 (Rasitocin PAYE, VAT da WHT)."
+      }
+    },
+    "auditTrail": {
+      "at-001": {
+        "description": "An amince kuma an tura Nov2026_Depreciation_Prepayments.xlsx zuwa Ma'ajin Takardu."
+      },
+      "at-002": {
+        "description": "An ƙi PBC-2026-001 (Zenith_Bank_Rec_Oct_Nov_2026.pdf) saboda ɓacewar shafi na 3 da bambancin GL."
+      },
+      "at-003": {
+        "description": "An loda FY2026_Unadjusted_Trial_Balance.xlsx don PBC-2026-002."
+      },
+      "at-004": {
+        "description": "An amince da PBC-2026-004 (Rasitocin PAYE, VAT da WHT)."
+      },
+      "at-005": {
+        "description": "An kammala aikin kafin bincike #1: Haɗa Ma'aunin Gwaji da Tsarin Asusu."
+      },
+      "at-006": {
+        "description": "An ƙirƙiri binciken FY2026 Statutory Financial Audit na Kano Agro-Allied Holdings Plc."
+      }
+    },
+    "conversations": {
+      "conv-eng-001": {
+        "title": "Binciken Doka na FY2026: Tashar Babbar Ƙungiya"
+      },
+      "conv-eng-002": {
+        "title": "Tashar Bitar Kuɗin Shiga na Q3"
+      },
+      "conv-priv-001": {
+        "title": "Adebayo Ogunleye da Tunde Bakare"
+      }
+    },
+    "messages": {
+      "msg-001": {
+        "content": "Barka da safiya ƙungiya. Da fatan za a ba da fifiko ga PBC-2026-001 (Daidaita Banki) da PBC-2026-002 (Ma'aunin Gwaji) wannan makon."
+      },
+      "msg-002": {
+        "content": "Lura: An ƙi PBC-2026-001 saboda ba a haɗa shafi na 3 na bayanin bankin Zenith ba."
+      },
+      "msg-003": {
+        "content": "Sashen kuɗi ya aiko shafi na 3 mai hatimi; za a loda sabon kunshin daidaitawa nan ba da jimawa ba."
+      },
+      "msg-201": {
+        "content": "Na gode da loda kwangilolin abokan ciniki 20 na farko. Gwajin samfuri zai fara gobe."
+      },
+      "msg-301": {
+        "content": "Shin za mu iya duba rajistar sake kimanta FX na ƙarshen watan Nuwamba a taron ranar Alhamis?"
+      }
+    },
+    "meetings": {
+      "mtg-001": {
+        "title": "Bitar Daidaita Kuɗi da Asusun Banki",
+        "agenda": "Bitar hanyoyin rufe banki na Oktoba da Nuwamba da kula da FX."
+      },
+      "mtg-002": {
+        "title": "Shirye-shiryen Kafin Bincike da Bitar PBC",
+        "agenda": "Daidaita kan sauran buƙatun PBC da sake loda bayanin banki."
+      }
+    },
+    "recordings": {
+      "rec-001": {
+        "title": "Bitar Daidaita Kuɗi da Asusun Banki: Rikodin Shaida"
+      }
+    },
+    "categories": {
+      "cashEquivalents": "Kuɗi da Kayan Kuɗi",
+      "generalLedger": "Littafin Lissafi da Ma'aunin Gwaji",
+      "accountsReceivable": "Basussukan da Ake Bi",
+      "taxationStatutory": "Haraji da Doka",
+      "revenueContracts": "Kuɗin Shiga da Kwangiloli",
+      "accountsPayable": "Basussukan da Ake Biya",
+      "fixedAssets": "Kadarori Masu Dorewa",
+      "payrollStatutory": "Albashi da Doka",
+      "cashBank": "Kuɗi da Banki",
+      "payables": "Basussukan da Ake Biya",
+      "receivables": "Basussukan da Ake Bi",
+      "taxPayroll": "Haraji da Albashi",
+      "accrualsAssets": "Kuɗaɗen da Aka Tara da Kadarori",
+      "financingIntercompany": "Kudade da Tsakanin Kamfanoni",
+      "reviewLock": "Bincike da Rufewa"
+    },
+    "organizations": {
+      "auditFirm": "Kamfanin Binciken Kuɗi",
+      "corporateAccountingEntity": "Sashen Lissafin Kuɗi na Kamfani",
+      "corporateAccountingDepartment": "Sashen Lissafin Kuɗi na Kamfani"
+    },
+    "demoUsers": {
+      "leadAuditor": "Babban Mai Binciken Kuɗi",
+      "corporateAccountingLead": "Jagoran Lissafin Kuɗi na Kamfani",
+      "auditEngagementManager": "Manajan Aikin Bincike",
+      "accountingEngagementManager": "Manajan Aikin Lissafin Kuɗi",
+      "systemAdministrator": "Mai Gudanar da Tsari"
+    }
   }
 }

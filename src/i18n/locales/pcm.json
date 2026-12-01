@@ -24,25 +24,25 @@
     "comingSoon": "E Dey Come Soon",
     "platformNotice": "FinAuditEase Platform: Easy audit preparation, documènt arrangement, and review.",
     "reset": "Reset Am",
-    "filter": "Filter",
+    "filter": "Filter am",
     "clearFilters": "Clear all filter",
-    "details": "Details",
-    "dismiss": "Dismiss",
+    "details": "Full Tori",
+    "dismiss": "Close am",
     "selectAll": "Select everything",
-    "refresh": "Refresh",
-    "showingRecords": "De show {{start}}–{{end}} of {{total}}",
-    "previous": "Previous",
-    "next": "Next",
+    "refresh": "Refresh am",
+    "showingRecords": "De show {{start}} to {{end}} of {{total}}",
+    "previous": "Go Back",
+    "next": "Next One",
     "first": "First page",
     "last": "Last page",
-    "pageOf": "Page {{current}} of {{total}}",
+    "pageOf": "Page {{current}} out of {{total}}",
     "offlineStatus": "You dey offline right now. Action dem no fit save until network come back.",
     "onlineStatus": "Network don return. You dey online now.",
     "skipToContent": "Jump go main content",
-    "optional": "Optional",
+    "optional": "If you want",
     "processing": "De process am...",
-    "error": "Error",
-    "overdue": "Overdue",
+    "error": "Wahala dey",
+    "overdue": "Time don pass",
     "submitting": "De send am...",
     "allStatuses": "All Status",
     "saving": "De save am...",
@@ -52,8 +52,8 @@
     "print": "Print / Save as PDF",
     "completion": "Completion level",
     "readiness": "Readiness level",
-    "preview": "Preview",
-    "forward": "Forward",
+    "preview": "Check am",
+    "forward": "Send go front",
     "resetFilters": "Reset all filter",
     "createdLabel": "Created:",
     "tryAgain": "Try am again",
@@ -62,20 +62,23 @@
     "signingOut": "De Close Session...",
     "viewAll": "Look Everything",
     "timeline": "SLA Due Date",
-    "notApplicable": "N/A"
+    "notApplicable": "N/A",
+    "deleting": "Dey comot am...",
+    "confirmDelete": "Sure say you wan comot am",
+    "poweredBySabi": "Powered by Sabi Africa Innovations Limited"
   },
   "navigation": {
     "home": "Home",
     "dashboard": "Overview Dashboard",
-    "engagements": "Audit Engagements",
-    "auditRequests": "PBC Audit Requests",
-    "documents": "Evidence Documents",
-    "review": "Auditor Review",
+    "engagements": "Audit Work",
+    "auditRequests": "Audit Request Dem",
+    "documents": "Documents Store",
+    "review": "Audit Review Queue",
     "checklists": "Checklist Dem",
     "preAudit": "Pre-Audit Preparation",
     "monthEnd": "Month-End Check Checklist",
-    "notifications": "Alert Dem",
-    "auditTrail": "Audit Trail Records",
+    "notifications": "Notifications",
+    "auditTrail": "Audit History Trail",
     "login": "Sign In Here",
     "signup": "Create Account",
     "logout": "Log Out",
@@ -101,10 +104,11 @@
     "expandSidebar": "Open sidebar",
     "terms": "Rule & Condition Dem",
     "auditChecklistAndDocuments": "Audit Checklist and Supporting Documents",
-    "weekly": "Weekly Checklist",
+    "weekly": "Every Week Checklist",
     "monthEndClose": "Month-End Close Checklist",
     "communication": "Messages & Video Call",
-    "teamChat": "Team Chat & Meetings"
+    "teamChat": "Team Chat & Meeting",
+    "documentation": "Documentation"
   },
   "authentication": {
     "signInTitle": "Sign in enter FinAuditEase",
@@ -212,14 +216,14 @@
     "signUpAuditorSuccessDesc": "Your auditor profile don register. You fit sign in now make you create engagements, invite client accounting teams, and manage audit requests.",
     "signUpAccountingSuccessTitle": "Accounting Team Registration Complete",
     "signUpAccountingSuccessDesc": "Your company workspace don set. FinAuditEase dey prepare your team make una ready for audit all through the year.",
-    "readinessWorkflowHeading": "Your Continuous Readiness Workflow:",
+    "readinessWorkflowHeading": "your Continuous Readiness Workflow:",
     "readinessStep1Title": "Month-End Closing Checklists",
     "readinessStep1Desc": "Track account reconciliations, journal vouchers, and routine month-end sign-offs without missing anythin.",
     "readinessStep2Title": "Six-Month Pre-Audit Runway",
     "readinessStep2Desc": "Start to assemble fixed assets, tax computations, and statutory filings 6 months before fiscal year end.",
     "readinessStep3Title": "Auditor Collaboration Ready",
     "readinessStep3Desc": "When your external auditor send engagement invite, your prepared workpapers go connect in just one click.",
-    "signInToWorkspace": "Sign In to Your Workspace",
+    "signInToWorkspace": "Sign In to your Workspace",
     "verifyingInvitationDetails": "Dey verify invite details with server...",
     "invitationScope": "Invite Scope",
     "verifiedBadge": "Verified",
@@ -231,7 +235,7 @@
     "invitationConnectPrompt": "Click below make you connect your active session to dis engagement.",
     "invitationConnecting": "Dey connect...",
     "invitationAcceptFor": "Accept Invite for {{name}}",
-    "createAccountingAccount": "Create Your Accounting Team Account",
+    "createAccountingAccount": "Create your Accounting Team Account",
     "existingUserSignIn": "You get account already? Sign In",
     "invitationEmailHelper": "Dis invite dey authorized for dis corporate email address",
     "invitationAcceptedSuccess": "Invite Don Accept Successfully",
@@ -294,29 +298,29 @@
     "financeWelcome": "Accounting Team Work Area",
     "auditorSubtitle": "Check all the audit wey dey go on, see open client document requests, and follow up make work finish.",
     "financeSubtitle": "See audit requests wey dem give your company, attach the correct money documents, and stay on track.",
-    "activeEngagements": "Audit Wey Dey Go On",
+    "activeEngagements": "Work Wey Dey Run",
     "openRequests": "Request Wey Dey Open",
     "criticalRequests": "Urgent / High Priority",
     "urgentRequests": "Requests Wey Need Quick Attention",
     "assignedEngagements": "Audit Wey Dem Give You",
     "outstandingRequests": "Request Wey Never Finish",
     "recentEngagements": "Audit Wey Dey Go On",
-    "viewAll": "View All",
+    "viewAll": "See All",
     "noEngagements": "No active audit dey ground right now.",
     "noRequests": "No open audit requests dey wait for you.",
-    "newRequest": "Make New Audit Request",
+    "newRequest": "Send New Request",
     "fiscalYear": "Financial Year",
     "leadAuditor": "Head Auditor",
     "progress": "How Far E Don Reach",
     "emptyWorkspaceTitle": "Your audit workspace start for here.",
     "emptyWorkspaceDescription": "Create your first engagement make you start to arrange requests, documènts, reviews, and history for one place.",
-    "createEngagement": "Create Audit Engagement",
-    "attentionTitle": "Immediate Attention",
+    "createEngagement": "Start New Engagement",
+    "attentionTitle": "Need Urgent Attention",
     "attentionSubtitle": "Request and documènt wey need urgent attention or review.",
     "progressTitle": "How Engagements Dey Move",
-    "completedTitle": "Audit Work Wey Don Finish",
+    "completedTitle": "Work Wey Don Finish",
     "completedReadOnly": "Don Finish: To Read Only",
-    "overdueBadge": "Past Due Date",
+    "overdueBadge": "Time Don Pass",
     "yearRoundOperations": "Year-Round Financial Operations",
     "yearRoundSubtitle": "Keep your books clean, close each month well, and prepare for audit before e start.",
     "noEngagementTitle": "No audit engagement yet",
@@ -336,7 +340,7 @@
     "openMonthEnd": "Open Month-End Checklist",
     "openPreAudit": "Open Pre-Audit Checklist",
     "openDocuments": "Open Document Vault",
-    "assignedRequestsTitle": "Audit Requests Assigned to Your Team",
+    "assignedRequestsTitle": "Audit Requests Assigned to your Team",
     "assignedRequestsSubtitle": "Question and documènt list wey auditor ask your team to bring.",
     "correctSubmission": "Check & Upload Again",
     "overallPreparationProgress": "Full Year-Round Preparation Progress",
@@ -345,7 +349,10 @@
     "allPrepCompleted": "All your year-round preparation tasks don complete well.",
     "weeklyQuickTitle": "Weekly Checklist",
     "weeklyQuickDesc": "Reconcile bank feeds, count petty cash and match invoices",
-    "openWeekly": "Open Weekly Checklist"
+    "openWeekly": "Open Weekly Checklist",
+    "overdueChecklists": "Checklists Wey Pass Time",
+    "activeWorkspacesSubtitle": "Client audit work wey dey run right now",
+    "attentionSubtitleAccounting": "Submissions wey need correction or urgent proof response"
   },
   "engagements": {
     "title": "Audit Engagements Portfolio",
@@ -357,7 +364,7 @@
     "emptyDescription": "Dem never give your account any audit engagement yet.",
     "all": "All",
     "active": "Dey Active",
-    "inReview": "Under Review",
+    "inReview": "Dem Dey Check Am",
     "completed": "Don Finish",
     "archived": "Stored Away",
     "overdue": "Time Don Pass",
@@ -399,9 +406,9 @@
     "viewAuditTrail": "Check Engagement Audit Trail",
     "readOnlyBanner": "Don Finish: Read Only: Dis audit engagement don finish. All proof and review decisions dey kept permanently.",
     "inviteEmailPlaceholder": "colleague@clientcompany.com",
-    "statusActive": "Active",
-    "statusCompleted": "Completed",
-    "statusArchived": "Archived",
+    "statusActive": "Dey Run Now",
+    "statusCompleted": "Don Finish",
+    "statusArchived": "Don Keep Am",
     "memberName": "Member Name",
     "corporateEmail": "Company Email",
     "role": "Role",
@@ -410,7 +417,11 @@
     "assignFieldLead": "Assign Field Lead Auditor",
     "assignFieldLeadDesc": "Assign or change the lead auditor make dem handle fieldwork for this engagement.",
     "confirmAssignment": "Confirm Assignment",
-    "saving": "De save am..."
+    "saving": "De save am...",
+    "onlyAuditorsCreate": "Only certified auditors and audit managers get permission to start new audit engagements.",
+    "rosterLoadError": "No fit load member list right now.",
+    "identificationSection": "Audit Work Identification",
+    "timelinesSection": "Audit Period and Time Frame"
   },
   "auditRequests": {
     "title": "PBC Document Requests",
@@ -442,12 +453,12 @@
     "prioMedium": "Normal",
     "prioHigh": "High Priority",
     "prioCritical": "Very Urgent",
-    "statusOpen": "Pending Submission",
-    "statusSubmitted": "Responded",
-    "statusInReview": "Under Review",
-    "statusAdditionalInfo": "Additional Info Required",
-    "statusAccepted": "Approved",
-    "statusRejected": "Rejected",
+    "statusOpen": "Dey Wait Action",
+    "statusSubmitted": "Don Submit",
+    "statusInReview": "Dem Dey Check Am",
+    "statusAdditionalInfo": "Need More Info",
+    "statusAccepted": "Dem Don Approve",
+    "statusRejected": "Dem Reject Am",
     "catBankDocs": "Bank Documents",
     "catTaxDocs": "Tax Documents",
     "catPayroll": "Workers Salary",
@@ -476,7 +487,7 @@
     "rejectionFallbackReason": "The auditor ask for correction on top the evidence wey you submit. Check the instruction and submit am again.",
     "submitEvidenceBtn": "Submit Evidence for Review",
     "resubmitEvidenceBtn": "Submit Corrected Evidence Again",
-    "responseCommentLabel": "Response Notes / Comments (Optional)",
+    "responseCommentLabel": "Response Notes / Comments",
     "responseCommentPlaceholder": "Put extra details, schedule references, or reconciliation explanation for the auditor...",
     "responseSubmittedSuccess": "Response submit successfully and auditor don dey review am.",
     "responseSubmittedBannerTitle": "Evidence Don Submit: Auditor Dey Review Am",
@@ -494,10 +505,10 @@
     "unableToLoadMembers": "Network no gree load team members",
     "multilingualTitle": "Multilingual Audit Interface",
     "multilingualDesc": "De view in {{language}}. Request milestones, workflow statuses, categories, and evidence prompts dey automatically change to your preferred language.",
-    "priorityCritical": "Critical",
-    "priorityHigh": "High",
-    "priorityMedium": "Medium",
-    "priorityLow": "Low",
+    "priorityCritical": "Urgent Well Well",
+    "priorityHigh": "High Priority",
+    "priorityMedium": "Medium Priority",
+    "priorityLow": "Low Priority",
     "viewDetails": "View Request",
     "completedEngagementNotice": "This request dey inside engagement wey don finish and e dey permanent read-only.",
     "goToReview": "Go to Review Workspace",
@@ -506,10 +517,15 @@
     "formallyAccepted": "This request don formally accepted and approved.",
     "evaluateSubmittedEvidence": "Check the submitted evidence and mark as approved or ask for corrections.",
     "confirmAssignment": "Confirm Assignment",
-    "saving": "De save am..."
+    "saving": "De save am...",
+    "createdDate": "Date Wey Dem Create Am",
+    "attachedFiles": "Files Wey Dem Attach",
+    "assignRequestTitle": "Assign Audit Request",
+    "onlyAuditorsCreate": "Only certified auditors and engagement managers fit create client audit requests.",
+    "assignRequestDesc": "Pick accounting team member or SME wey go prepare and upload evidence for dis request."
   },
   "profile": {
-    "title": "Account & Profile Settings",
+    "title": "My Profile",
     "auditorTitle": "Auditor Profile",
     "accountingTitle": "Accounting Team Profile",
     "subtitle": "Your verified credentials and company info from your active session.",
@@ -524,7 +540,7 @@
     "jobTitle": "Job Title",
     "accountingYearEndDate": "Accounting Year-End Date",
     "membershipNumber": "Audit Firm Approved Registration Number",
-    "membershipNumberOptional": "Audit Firm Approved Registration Number (Optional)",
+    "membershipNumberOptional": "Audit Firm Approved Registration Number",
     "verifiedStatus": "Active Session Wey Dem Confirm",
     "verifiedAuditorStatus": "Verified Audit Firm Account",
     "verifiedAccountingStatus": "Verified Corporate Accounting Workspace",
@@ -536,7 +552,7 @@
   "documents": {
     "title": "Document Vault & Evidence",
     "subtitle": "Securely upload, hash, and archive supporting financial workpapers with immutable checksum verification.",
-    "uploadPlaceholder": "Safe File Upload Setup (Max 25MB - PDF, Excel, Word, JPEG, PNG)",
+    "uploadPlaceholder": "Safe File Upload Setup",
     "chooseFile": "Pick a file",
     "orDragDrop": "or drag am drop here",
     "fileRequirementsHint": "Files wey we support: PDF, Excel, Word, JPEG, PNG, Maximum 25MB per file.",
@@ -550,17 +566,17 @@
     "fileSize": "File Size",
     "uploadedBy": "Uploaded By",
     "uploadDate": "Date Wey E Upload",
-    "download": "Download",
+    "download": "Download File",
     "emptyTitle": "No documents dey here",
     "emptyDescription": "Nobody don attach any proof file or schedule yet.",
     "classBankStatement": "Bank Statement",
     "classTrialBalance": "Trial Balance",
     "classGeneralLedger": "General Ledger",
-    "classInvoice": "Invoice / Bill",
-    "classContract": "Agreement Paper",
-    "classTaxReturn": "Tax Paper",
+    "classInvoice": "Invoice",
+    "classContract": "Contract Paper",
+    "classTaxReturn": "Tax Return Paper",
     "classReconciliation": "Reconciliation Schedule",
-    "classOther": "Other Financial Paper",
+    "classOther": "Other Document",
     "selectEngagementToUpload": "Pick engagement before you upload documents.",
     "chooseFileBtn": "Pick File Dem",
     "immutabilityNotice": "Permanent Audit Record: All the schedules, ledgers, and proof files wey you upload don enter permanent history wey nobody fit change.",
@@ -598,7 +614,7 @@
     "sha256Checksum": "SHA-256 Checksum",
     "permanentNotice": "Uploaded documents go remain part of permanent audit history.",
     "uploadExternalHeading": "Upload Outside Document",
-    "uploadExternalOptional": "Upload Outside Document (Optional)",
+    "uploadExternalOptional": "Upload Outside Document",
     "optionalNotice": "Optional: Na only for documents or schedules wey you get outside this app. Any schedule or document wey auditor or supervisor don approve inside FinAuditEase go dey go straight to document repository.",
     "hideUpload": "Hide Upload Area",
     "statusSource": "Source & Verification",
@@ -623,10 +639,10 @@
     "assignee": "Person In Charge",
     "evidence": "Evidence Files",
     "actions": "Things to Do",
-    "statusNotStarted": "Never Start",
-    "statusInProgress": "De Work On Am",
+    "statusNotStarted": "Never start",
+    "statusInProgress": "Dey do am",
     "statusCompleted": "Don Finish",
-    "statusNotApplicable": "No Need (N/A)",
+    "statusNotApplicable": "No concern us",
     "loadError": "Checklist paper no gree load. Abeg try again.",
     "emptyTitle": "No Checklist Scheduled",
     "emptyDescription": "No checklist schedule dey for dis audit work yet.",
@@ -673,7 +689,7 @@
     "categoryProgressLabel": "{{category}}: {{completed}} out of {{total}} don finish",
     "updateStatusFor": "Change status for {{title}}",
     "weeklyTitle": "Weekly Accounting & Internal Control Checklist",
-    "weeklySubtitle": "Finance Module: Record weekly financial work, reconcile bank and petty cash, match supplier invoices, and prepare postings for month-end close.",
+    "weeklySubtitle": "Accounting Module: Record weekly financial work, reconcile bank and petty cash, match supplier invoices, and prepare postings for month-end close.",
     "weeklyChecklistTitle": "Weekly Checklist",
     "accountingTeamOnly": "Accounting Team Operational Register",
     "submitWeeklyForReview": "Submit for Review",
@@ -690,12 +706,12 @@
     "naReasonPlaceholder": "Explain why this checklist item no concern this company (e.g., \"Company no dey use POS terminal\").",
     "diffExplanationLabel": "Reconciliation Variance / Difference Explanation",
     "diffExplanationPlaceholder": "Explain any items wey no match, cash difference, or mistake.",
-    "completeByLabel": "Complete by (Internal Target Date)",
+    "completeByLabel": "Complete by",
     "completeBy": "Complete by",
     "statutoryDueDate": "Statutory Due Date",
     "notes": "Notes & Explanations",
-    "timeTakenLabel": "Time wey e take to complete (Minutes)",
-    "supportingEvidence": "Supporting Evidence & Documents",
+    "timeTakenLabel": "Time wey e take to complete",
+    "supportingEvidence": "Supporting Documents & Proof",
     "missingEvidenceWarning": "This item need supporting invoices, bank statements, or schedules.",
     "noAttachedDocs": "No documents attached yet. Upload invoices or schedules through Documents page.",
     "itemDetails": "Open Item Details",
@@ -749,16 +765,16 @@
     "stepReadinessDesc": "Final review and sign-off",
     "auditorReadOnlyBadge": "Auditor Read-Only Inspection",
     "varianceLabel": "Variance:",
-    "variance": "Variance (Difference)",
+    "variance": "Variance",
     "lockSignedOffNotice": "This reporting period don permanently sign off and lock. Editing controls dey disabled make general ledger cut-off balance remain tight.",
     "preparerSubmittedNotice": "Preparer work don submit. We dey wait for manager inspection and formal period sign-off.",
     "noteLengthWarning": "Note pass maximum length of 500 characters.",
-    "currentCloseMonth": "October 2026 (Current Close)",
+    "currentCloseMonth": "October 2026",
     "nextCloseMonth": "November 2026",
-    "yearEndCloseMonth": "December 2026 (Year-End)",
-    "catFixedAssets": "Property, Plant & Equipment (Fixed Assets)",
+    "yearEndCloseMonth": "December 2026",
+    "catFixedAssets": "Property, Plant & Equipment",
     "catBankDocs": "Bank Documents & Confirmations",
-    "catTaxDocs": "Tax Documents (WHT, VAT, CIT)",
+    "catTaxDocs": "Tax Documents",
     "catPayroll": "Payroll & Statutory Remittances",
     "catReceivables": "Accounts Receivable & Impairment",
     "catInventory": "Inventory & Valuation",
@@ -770,7 +786,25 @@
     "verifiedSchedule": "Verified Schedule",
     "forwardedToRepoNote": "Schedule wey supervisor approve wey dem send go central document repository.",
     "emptyWeeklyTitle": "No Weekly Checkpoints",
-    "emptyWeeklyDesc": "No weekly financial checkpoints don register yet."
+    "emptyWeeklyDesc": "No weekly financial checkpoints don register yet.",
+    "documentUploadedSuccess": "{{name}} don upload well.",
+    "documentUploadError": "No fit upload supporting document.",
+    "deleteItemError": "No fit delete checklist item.",
+    "titleRequired": "Checklist item title must dey.",
+    "addNewItem": "Add New Checklist Item",
+    "rejectedFlagTitle": "Dem Reject Am: Need Correction",
+    "itemTitlePlaceholder": "e.g., Reconcile main operating bank account",
+    "itemDescription": "Description / Guidance",
+    "itemDescPlaceholder": "Explain wetin dem need or supporting document...",
+    "responsibleParty": "Person Wey Get Work",
+    "assigneePlaceholder": "Name or team",
+    "categoryPlaceholder": "e.g., Cash & Bank",
+    "startDate": "Start Date",
+    "submittedDate": "Submitted Date",
+    "completedDate": "Completed Date",
+    "statusAwaitingReview": "Dey wait check",
+    "uploadDocument": "Upload Supporting File",
+    "createItemBtn": "Add Item"
   },
   "review": {
     "title": "Auditor Review Space",
@@ -801,7 +835,7 @@
     "rejectTitle": "Reject Audit Proof Paper",
     "approveConfirmation": "You sure say you wan approve \"{{title}}\"?",
     "rejectConfirmation": "You sure say you wan reject \"{{title}}\"?",
-    "notesLabel": "Auditor Note (If you want)",
+    "notesLabel": "Auditor Note",
     "notesPlaceholder": "Write note for client Accounting Team...",
     "confirmApprove": "Confirm Say E Good",
     "confirmReject": "Confirm Say You Reject Am",
@@ -847,7 +881,7 @@
     "notApprovedOption": "Not Approved",
     "approvedTitle": "Audit Checklist and Supporting Documents: Approved",
     "notApprovedTitle": "Audit Checklist and Supporting Documents: Not Approved",
-    "approvedNotesLabel": "Approval Notes (Optional)",
+    "approvedNotesLabel": "Approval Notes",
     "reasonForNotApproved": "Reason for Not Approved",
     "notApprovedReasonRequired": "Reason is required when you mark an item as Not Approved.",
     "notApprovedReasonPlaceholder": "Explain clear why this checklist item or document no pass and which correction dem must do...",
@@ -858,7 +892,8 @@
     "overdueAttention": "Submissions wey overdue for Auditor decision",
     "pendingAttention": "Submissions wey dey wait for Auditor decision",
     "attentionDesc": "Review documentary evidence quick make accounting team continue their work.",
-    "filterPendingOnly": "Focus on Pending"
+    "filterPendingOnly": "Focus on Pending",
+    "rejectedBy": "Person wey reject am"
   },
   "notifications": {
     "title": "Alert Room",
@@ -926,7 +961,7 @@
     "searchPlaceholder": "Find by who do am, action, or word...",
     "actionType": "Action Type",
     "allActions": "All Actions",
-    "startDate": "From Date",
+    "startDate": "from Date",
     "endDate": "To Date",
     "clearFilters": "Clear Filters",
     "timelineLabel": "Audit Timeline",
@@ -1234,7 +1269,7 @@
       "event5": "Decision recorded with clear reason",
       "event6": "Audit Work Don Lock & Archive",
       "event7": "Permanent record dey available anytime",
-      "readonlyTitle": "Engagement Audit Trail (Read-Only)",
+      "readonlyTitle": "Engagement Audit Trail",
       "multiYearPreserved": "Multi-Year Record Preserved",
       "retainedForever": "Retained Forever",
       "loggedAndSealed": "Logged & Sealed",
@@ -1413,9 +1448,9 @@
     "auditor": "Lead Auditor",
     "auditManager": "Audit Engagement Manager",
     "accountingManager": "Accounting Engagement Manager",
-    "accountingMember": "Company Accounting Team Member",
+    "accountingMember": "Accounting Team Person",
     "accountingLead": "Accounting Team Lead",
-    "admin": "System Admin Oga",
+    "admin": "System Oga",
     "unassigned": "Authorized User",
     "default": "Team Member",
     "auditorPlural": "Auditor People",
@@ -1450,7 +1485,7 @@
     "returnHome": "← Go Back to FinAuditEase",
     "authoritativeNoticeBody": "Sabi Africa Innovations Limited dey provide software workflow technology only and no dey give accounting, audit, tax, legal, or investment advice. The English version of these Terms na the main legal document under Nigerian law. If any difference dey for translation, the English text go carry the day.",
     "searchTerms": "Search sections...",
-    "officialDocument": "Official Corporate Document",
+    "officialDocument": "Official Company Document",
     "registeredOffice": "Registered Office:",
     "generalEmail": "General Email:",
     "securityEmail": "Security Email:"
@@ -1489,10 +1524,10 @@
     "badge": "Audit Module"
   },
   "financeModule": {
-    "title": "Finance Module",
-    "badge": "Finance Module",
-    "operationsTitle": "Finance Module: Operations & Verification",
-    "operationsSubtitle": "Year-round month-end checklists, pre-audit runways, and physical asset verification register."
+    "title": "Accounting Module",
+    "badge": "Accounting Module",
+    "operationsTitle": "Accounting Module: Operations & Controls",
+    "operationsSubtitle": "Year-round weekly checkpoints, month-end checklists, and pre-audit readiness runways."
   },
   "assets": {
     "registerTitle": "Asset Verification Register",
@@ -1600,11 +1635,39 @@
     "backendPendingDesc": "Engineering team never deploy backend communication endpoint yet. Under audit integrity rules, we no dey make fake messages. Real records go show once backend dey live.",
     "awaitingBackendContract": "Dey Wait For Backend Service Deployment",
     "attachDocument": "Attach Evidentiary Document",
-    "composerPlaceholderGroup": "Message engagement team... (Press Enter to send)",
-    "composerPlaceholderPrivate": "Send private message... (Press Enter to send)",
+    "composerPlaceholderGroup": "Message engagement team...",
+    "composerPlaceholderPrivate": "Send private message...",
     "messageContent": "Message Content",
     "sendMessage": "Send Message",
     "composerRegulatoryHint": "Messages wey you send here dey saved permanently for audit working papers.",
+    "chatHeading": "Chat",
+    "filterAll": "All",
+    "filterUnread": "Unread",
+    "filterMeetingChats": "Meeting chats",
+    "favourites": "Favourites",
+    "chatsSection": "Chats",
+    "newChat": "New chat",
+    "recordingReady": "Recording don ready",
+    "searchInConversation": "Search inside chat",
+    "audioCall": "Audio meeting",
+    "videoCall": "Video meeting",
+    "conversationInfo": "Chat details",
+    "meetingStartedEvent": "Meeting don start",
+    "meetingEndedEvent": "Meeting don end",
+    "recordingLabel": "Recording",
+    "playback": "Play",
+    "recordingUnavailable": "Recording no dey",
+    "recordingProcessing": "Recording dey process...",
+    "activeMeetingPanel": "Meeting Dey Go On",
+    "muteMic": "Mute mic",
+    "unmuteMic": "Unmute mic",
+    "turnCameraOff": "Off camera",
+    "turnCameraOn": "On camera",
+    "shareScreen": "Share screen",
+    "leaveMeeting": "Comot",
+    "endMeetingForAll": "End meeting",
+    "typeMessagePlaceholder": "Type a message",
+    "insertEmoji": "Put emoji",
     "messageEndpointPending": "Backend message endpoint dey wait for deployment. Message no fit deliver until backend service dey live.",
     "scheduleAuditMeeting": "Schedule Audit Meeting",
     "auditEngagement": "Audit Engagement",
@@ -1626,7 +1689,7 @@
     "agenda": "Meeting Agenda & Scope",
     "agendaPlaceholder": "Explain the accounting area, standard references, documents, and inspection points...",
     "recordingGovernancePolicy": "Recording Governance Policy",
-    "policyMandatory": "Mandatory Recording (Statutory Audit Evidence)",
+    "policyMandatory": "Mandatory Recording",
     "policyMandatoryDesc": "Required for evidence walkthroughs and closing meetings. All participants must give clear consent before meeting fit start.",
     "policyOptional": "Optional Recording",
     "policyOptionalDesc": "Recording go start if all participating members agree.",
@@ -1646,7 +1709,7 @@
     "schedulingEndpointPending": "Backend meeting scheduling endpoint POST /api/v1/communication/meetings never deploy. Real meeting invitation no fit send until backend support finish.",
     "auditMeetingRoom": "Audit Meeting Room",
     "recordingActiveAria": "Meeting dey recorded now for audit evidence",
-    "recordingActiveLabel": "● RECORDING ACTIVE (EVIDENTIARY ARCHIVE)",
+    "recordingActiveLabel": "● RECORDING ACTIVE",
     "participantConsentRequired": "Participant Consent Dey Required",
     "consentGateTitle": "Mandatory Meeting Recording Consent",
     "consentGateDescription": "Dem designate this audit meeting for mandatory recording under regulatory assurance standards. Audio, video, and screen sharing go be recorded, processed, and kept permanently for engagement evidence archive.",
@@ -1664,10 +1727,10 @@
     "videoGateway": "Video Gateway Provider",
     "recordingPipeline": "Server-Side Recording Pipeline",
     "consentLedger": "Participant Consent Ledger",
-    "evidenceRetention": "Evidence Retention (WORM)",
+    "evidenceRetention": "Evidence Retention",
     "active": "Active",
     "serverPipelinePending": "Dey Wait For Server Pipeline",
-    "consentGateOperational": "Operational (Enforced by Policy Gate)",
+    "consentGateOperational": "Operational",
     "wormStoragePending": "Dey Wait For WORM Storage Deployment",
     "defaultProviderNotes": "FinAuditEase strictly forbid unauthenticated video links or third-party links wey expose sensitive audit evidence inside URL query parameters. Media streaming go start automatically once backend gateway deployment is certified.",
     "sessionSummary": "Session Summary",
@@ -1836,7 +1899,7 @@
       "exportCsv": "Admin: Export Registry (CSV)",
       "searchPlaceholder": "Search auditor by name, firm, or membership #...",
       "filterBody": "Admin: Filter by Professional Body",
-      "allBodies": "Admin: All Professional Bodies (ICAN, ANAN, ACCA, ICAEW)",
+      "allBodies": "Admin: All Professional Bodies",
       "tableAuditor": "Auditor & Firm",
       "tableBody": "Admin: Professional Body",
       "tableMembership": "Admin: License / Membership #",
@@ -1894,7 +1957,7 @@
       "description": "Check company licensing tiers, renewal times, and payment status across all companies and audit firms.",
       "syncGateway": "Sync Payment Gateway",
       "exportCsv": "Export List (CSV)",
-      "pciNoticeTitle": "Zero Payment Secret Exposure (PCI-DSS)",
+      "pciNoticeTitle": "Zero Payment Secret Exposure",
       "pciNoticeDesc": "FinAuditEase never stores or shows card numbers, CVV, or private API keys on the admin frontend. All payments are verified using secure encrypted webhook signatures.",
       "syncNoticeHeader": "Payment Gateway Connection Boundary",
       "gatewaySyncNotice": "Server payment reconciliation endpoint POST /api/v1/admin/subscriptions/sync dey wait for server deployment. Current records match verified company agreements.",
@@ -1930,7 +1993,7 @@
       "title": "Admin Activities & Legal Compliance Audit Trail",
       "description": "Permanent tamper-proof record tracking sign ins, security adjustments, role assignments, and admin activities.",
       "exportPdfBtn": "Admin: Export Certified Audit Trail (PDF)",
-      "immutabilityTitle": "Legal WORM Standard (Write Once, Read Many)",
+      "immutabilityTitle": "Legal WORM Standard",
       "immutabilityDesc": "Under Financial Reporting Council of Nigeria and international assurance rules, audit trail records cannot be deleted by anyone. Every record carries cryptographic SHA-256 verification.",
       "exportError": "PDF export failed. Abeg check your backend connection.",
       "searchPlaceholder": "Admin: Search by actor, action, IP, or details...",
@@ -1992,7 +2055,7 @@
       "auditReportTitle": "Audit Trail & Tamper-Proof Certification",
       "auditReportSubtitle": "Cryptographic ledger conforming to ISA 230 / SAS 103 standards",
       "exportAuditCsv": "Admin: Export Compliance Ledger (CSV)",
-      "wormStandardTitle": "Legal WORM Standard (Write Once, Read Many)",
+      "wormStandardTitle": "Legal WORM Standard",
       "exportCsv": "Admin: Export Current Report (CSV)",
       "regulatoryNoticeTitle": "Admin: Statutory Financial Audit Reporting & WORM Preservation",
       "regulatoryNoticeDesc": "Reports wey dey this platform follow Nigerian Financial Reporting Council and international audit rules. Everything wey you export get proof for immutable audit trail.",
@@ -2029,7 +2092,7 @@
       "matrixDocumentAccess": "Admin: Document Access",
       "matrixAdminAccess": "Admin: Admin Platform Access",
       "securityTitle": "Company Security Policies & Inactivity Boundary",
-      "labelInactivityTimeout": "Inactivity Timeout for Session (Minutes)",
+      "labelInactivityTimeout": "Inactivity Timeout for Session",
       "enforce2faTitle": "Compulsory Two-Factor Authentication (2FA)",
       "saveSecurityBtn": "Admin: Apply Security Policies",
       "languagesTitle": "Approved Languages & Regions",
@@ -2050,7 +2113,7 @@
       "matrixRoleAuditor": "Admin: Lead Auditor",
       "matrixDescAuditor": "PBC requests, document review, checklist verification, meetings",
       "matrixRoleFinance": "Admin: Corporate Accounting Team",
-      "matrixDescFinance": "Admin: Finance checklists (Weekly, Month-End, Pre-Audit), asset register, PBC upload",
+      "matrixDescFinance": "Admin: Finance checklists, asset register, PBC upload",
       "matrixDocFinance": "Admin: Own Organisation Engagements Only",
       "securityDesc": "Enforce session timeouts, two-factor authentication (2FA), and account lockout rules."
     },
@@ -2134,7 +2197,7 @@
       "kpiConsent": "Consent Agreement Signed",
       "tableAria": "Admin: Communication Channels List",
       "consentLedgerHeading": "Admin: Affirmative Consent Ledger Active",
-      "consentLedgerBody": "All people for inside this channel agree make we record audio/video as Nigerian Data Protection Regulation (NDPR) and audit standards talk."
+      "consentLedgerBody": "All people for inside this channel agree make we record audio/video as Nigerian Data Protection Regulation and audit standards talk."
     },
     "notifications": {
       "title": "Admin: Platform Notifications & Emergency Broadcasts",
@@ -2159,7 +2222,7 @@
       "publishSuccess": "Platform announcement don publish successfully!",
       "targetAudience": "Admin: Target Audience",
       "audAll": "All Users (Auditors + Accounting People)",
-      "audAuditors": "Admin: Auditors Only (Lead & Audit Managers)",
+      "audAuditors": "Admin: Auditors Only",
       "audAccounting": "Admin: Corporate Accounting Teams Only",
       "severity": "Admin: Severity Level",
       "sevInfo": "Admin: Informational Notice",
@@ -2296,7 +2359,7 @@
     "noAuditorData": "No auditor assignment data recorded.",
     "highWorkload": "High Workload",
     "available": "Available",
-    "managerReviewQueue": "Managerial Review Queue (Quality Control)",
+    "managerReviewQueue": "Managerial Review Queue",
     "openReviewCentre": "Open Review Centre",
     "allEvidenceReviewed": "All submitted client evidence don dey reviewed.",
     "zeroPendingQualityControl": "Zero pending quality control approvals in the manager queue.",
@@ -2307,5 +2370,315 @@
     "tableDueDate": "Due Date",
     "tableAction": "Action",
     "review": "Review"
+  },
+  "charts": {
+    "auditRequestsTitle": "Audit Request Pipeline",
+    "auditRequestsSubtitle": "Current status across active engagements",
+    "accountingRequestsSubtitle": "Your assigned PBC submissions and review status",
+    "managerPortfolioSubtitle": "Quality control status across all client engagements",
+    "engagementsOverviewTitle": "How Audit Work Dey Go",
+    "engagementsOverviewSubtitle": "Active, in-review, overdue, and completed audits",
+    "checklistReadinessTitle": "Accounting Checklist Readiness",
+    "checklistReadinessSubtitle": "Completion percentage for Weekly, Month-End, and Pre-Audit",
+    "adminUsersDistributionTitle": "How Users Spread for Platform",
+    "adminUsersDistributionSubtitle": "Registered users for Audit, Accounting, and Admin",
+    "adminRequestHealthTitle": "Platform Audit Request Health",
+    "adminRequestHealthSubtitle": "Total PBC workflow health across all organisations",
+    "requestsLabel": "Requests",
+    "noData": "No record dey yet."
+  },
+  "demoData": {
+    "engagements": {
+      "eng-2026-001": {
+        "title": "FY2026 Statutory Money Audit"
+      },
+      "eng-2026-002": {
+        "title": "Q3 Control & Income Check"
+      },
+      "eng-2026-003": {
+        "title": "FY2026 Tax & Statutory Payment Review"
+      },
+      "eng-2025-004": {
+        "title": "FY2025 Year-End Statutory Audit"
+      }
+    },
+    "milestones": {
+      "ms-001": {
+        "title": "Planning & Risk Check Sign-Off"
+      },
+      "ms-002": {
+        "title": "Mid-Term Trial Balance & Cash Cut-Off Check"
+      },
+      "ms-003": {
+        "title": "Final Check of PBC Evidence Pack"
+      },
+      "ms-004": {
+        "title": "Draft Audit Report & Management Letter"
+      }
+    },
+    "auditRequests": {
+      "req-2026-001": {
+        "title": "Signed October & November Bank Reconciliation Statements",
+        "description": "Give us signed bank reconciliation for all NGN and USD accounts plus stamped bank statements.",
+        "rejectionReason": "Zenith Bank operating account page 3 dey missing and October unpresented cheque list no match GL 1010.",
+        "reviewNotes": "Abeg upload full stamped statement and updated tie-out."
+      },
+      "req-2026-002": {
+        "title": "Trial Balance & General Ledger Extract from Jan to Nov 2026",
+        "description": "Export full trial balance and general ledger transactions inside Excel or CSV.",
+        "reviewNotes": "Don submit give Lead Auditor to check completeness."
+      },
+      "req-2026-003": {
+        "title": "Customer Debt Ageing Schedule & Bad Debt Provision",
+        "description": "Show customer debt ageing periods and IFRS 9 expected credit loss workings."
+      },
+      "req-2026-004": {
+        "title": "PAYE, VAT & WHT Payment Receipts from NRS and FIRS",
+        "description": "Upload official FIRS and LIRS tax payment receipts plus monthly salary schedules.",
+        "reviewNotes": "All 10 months don verify against tax control ledger."
+      },
+      "req-2026-005": {
+        "title": "Top 20 Income Contracts & Delivery Waybill Samples",
+        "description": "Give us signed customer contracts and delivery waybills for cut-off check."
+      },
+      "req-2026-006": {
+        "title": "Supplier Debt & Unpaid Expenses Cut-Off List",
+        "description": "Give us vendor invoices and accrued expenses schedule after period end.",
+        "reviewNotes": "Abeg explain accrual reversal journal JV-2026-114."
+      }
+    },
+    "requestComments": {
+      "cmt-001": {
+        "content": "Dem reject am because page 3 of Zenith Bank statement dey missing and unpresented cheque total get ₦145,000 difference."
+      },
+      "cmt-002": {
+        "content": "We don hear: treasury dey collect stamped page 3 from bank and we go upload am again today."
+      }
+    },
+    "reviews": {
+      "rev-2026-001": {
+        "title": "Signed October & November Bank Reconciliation Statements",
+        "description": "Bank reconciliation pack and stamped Zenith Bank statements.",
+        "rejectionReason": "Zenith Bank operating account page 3 dey missing and October unpresented cheque list no match GL 1010."
+      },
+      "rev-2026-002": {
+        "title": "Trial Balance & General Ledger Extract from Jan to Nov 2026",
+        "description": "Full unadjusted trial balance and general ledger details."
+      },
+      "rev-2026-003": {
+        "title": "Top 20 Income Contracts & Delivery Waybill Samples",
+        "description": "Customer contracts and signed delivery waybills."
+      },
+      "rev-2026-004": {
+        "title": "PAYE, VAT & WHT Payment Receipts from NRS and FIRS",
+        "description": "Official statutory tax payment evidence."
+      }
+    },
+    "reviewFeedback": {
+      "fb-001": {
+        "comment": "Abeg attach the missing bank statement page and updated cheque list."
+      },
+      "fb-002": {
+        "comment": "Don verify against FIRS TaxPro-Max receipts and GL tax control accounts."
+      }
+    },
+    "documents": {
+      "doc-001": {
+        "rejectionReason": "Page 3 of Zenith Bank stamped statement and FX tie-out dey missing.",
+        "comment": "We go upload full stamped PDF soon."
+      },
+      "doc-002": {
+        "comment": "Unadjusted Trial Balance as at 30 Nov 2026."
+      }
+    },
+    "checklists": {
+      "chk-weekly-2026-w48": {
+        "title": "Weekly Money Controls & Reconciliation",
+        "periodLabel": "Week 48 (23 Nov to 29 Nov 2026)"
+      },
+      "chk-month-end-2026-11": {
+        "title": "Month-End Close Checklist",
+        "periodLabel": "November 2026"
+      },
+      "chk-pre-audit-2026": {
+        "title": "Pre-Audit Readiness Checklist",
+        "periodLabel": "FY2026 Statutory Audit Runway"
+      }
+    },
+    "checklistItems": {
+      "wk-item-1": {
+        "title": "Balance main NGN bank account & petty cash",
+        "description": "Match daily bank money in and out with cashbook."
+      },
+      "wk-item-2": {
+        "title": "Match supplier delivery notes with approved invoices",
+        "description": "Check PO, GRN and Invoice before weekly payment."
+      },
+      "wk-item-3": {
+        "title": "Post weekly customer payments & clear pending receipts",
+        "description": "Allocate customer transfer money and clear old pending balance.",
+        "notes": "We dey wait narration from customer treasury desk for two payments."
+      },
+      "wk-item-4": {
+        "title": "Check salary journal & statutory deductions",
+        "description": "Cross-check PAYE, pension, and NHF deductions with salary list."
+      },
+      "me-item-1": {
+        "title": "Finish all bank & cash account reconciliations",
+        "description": "Balance NGN and USD bank accounts and attach signed packs.",
+        "rejectionReason": "FX revaluation difference of ₦82,400 for USD Domiciliary account no get explanation."
+      },
+      "me-item-2": {
+        "title": "Post monthly depreciation & prepayment schedules",
+        "description": "Run monthly depreciation journal and match NBV with fixed asset list."
+      },
+      "me-item-3": {
+        "title": "Calculate and pay monthly PAYE & Pension filings",
+        "description": "Check PAYE list and prepare payment before 10th statutory deadline."
+      },
+      "me-item-4": {
+        "title": "Balance intercompany accounts & accrued expenses",
+        "description": "Make sure zero uneliminated difference dey between sister companies."
+      },
+      "me-item-5": {
+        "title": "Prepare monthly VAT & WHT return schedules",
+        "description": "Balance output/input VAT and WHT credit notes before filing."
+      },
+      "pa-item-1": {
+        "title": "Gather unadjusted Trial Balance & Chart of Accounts mapping",
+        "description": "Make sure all GL accounts match IFRS financial report lines."
+      },
+      "pa-item-2": {
+        "title": "Gather bank confirmation letters & year-end cut-off list",
+        "description": "Prepare bank confirmation letters for all active banks.",
+        "rejectionReason": "Authorised signatory mandate dey missing for Access Bank confirmation request."
+      },
+      "pa-item-3": {
+        "title": "Prepare customer & supplier balance confirmation list",
+        "description": "Select top 25 debtors and suppliers for external audit confirmation."
+      },
+      "pa-item-4": {
+        "title": "Check last year audit adjustments & management letter points",
+        "description": "Write closure status for all FY2025 management letter points."
+      },
+      "pa-item-5": {
+        "title": "Arrange tax clearance certificates & FIRS/NRS history",
+        "description": "Gather CIT, EDT, VAT, and WHT assessment notices and receipts."
+      }
+    },
+    "notifications": {
+      "notif-001": {
+        "title": "Submission Rejected: Bank Reconciliation Statements",
+        "message": "Adebayo Ogunleye reject PBC-2026-001. Page 3 of Zenith Bank statement and GL 1010 tie-out dey missing."
+      },
+      "notif-002": {
+        "title": "Overdue Checklist Item: Month-End Bank Reconciliation",
+        "message": "November 2026 Month-End item #1 don pass deadline and need correction."
+      },
+      "notif-003": {
+        "title": "Evidence Dey Wait Audit Review",
+        "message": "Funke Adeyemi upload FY2026_Unadjusted_Trial_Balance.xlsx for PBC-2026-002."
+      },
+      "notif-004": {
+        "title": "Statutory PAYE Deadline Dey Come",
+        "message": "November 2026 PAYE payment list dey wait supervisor sign-off before 10th deadline."
+      },
+      "notif-005": {
+        "title": "Tax Payment Evidence Don Approve",
+        "message": "Lead Auditor don approve PBC-2026-004 (PAYE, VAT & WHT Payment Receipts)."
+      }
+    },
+    "auditTrail": {
+      "at-001": {
+        "description": "Approve and forward Nov2026_Depreciation_Prepayments.xlsx go Document Repository."
+      },
+      "at-002": {
+        "description": "Reject PBC-2026-001 (Zenith_Bank_Rec_Oct_Nov_2026.pdf) because page 3 missing and GL no balance."
+      },
+      "at-003": {
+        "description": "Upload FY2026_Unadjusted_Trial_Balance.xlsx for PBC-2026-002."
+      },
+      "at-004": {
+        "description": "Approve PBC-2026-004 (PAYE, VAT & WHT Payment Receipts)."
+      },
+      "at-005": {
+        "description": "Finish Pre-Audit item #1: Gather unadjusted Trial Balance & Chart of Accounts mapping."
+      },
+      "at-006": {
+        "description": "Create engagement FY2026 Statutory Financial Audit for Kano Agro-Allied Holdings Plc."
+      }
+    },
+    "conversations": {
+      "conv-eng-001": {
+        "title": "FY2026 Statutory Audit: Core Team Channel"
+      },
+      "conv-eng-002": {
+        "title": "Q3 Income Check & Cut-Off Channel"
+      },
+      "conv-priv-001": {
+        "title": "Adebayo Ogunleye & Tunde Bakare"
+      }
+    },
+    "messages": {
+      "msg-001": {
+        "content": "Good morning team. Abeg focus on PBC-2026-001 (Bank Reconciliations) and PBC-2026-002 (Trial Balance) dis week."
+      },
+      "msg-002": {
+        "content": "Note: Dem mark PBC-2026-001 as Rejected because page 3 of Zenith Bank statement no dey."
+      },
+      "msg-003": {
+        "content": "Treasury don send stamped Zenith Bank page 3; we go upload updated pack soon."
+      },
+      "msg-201": {
+        "content": "Thank you as una upload top 20 customer contracts. Sample testing go start tomorrow."
+      },
+      "msg-301": {
+        "content": "We fit check November Month-End FX revaluation journal during Thursday meeting?"
+      }
+    },
+    "meetings": {
+      "mtg-001": {
+        "title": "Cash & Bank Reconciliation Walkthrough",
+        "agenda": "Check October/November bank cut-off steps and FX revaluation controls."
+      },
+      "mtg-002": {
+        "title": "Pre-Audit Readiness & PBC Exception Review",
+        "agenda": "Agree on remaining open PBC items and re-uploading rejected bank statement."
+      }
+    },
+    "recordings": {
+      "rec-001": {
+        "title": "Cash & Bank Reconciliation Walkthrough: Evidence Recording"
+      }
+    },
+    "categories": {
+      "cashEquivalents": "Cash & Bank Money",
+      "generalLedger": "General Ledger & Trial Balance",
+      "accountsReceivable": "Money Wey Customers Owe",
+      "taxationStatutory": "Tax & Government Law",
+      "revenueContracts": "Income & Contracts",
+      "accountsPayable": "Money Wey We Owe Suppliers",
+      "fixedAssets": "Company Property & Equipment",
+      "payrollStatutory": "Salary & Statutory",
+      "cashBank": "Cash & Bank",
+      "payables": "Payables",
+      "receivables": "Receivables",
+      "taxPayroll": "Tax & Salary",
+      "accrualsAssets": "Accruals & Assets",
+      "financingIntercompany": "Financing & Intercompany",
+      "reviewLock": "Review & Lock"
+    },
+    "organizations": {
+      "auditFirm": "Audit Firm",
+      "corporateAccountingEntity": "Company Accounting Office",
+      "corporateAccountingDepartment": "Company Accounting Department"
+    },
+    "demoUsers": {
+      "leadAuditor": "Oga Auditor",
+      "corporateAccountingLead": "Oga Accounting Officer",
+      "auditEngagementManager": "Audit Work Manager",
+      "accountingEngagementManager": "Accounting Work Manager",
+      "systemAdministrator": "System Admin"
+    }
   }
 }

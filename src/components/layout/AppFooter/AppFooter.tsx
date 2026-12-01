@@ -35,7 +35,7 @@ export const AppFooter: React.FC = () => {
           <div className="app-footer-brand-col">
             <Link to="/" className="app-footer-brand" aria-label="FinAuditEase | Powered by Sabi Africa Innovations Limited">
               <img
-                src="/images/sabi-africa-logo.jpg"
+                src="/images/sabi-africa-logo.png"
                 alt="Sabi Africa Innovations Limited Logo"
                 className="app-footer-sabi-logo"
                 width="140"
@@ -43,7 +43,7 @@ export const AppFooter: React.FC = () => {
               />
               <div className="app-footer-brand-text">
                 <span className="app-footer-brand-title">FinAuditEase</span>
-                <span className="app-footer-brand-powered">Powered by Sabi Africa Innovations Limited</span>
+                <span className="app-footer-brand-powered">{t('common.poweredBySabi', 'Powered by Sabi Africa Innovations Limited')}</span>
               </div>
             </Link>
             <p className="app-footer-desc">
@@ -99,6 +99,11 @@ export const AppFooter: React.FC = () => {
                 >
                   {t('navigation.languages')}
                 </a>
+              </li>
+              <li>
+                <Link to="/documentation" className="app-footer-link">
+                  {t('navigation.documentation', 'Documentation')}
+                </Link>
               </li>
               <li>
                 <Link to="/terms-and-conditions" className="app-footer-link">

@@ -138,7 +138,7 @@
   padding: 1px 6px;
   font-size: 10px;
   font-weight: 700;
-  border-radius: var(--radius-full);
+  border-radius: 4px;
   background-color: rgba(0, 0, 0, 0.08);
   margin-left: 4px;
 }
@@ -159,6 +159,7 @@
 
 .checklist-table {
   width: 100%;
+  min-width: 60rem;
   border-collapse: collapse;
   text-align: left;
 }
@@ -173,6 +174,11 @@
   letter-spacing: 0.05em;
   border-bottom: 1px solid var(--border-subtle);
   white-space: nowrap;
+}
+
+.checklist-table th:first-child,
+.checklist-table td:first-child {
+  min-width: 19rem;
 }
 
 .checklist-table td {
@@ -192,6 +198,10 @@
   color: var(--color-slate-900);
   margin: 0;
   font-size: var(--font-size-sm);
+  line-height: 1.45;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
   cursor: default;
 }
 
@@ -199,7 +209,10 @@
   font-size: var(--font-size-xs);
   color: var(--text-muted);
   margin: var(--spacing-1) 0 0 0;
-  line-height: var(--line-height-normal);
+  line-height: 1.5;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
   cursor: default;
 }
 

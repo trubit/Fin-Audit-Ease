@@ -1,4 +1,5 @@
 import React from 'react'
+import { Flag } from 'lucide-react'
 import { Badge } from '@/components/common/Badge/Badge'
 import { useTranslation } from 'react-i18next'
 import './StatusBadge.css'
@@ -109,14 +110,17 @@ export const StatusBadge: React.FC<StatusBadgeProps> = ({
   }
 
   const displayText = label || defaultLabel
+  const isRejected = normalized === 'REJECTED'
 
   return (
     <Badge
       variant={variant}
-      className={`status-badge status-badge-${size} ${className}`}
+      className={`status-badge status-badge-${size} ${isRejected ? 'is-rejected-flag' : ''} ${className}`}
       aria-label={`Status: ${displayText}`}
     >
-      <span className="status-badge-dot" aria-hidden="true" />
+      {isRejected && (
+        <Flag size={size === 'sm' ? 11 : 13} className="status-badge-flag" aria-hidden="true" />
+      )}
       <span className="status-badge-text">{displayText}</span>
     </Badge>
   )

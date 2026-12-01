@@ -1,0 +1,250 @@
+.meeting-pip-panel {
+  position: absolute;
+  top: 3.75rem;
+  right: 1rem;
+  width: 280px;
+  background-color: #1c1c1c;
+  color: #f9fafb;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
+  z-index: 25;
+  overflow: hidden;
+  font-family: var(--font-body, "Poppins", sans-serif);
+  animation: modalFadeIn 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.meeting-pip-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  background-color: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.meeting-pip-status {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.meeting-pip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #ef4444;
+  flex-shrink: 0;
+}
+
+.meeting-pip-title {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #f9fafb;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meeting-pip-timer {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #9ca3af;
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.meeting-pip-expand-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  color: #d1d5db;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.meeting-pip-expand-btn:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.meeting-pip-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  padding: 8px;
+}
+
+.meeting-pip-tile {
+  background-color: #262930;
+  border: 1.5px solid transparent;
+  border-radius: 8px;
+  height: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 150ms ease;
+}
+
+.meeting-pip-tile.is-speaking {
+  border-color: var(--green-accent, #3dbe80);
+}
+
+.meeting-pip-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: var(--green-deep, #1a6b4a);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.meeting-pip-tile-footer {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 3px 6px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.meeting-pip-name {
+  font-size: 0.65rem;
+  font-weight: 500;
+  color: #f3f4f6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.meeting-pip-icons {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.meeting-pip-icons .is-off {
+  color: #f87171;
+}
+
+.meeting-pip-icons .is-on {
+  color: #34d399;
+}
+
+.meeting-pip-gateway-note {
+  display: flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.35rem 0.65rem;
+  background-color: rgba(245, 158, 11, 0.14);
+  color: #fcd34d;
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+
+.meeting-pip-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+  padding: 0.5rem 0.65rem;
+  background-color: rgba(0, 0, 0, 0.28);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.meeting-pip-ctrl-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.1);
+  color: #f9fafb;
+  border: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.meeting-pip-ctrl-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.meeting-pip-ctrl-btn.is-muted {
+  background-color: rgba(239, 68, 68, 0.22);
+  color: #fca5a5;
+}
+
+.meeting-pip-ctrl-btn.is-active {
+  background-color: var(--green-deep, #1a6b4a);
+  color: #ffffff;
+}
+
+.meeting-pip-leave-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: 32px;
+  padding: 0 0.65rem;
+  border-radius: 8px;
+  background-color: #dc2626;
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+}
+
+.meeting-pip-leave-btn:hover {
+  background-color: #b91c1c;
+}
+
+.meeting-pip-end-btn {
+  height: 32px;
+  padding: 0 0.55rem;
+  border-radius: 8px;
+  background-color: rgba(220, 38, 38, 0.2);
+  border: 1px solid rgba(248, 113, 113, 0.4);
+  color: #fecaca;
+  font-size: 0.7rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (max-width: 1023px) {
+  .meeting-pip-panel {
+    position: relative;
+    top: auto;
+    right: auto;
+    width: 100%;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+  }
+
+  .meeting-pip-grid {
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  }
+}
+

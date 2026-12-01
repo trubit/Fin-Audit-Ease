@@ -211,7 +211,7 @@ export const ChecklistsPage: React.FC = () => {
                     id: 'weekly-current',
                     type: 'WEEKLY_CHECKPOINT',
                     title: t('checklists.weeklyTitle', 'Weekly Checklist'),
-                    periodLabel: 'Week 43 (19 Oct – 25 Oct 2026)',
+                    periodLabel: 'Week 43 (19 Oct to 25 Oct 2026)',
                     reportingWeek: 43,
                     items: buildWeeklyItemsForWeek('weekly-current', 43, '2026-10-25'),
                     totalItemsCount: 9,

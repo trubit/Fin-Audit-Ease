@@ -15,7 +15,9 @@ import type { Engagement } from '@/features/engagements/types'
 import type { UserProfile } from '@/features/auth/types'
 import type { Checklist } from '@/features/checklists/types'
 import { formatUserRole } from '@/features/auth/utils/roleUtils'
+import { DonutChart, BarChart } from '@/components/common/Charts'
 import { formatDate, getYearEndInfo } from '@/utils/dateUtils'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import './AccountingManagerDashboardView.css'
 
 export interface AccountingManagerDashboardViewProps {
@@ -64,6 +66,19 @@ export const AccountingManagerDashboardView: React.FC<AccountingManagerDashboard
     [outstandingRequests]
   )
 
+  const rejectedRequestsCount = useMemo(
+    () => auditRequests.filter((r) => r.status === 'REJECTED').length,
+    [auditRequests]
+  )
+
+  const overdueChecklistItemsCount = useMemo(
+    () =>
+      (weeklyChecklist?.overdueItemsCount || 0) +
+      (monthEndChecklist?.overdueItemsCount || 0) +
+      (preAuditChecklist?.overdueItemsCount || 0),
+    [weeklyChecklist, monthEndChecklist, preAuditChecklist]
+  )
+
   // Statutory Tax Deadlines (Nigerian Finance Act / CITA / PITA)
   const taxSchedules = useMemo(() => {
     const now = new Date()
@@ -108,10 +123,10 @@ export const AccountingManagerDashboardView: React.FC<AccountingManagerDashboard
           </div>
           <div>
             <h1 className="acc-manager-ribbon-title">
-              {formatUserRole(user?.role, t)} • {user?.fullName || t('roles.accountingManager', 'Corporate Accounting Manager')}
+              {formatUserRole(user?.role, t)}
             </h1>
             <p className="acc-manager-ribbon-subtitle">
-              {user?.organizationName || 'Corporate Accounting Department'} • {t('accManager.ribbonSubtitle', 'Internal Controls & Audit Readiness')}
+              {localizeRecordText(t, 'organizations', user?.organizationName || 'Corporate Accounting Department', user?.organizationName || 'Corporate Accounting Department')} | {t('accManager.ribbonSubtitle', 'Internal Controls & Audit Readiness')}
             </p>
           </div>
         </div>
@@ -138,7 +153,59 @@ export const AccountingManagerDashboardView: React.FC<AccountingManagerDashboard
             <span className="acc-manager-metric-val">{yearEndInfo.daysRemaining ?? '-'}</span>
             <span className="acc-manager-metric-lbl">{t('accManager.daysToYearEnd', 'Days to Year-End')}</span>
           </div>
+          <div className="acc-manager-metric-card">
+            <span
+              className="acc-manager-metric-val"
+              style={{ color: rejectedRequestsCount > 0 ? '#f87171' : '#ffffff' }}
+            >
+              {rejectedRequestsCount}
+            </span>
+            <span className="acc-manager-metric-lbl">{t('auditRequests.statusRejected', 'Rejected')}</span>
+          </div>
+          <div className="acc-manager-metric-card">
+            <span
+              className="acc-manager-metric-val"
+              style={{ color: overdueChecklistItemsCount > 0 ? '#fde047' : '#ffffff' }}
+            >
+              {overdueChecklistItemsCount}
+            </span>
+            <span className="acc-manager-metric-lbl">{t('dashboard.overdueChecklists', 'Overdue Checklists')}</span>
+          </div>
         </div>
+      </div>
+
+      {/* Accounting Manager Analytics Charts */}
+      <div className="dashboard-charts-grid">
+        <BarChart
+          title={t('charts.checklistReadinessTitle', 'Accounting Checklist Readiness')}
+          subtitle={t('charts.checklistReadinessSubtitle', 'Completion percentage across Weekly, Month-End, and Pre-Audit')}
+          emptyMessage={t('charts.noData', 'No records available yet.')}
+          data={[
+            { label: t('navigation.weekly', 'Weekly Checklist'), value: weeklyPct, maxValue: 100, color: '#0284c7', unit: '%' },
+            { label: t('navigation.monthEndClose', 'Month-End Close Checklist'), value: monthEndPct, maxValue: 100, color: '#1a6b4a', unit: '%' },
+            {
+              label: t('navigation.preAudit', 'Pre-Audit Preparation'),
+              value: preAuditChecklist?.totalItemsCount
+                ? Math.round((preAuditChecklist.completedItemsCount / preAuditChecklist.totalItemsCount) * 100)
+                : 0,
+              maxValue: 100,
+              color: '#059669',
+              unit: '%',
+            },
+          ]}
+        />
+        <DonutChart
+          title={t('charts.auditRequestsTitle', 'Audit Request Pipeline')}
+          subtitle={t('charts.accountingRequestsSubtitle', 'Your assigned PBC submissions and review statuses')}
+          centerLabel={t('charts.requestsLabel', 'Requests')}
+          emptyMessage={t('charts.noData', 'No records available yet.')}
+          segments={[
+            { label: t('auditRequests.statusOpen', 'Pending Action'), value: auditRequests.filter((r) => r.status === 'OPEN').length, color: '#f59e0b' },
+            { label: t('auditRequests.statusInReview', 'Under Review'), value: auditRequests.filter((r) => r.status === 'SUBMITTED' || r.status === 'IN_REVIEW').length, color: '#0284c7' },
+            { label: t('auditRequests.statusAccepted', 'Approved'), value: auditRequests.filter((r) => r.status === 'ACCEPTED').length, color: '#1a6b4a' },
+            { label: t('auditRequests.statusRejected', 'Rejected'), value: rejectedRequestsCount, color: '#dc2626' },
+          ]}
+        />
       </div>
 
       {/* Statutory Tax Compliance Radar */}
@@ -280,10 +347,10 @@ export const AccountingManagerDashboardView: React.FC<AccountingManagerDashboard
                 >
                   <div>
                     <div style={{ fontWeight: 700, fontSize: '0.875rem', color: '#0f172a' }}>
-                      {req.title}
+                      {localizeRecordText(t, 'auditRequests', req.id, req.title)}
                     </div>
                     <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: 2 }}>
-                      {req.referenceCode} • {t('auditRequests.dueDate', 'Due')}: {formatDate(req.dueDate)}
+                      {req.referenceCode} | {t('auditRequests.dueDate', 'Due')}: {formatDate(req.dueDate)}
                     </div>
                     <div style={{ fontSize: '0.75rem', color: req.assigneeName ? '#047857' : '#b45309', marginTop: 2 }}>
                       <UserCheck size={12} style={{ display: 'inline', marginRight: 3 }} aria-hidden="true" />

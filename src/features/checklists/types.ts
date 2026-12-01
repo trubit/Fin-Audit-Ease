@@ -8,9 +8,11 @@ export type ChecklistType = 'WEEKLY_CHECKPOINT' | 'MONTH_END_CLOSE' | 'PRE_AUDIT
 export type ChecklistItemStatus =
   | 'NOT_STARTED'
   | 'IN_PROGRESS'
+  | 'AWAITING_REVIEW'
   | 'COMPLETED' // Mapped to user-facing "Done"
   | 'DONE'
   | 'REVIEWED'
+  | 'REJECTED'
   | 'NOT_APPLICABLE'
 
 export interface ChecklistAttachedDocument {
@@ -32,9 +34,15 @@ export interface ChecklistItem {
   readonly status: ChecklistItemStatus
   readonly assignedToUserId?: string
   readonly assignedToUserName?: string
+  readonly startDate?: string
   readonly dueDate?: string
   readonly statutoryDueDate?: string
   readonly internalTargetDate?: string // Labeled user-facing as "Complete by"
+  readonly submittedAt?: string
+  readonly submittedByUserName?: string
+  readonly rejectedAt?: string
+  readonly rejectedByUserName?: string
+  readonly rejectionReason?: string
   readonly isOverdue?: boolean
   readonly isInternalTargetPassed?: boolean
   readonly notes?: string
@@ -93,15 +101,33 @@ export interface ChecklistListParams {
   readonly weekNumber?: number
 }
 
+export interface CreateChecklistItemPayload {
+  readonly title: string
+  readonly description?: string
+  readonly category?: string
+  readonly assignedToUserId?: string
+  readonly assignedToUserName?: string
+  readonly startDate?: string
+  readonly dueDate?: string
+  readonly internalTargetDate?: string
+  readonly requiresEvidence?: boolean
+}
+
 export interface UpdateChecklistItemPayload {
+  readonly title?: string
+  readonly description?: string
+  readonly category?: string
   readonly status?: ChecklistItemStatus
   readonly notes?: string
   readonly differenceExplanation?: string
   readonly notApplicableReason?: string
+  readonly startDate?: string
+  readonly dueDate?: string
   readonly internalTargetDate?: string
   readonly assignedToUserId?: string
   readonly assignedToUserName?: string
   readonly timeTakenMinutes?: number
+  readonly requiresEvidence?: boolean
 }
 
 export interface SignOffChecklistPayload {

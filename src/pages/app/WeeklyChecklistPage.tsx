@@ -57,8 +57,8 @@ const generateAvailableWeeks = (): WeekOption[] => {
     const sunStr = sunday.toLocaleDateString(undefined, { day: '2-digit', month: 'short', year: 'numeric' })
     const label =
       i === 0
-        ? `Week ${weekNum} (${monStr} – ${sunStr})`
-        : `Week ${weekNum} (${monStr} – ${sunStr})`
+        ? `Week ${weekNum} (${monStr} to ${sunStr})`
+        : `Week ${weekNum} (${monStr} to ${sunStr})`
 
     weeks.push({
       weekNumber: weekNum,
@@ -154,7 +154,7 @@ export const WeeklyChecklistPage: React.FC = () => {
       title={t('checklists.weeklyTitle', 'Weekly Checklist')}
       subtitle={t(
         'checklists.weeklySubtitle',
-        'Finance Module: Record weekly financial activities, reconcile bank & petty cash, match supplier invoices, and prepare postings for month-end close.'
+        'Accounting Module: Record weekly financial activities, reconcile bank & petty cash, match supplier invoices, and prepare postings for month-end close.'
       )}
       maxWidth="xl"
       actions={
@@ -220,7 +220,7 @@ export const WeeklyChecklistPage: React.FC = () => {
         <Breadcrumbs
           items={[
             { label: t('navigation.dashboard', 'Dashboard'), to: '/dashboard' },
-            { label: t('financeModule.title', 'Finance Module') },
+            { label: t('financeModule.title', 'Accounting Module') },
             { label: t('checklists.weeklyTitle', 'Weekly Checklist') },
           ]}
         />
@@ -230,7 +230,7 @@ export const WeeklyChecklistPage: React.FC = () => {
         {/* Module Identity Pill */}
         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
           <span className="badge badge-success" style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-            {t('financeModule.badge', 'Finance Module')}
+            {t('financeModule.badge', 'Accounting Module')}
           </span>
           <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)' }}>
             {t('checklists.accountingTeamOnly', 'Accounting Team Operational Register')}

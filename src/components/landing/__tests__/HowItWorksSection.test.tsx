@@ -33,7 +33,7 @@ describe('HowItWorksSection Localization', () => {
     await i18n.changeLanguage('ig')
     const html = renderToString(<HowItWorksSection />)
     expect(html).toContain('Ọkwa 01')
-    expect(html).toContain('Ntinye Aka (Engagement)')
+    expect(html).toContain('Ntinye Aka')
     expect(html).toContain('Onye Nyocha')
   })
 

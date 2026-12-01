@@ -58,8 +58,14 @@ export const API_ENDPOINTS = {
     PRE_AUDIT: '/api/v1/checklists/pre-audit',
     MONTH_END: '/api/v1/checklists/month-end',
     WEEKLY: '/api/v1/checklists/weekly',
+    CREATE_ITEM: (checklistId: string) =>
+      `/api/v1/checklists/${checklistId}/items`,
     UPDATE_ITEM: (checklistId: string, itemId: string) =>
       `/api/v1/checklists/${checklistId}/items/${itemId}`,
+    DELETE_ITEM: (checklistId: string, itemId: string) =>
+      `/api/v1/checklists/${checklistId}/items/${itemId}`,
+    UPLOAD_ITEM_DOCUMENT: (checklistId: string, itemId: string) =>
+      `/api/v1/checklists/${checklistId}/items/${itemId}/documents`,
     SUBMIT_FOR_REVIEW: (checklistId: string) =>
       `/api/v1/checklists/${checklistId}/submit-review`,
     SIGN_OFF: (checklistId: string) =>

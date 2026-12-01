@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   CalendarCheck,
   FolderKanban,
@@ -162,10 +163,10 @@ export const CapabilitiesSection: React.FC = () => {
           </div>
 
           <div className="cap-detail-action">
-            <a href="#how-it-works" className="cap-learn-more-link">
-              <span>{t('landing.seeWorkflowInAction', 'See workflow in action')}</span>
-              <ArrowRight size={15} />
-            </a>
+            <Link to="/documentation" className="cap-learn-more-link">
+              <span>{t('navigation.documentation', 'Documentation')}</span>
+              <ArrowRight size={15} aria-hidden="true" />
+            </Link>
           </div>
         </div>
       </div>

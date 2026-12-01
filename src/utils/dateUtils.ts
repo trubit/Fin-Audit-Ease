@@ -37,11 +37,48 @@ export const parseDateSafe = (dateStr?: string): Date | null => {
   return isNaN(d.getTime()) ? null : d
 }
 
+const SHORT_MONTHS_IG = [
+  'Jen',
+  'Feb',
+  'Maa',
+  'Epr',
+  'Mee',
+  'Jun',
+  'Jul',
+  'Ọgọ',
+  'Sep',
+  'Ọkt',
+  'Nọv',
+  'Dis',
+] as const
+
+const SHORT_MONTHS_PCM = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+] as const
+
 export const formatDate = (isoString?: string, locale?: string): string => {
   if (!isoString) return '-'
   try {
     const d = parseDateSafe(isoString)
     if (!d) return isoString
+    const lang = i18n?.language || 'en'
+    if (!locale && lang === 'ig') {
+      return `${d.getDate()} ${SHORT_MONTHS_IG[d.getMonth()]} ${d.getFullYear()}`
+    }
+    if (!locale && lang === 'pcm') {
+      return `${d.getDate()} ${SHORT_MONTHS_PCM[d.getMonth()]} ${d.getFullYear()}`
+    }
     return d.toLocaleDateString(locale || getActiveIntlLocale(), {
       year: 'numeric',
       month: 'short',

@@ -2,6 +2,8 @@ import { apiClient } from '@/services/api/apiClient'
 import { API_ENDPOINTS } from '@/services/api/endpoints'
 import type { ApiResponse } from '@/types/api.types'
 import type { AuditDocument, DocumentClassification, DocumentVersionItem } from '../types'
+import { isMockDataEnabled } from '@/mocks/mock-config'
+import { mockDocumentsService } from '@/mocks/services/mock-documents-reviews.service'
 import {
   documentRepositoryStore,
   type ForwardToRepositoryPayload,
@@ -29,6 +31,7 @@ export const documentService = {
    * to verified repository documents without crashing into an unexpected error screen.
    */
   async getDocuments(params?: DocumentListParams): Promise<ApiResponse<AuditDocument[]>> {
+    if (isMockDataEnabled()) return mockDocumentsService.getDocuments(params)
     try {
       const response = await apiClient.get<AuditDocument[]>(API_ENDPOINTS.DOCUMENTS.LIST, { params })
       if (response && response.data) {
@@ -51,6 +54,7 @@ export const documentService = {
    * Fetch single document metadata from the backend or repository store.
    */
   async getDocumentById(id: string): Promise<ApiResponse<AuditDocument>> {
+    if (isMockDataEnabled()) return mockDocumentsService.getDocumentById(id)
     try {
       return await apiClient.get<AuditDocument>(API_ENDPOINTS.DOCUMENTS.DETAIL(id))
     } catch {
@@ -67,6 +71,7 @@ export const documentService = {
    * Fetch version history for a specific document from the backend.
    */
   async getDocumentVersions(id: string): Promise<ApiResponse<DocumentVersionItem[]>> {
+    if (isMockDataEnabled()) return mockDocumentsService.getDocumentVersions(id)
     try {
       return await apiClient.get<DocumentVersionItem[]>(API_ENDPOINTS.DOCUMENTS.VERSIONS(id))
     } catch {
@@ -84,6 +89,14 @@ export const documentService = {
     meta: DocumentUploadMeta,
     options?: { signal?: AbortSignal }
   ): Promise<ApiResponse<AuditDocument>> {
+    if (isMockDataEnabled()) {
+      return mockDocumentsService.uploadDocument(file, {
+        engagementId: meta.engagementId,
+        auditRequestId: meta.auditRequestId,
+        classification: (meta.classification as DocumentClassification) || 'OTHER',
+        comment: meta.comment,
+      })
+    }
     try {
       const formData = new FormData()
       formData.append('file', file)
@@ -159,6 +172,7 @@ export const documentService = {
    * Remove a draft or unverified document from the backend.
    */
   async deleteDocument(id: string): Promise<ApiResponse<void>> {
+    if (isMockDataEnabled()) return mockDocumentsService.deleteDocument(id)
     return apiClient.delete<void>(API_ENDPOINTS.DOCUMENTS.DELETE(id))
   },
 }

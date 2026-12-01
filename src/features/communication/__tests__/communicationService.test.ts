@@ -181,4 +181,48 @@ describe('Communication Service — Audit Communication and Meeting Centre', () 
     expect(result.success).toBe(true)
     expect(result.data).toEqual([])
   })
+
+  it('fails closed on 403 unauthorized error when sending a message instead of swallowing errors', async () => {
+    const error403 = new AppApiError({
+      code: 'FORBIDDEN',
+      status: 403,
+      userMessage: 'Not authorized for this conversation',
+    })
+    vi.mocked(apiClient.post).mockRejectedValueOnce(error403)
+
+    await expect(
+      communicationService.sendMessage('conv-001', { content: 'Confidential audit note' })
+    ).rejects.toThrow(error403)
+  })
+
+  it('rejects blank message content before making an API request', async () => {
+    await expect(
+      communicationService.sendMessage('conv-001', { content: '   ' })
+    ).rejects.toThrow()
+    expect(apiClient.post).not.toHaveBeenCalled()
+  })
+
+  it('fails closed on 403 unauthorized error when scheduling a meeting', async () => {
+    const error403 = new AppApiError({
+      code: 'FORBIDDEN',
+      status: 403,
+      userMessage: 'Insufficient role permissions',
+    })
+    vi.mocked(apiClient.post).mockRejectedValueOnce(error403)
+
+    await expect(
+      communicationService.scheduleMeeting({
+        title: 'Walkthrough',
+        agenda: 'Controls review',
+        meetingType: 'WALKTHROUGH',
+        scheduledDate: '2026-12-10',
+        startTime: '10:00',
+        durationMinutes: 30,
+        timezone: 'Africa/Lagos',
+        engagementId: 'eng-100',
+        participantUserIds: ['usr-1'],
+        recordingPolicy: 'MANDATORY',
+      })
+    ).rejects.toThrow(error403)
+  })
 })

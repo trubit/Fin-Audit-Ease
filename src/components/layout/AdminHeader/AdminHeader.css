@@ -6,7 +6,7 @@
   top: 0;
   z-index: 50;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  font-family: var(--font-body, "Times New Roman", Times, serif);
+  font-family: var(--font-body, "Poppins", sans-serif);
 }
 
 .admin-header-container {
@@ -55,12 +55,10 @@
 }
 
 .admin-header-sabi-logo {
-  height: 42px;
+  height: 54px;
   width: auto;
-  max-width: 42px;
   flex-shrink: 0;
   object-fit: contain;
-  border-radius: 6px;
 }
 
 .admin-header-brand-text {
@@ -70,7 +68,7 @@
 }
 
 .admin-header-title {
-  font-family: var(--font-display, "Times New Roman", Times, serif);
+  font-family: var(--font-display, "Poppins", sans-serif);
   font-size: 15px;
   font-weight: 800;
   color: #0f172a;
@@ -120,20 +118,12 @@
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border-radius: 9999px;
+  border-radius: 6px;
   background-color: #e8f5ee;
   border: 1px solid #bbf7d0;
   font-size: 11px;
   font-weight: 600;
   color: #1a6b4a;
-}
-
-.admin-header-status-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #10b981;
-  box-shadow: 0 0 6px rgba(16, 185, 129, 0.6);
 }
 
 .admin-header-user-badge {

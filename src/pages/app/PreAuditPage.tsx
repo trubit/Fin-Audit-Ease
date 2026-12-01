@@ -26,6 +26,10 @@ export const PreAuditPage: React.FC = () => {
 
   const isAuditorRole =
     user?.role === 'AUDITOR' || user?.role === 'AUDIT_MANAGER' || user?.role === 'ADMIN'
+  const isManagerRole =
+    user?.role === 'ADMIN' ||
+    user?.role === 'ACCOUNTING_MANAGER' ||
+    user?.role === 'AUDIT_MANAGER'
 
   const { data: response, isLoading, isError, refetch } = usePreAuditChecklist()
   const checklist = response?.data
@@ -39,7 +43,7 @@ export const PreAuditPage: React.FC = () => {
   const readOnlyReason = isAuditorRole ? 'AUDITOR' : 'ARCHIVED'
 
   const pageActions = (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)' }}>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-3)', flexWrap: 'wrap' }}>
       {!isAuditorRole && (
         <button
           type="button"
@@ -309,6 +313,8 @@ export const PreAuditPage: React.FC = () => {
           checklist={checklist}
           readOnly={readOnly}
           readOnlyReason={readOnlyReason}
+          isManager={isManagerRole}
+          onRefresh={() => void refetch()}
         />
       )}
 

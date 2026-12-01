@@ -13,6 +13,7 @@ import { useAuth } from '@/features/auth/hooks/useAuth'
 import { useAuditRequests } from '@/features/auditRequests/hooks/useAuditRequests'
 import type { AuditRequestStatus, AuditRequestPriority } from '@/features/auditRequests/types'
 import { getDeadlineInfo, formatDate } from '@/utils/dateUtils'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import './AuditRequestsPage.css'
 
 const AUDIT_REQUESTS_PAGE_SIZE = 8
@@ -311,186 +312,64 @@ export const AuditRequestsPage: React.FC = () => {
         />
       )}
 
-      {/* Section 39: Responsive Layout — Desktop Table and Mobile Cards */}
+      {/* Responsive Enterprise Card Grid */}
       {!isLoading && !isError && sortedRequests.length > 0 && (
         <>
-          {/* Desktop Table View */}
-          <div className="card audit-requests-table-desktop" style={{ overflowX: 'auto' }}>
-            <table
-              style={{
-                width: '100%',
-                borderCollapse: 'collapse',
-                textAlign: 'left',
-                fontSize: 'var(--font-size-sm)',
-              }}
-            >
-              <thead>
-                <tr
-                  style={{
-                    borderBottom: '1px solid var(--border-subtle)',
-                    backgroundColor: 'var(--color-slate-50)',
-                  }}
-                >
-                  <th style={{ padding: 'var(--spacing-3) var(--spacing-4)', fontWeight: 600 }}>
-                    {t('auditRequests.reference')}
-                  </th>
-                  <th style={{ padding: 'var(--spacing-3) var(--spacing-4)', fontWeight: 600 }}>
-                    {t('auditRequests.requestTitle')}
-                  </th>
-                  <th style={{ padding: 'var(--spacing-3) var(--spacing-4)', fontWeight: 600 }}>
-                    {t('auditRequests.category')}
-                  </th>
-                  <th style={{ padding: 'var(--spacing-3) var(--spacing-4)', fontWeight: 600 }}>
-                    {t('auditRequests.priority')}
-                  </th>
-                  <th style={{ padding: 'var(--spacing-3) var(--spacing-4)', fontWeight: 600 }}>
-                    {t('auditRequests.status')}
-                  </th>
-                  <th style={{ padding: 'var(--spacing-3) var(--spacing-4)', fontWeight: 600 }}>
-                    {t('auditRequests.dueDate')}
-                  </th>
-                  <th style={{ padding: 'var(--spacing-3) var(--spacing-4)', fontWeight: 600 }}>
-                    {t('common.actions')}
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {pagedRequests.map((req) => {
-                  const deadline = getDeadlineInfo(req.dueDate)
-                  return (
-                    <tr key={req.id} style={{ borderBottom: '1px solid var(--border-subtle)' }}>
-                      <td
-                        style={{
-                          padding: 'var(--spacing-3) var(--spacing-4)',
-                          fontFamily: 'monospace',
-                          fontWeight: 600,
-                        }}
-                      >
-                        {req.referenceCode}
-                      </td>
-                      <td
-                        style={{
-                          padding: 'var(--spacing-3) var(--spacing-4)',
-                          fontWeight: 600,
-                          color: 'var(--color-slate-900)',
-                        }}
-                      >
-                        {req.title}
-                      </td>
-                      <td
-                        style={{
-                          padding: 'var(--spacing-3) var(--spacing-4)',
-                          color: 'var(--text-muted)',
-                        }}
-                      >
-                        {req.category}
-                      </td>
-                      <td style={{ padding: 'var(--spacing-3) var(--spacing-4)' }}>
-                        <StatusBadge status={req.priority} size="sm" />
-                      </td>
-                      <td style={{ padding: 'var(--spacing-3) var(--spacing-4)' }}>
-                        <StatusBadge status={req.status} size="sm" />
-                      </td>
-                      <td
-                        style={{
-                          padding: 'var(--spacing-3) var(--spacing-4)',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        <span
-                          style={{
-                            fontSize: 'var(--font-size-xs)',
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 'var(--spacing-1)',
-                            color:
-                              deadline.status === 'overdue' && req.status !== 'ACCEPTED'
-                                ? 'var(--color-danger-700)'
-                                : 'var(--text-muted)',
-                          }}
-                        >
-                          <Clock size={12} aria-hidden="true" />
-                          <span>{formatDate(req.dueDate)}</span>
-                        </span>
-                      </td>
-                      <td style={{ padding: 'var(--spacing-3) var(--spacing-4)' }}>
-                        <Link to={`/audit-requests/${req.id}`} className="btn btn-outline btn-sm">
-                          <span>{t('engagements.viewDetails')}</span>
-                        </Link>
-                      </td>
-                    </tr>
-                  )
-                })}
-              </tbody>
-            </table>
-          </div>
-
-          {/* Mobile Stacked Card View (Section 39) */}
-          <div className="audit-requests-cards-mobile" aria-label="Audit Requests Mobile View">
+          <div className="audit-requests-cards-grid" aria-label={t('auditRequests.title', 'Audit Requests')}>
             {pagedRequests.map((req) => {
               const deadline = getDeadlineInfo(req.dueDate)
+              const isOverdue = deadline.status === 'overdue' && req.status !== 'ACCEPTED'
+              const localizedTitle = localizeRecordText(t, 'auditRequests', req.id, req.title)
+              const localizedCategory = localizeRecordText(t, 'categories', req.category, req.category)
+
               return (
-                <div key={req.id} className="audit-request-mobile-card">
-                  <div className="audit-request-mobile-header">
-                    <span
-                      style={{
-                        fontFamily: 'monospace',
-                        fontWeight: 700,
-                        fontSize: 'var(--font-size-sm)',
-                        color: 'var(--color-primary-700)',
-                      }}
-                    >
-                      {req.referenceCode}
-                    </span>
-                    <div className="audit-request-mobile-badges">
+                <article key={req.id} className="audit-request-item-card">
+                  <div className="audit-request-card-header">
+                    <span className="audit-request-card-ref">{req.referenceCode}</span>
+                    <div className="audit-request-card-badges">
                       <StatusBadge status={req.priority} size="sm" />
                       <StatusBadge status={req.status} size="sm" />
                     </div>
                   </div>
 
-                  <h3 className="audit-request-mobile-title">{req.title}</h3>
+                  <h3 className="audit-request-card-title">{localizedTitle}</h3>
 
-                  <div className="audit-request-mobile-meta">
-                    <div>
-                      <span style={{ display: 'block', color: 'var(--text-muted)' }}>
+                  <div className="audit-request-card-meta">
+                    <div className="audit-request-card-meta-item">
+                      <span className="audit-request-card-meta-label">
                         {t('auditRequests.category')}
                       </span>
-                      <span style={{ fontWeight: 600, color: 'var(--color-slate-800)' }}>
-                        {req.category}
+                      <span className="audit-request-card-meta-value" title={localizedCategory}>
+                        {localizedCategory}
                       </span>
                     </div>
-                    <div>
-                      <span style={{ display: 'block', color: 'var(--text-muted)' }}>
+                    <div className="audit-request-card-meta-item">
+                      <span className="audit-request-card-meta-label">
                         {t('auditRequests.dueDate')}
                       </span>
-                      <span
-                        style={{
-                          fontWeight: 600,
-                          display: 'inline-flex',
-                          alignItems: 'center',
-                          gap: '4px',
-                          color:
-                            deadline.status === 'overdue' && req.status !== 'ACCEPTED'
-                              ? 'var(--color-danger-700)'
-                              : 'var(--color-slate-800)',
-                        }}
-                      >
-                        <Clock size={12} aria-hidden="true" />
-                        {formatDate(req.dueDate)}
+                      <span className={`audit-request-card-meta-value ${isOverdue ? 'is-overdue' : ''}`}>
+                        <Clock
+                          size={13}
+                          style={{
+                            flexShrink: 0,
+                            color: isOverdue ? 'var(--color-danger-600)' : 'var(--color-slate-400)',
+                          }}
+                          aria-hidden="true"
+                        />
+                        <span>{formatDate(req.dueDate)}</span>
                       </span>
                     </div>
                   </div>
 
-                  <div className="audit-request-mobile-actions">
+                  <div className="audit-request-card-actions">
                     <Link
                       to={`/audit-requests/${req.id}`}
-                      className="btn btn-outline btn-md"
-                      style={{ width: '100%', justifyContent: 'center' }}
+                      className="btn btn-outline btn-md audit-request-card-action-btn"
                     >
                       <span>{t('engagements.viewDetails')}</span>
                     </Link>
                   </div>
-                </div>
+                </article>
               )
             })}
           </div>

@@ -9,38 +9,47 @@
   width: 100%;
 }
 
-/* Operational Context Ribbon (Dark Editorial Focus Moment) */
+/* Operational Context Ribbon (Executive Manager-Grade Design) */
 .dashboard-context-ribbon {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--spacing-4);
-  padding: var(--spacing-4) var(--spacing-5);
-  background-color: var(--dark-surface, #111827);
-  color: var(--dark-text-main, #f9fafb);
-  border-radius: var(--radius-xl);
-  border: 1px solid var(--dark-border, rgba(255, 255, 255, 0.12));
+  gap: 1.25rem;
+  padding: 1.5rem 1.75rem;
+  background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg, 12px);
   flex-wrap: wrap;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2);
+}
+
+.dashboard-context-ribbon.ribbon-accounting {
+  background: linear-gradient(135deg, #1e3a8a 0%, #1e40af 50%, #2563eb 100%);
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.2);
 }
 
 .dashboard-ribbon-left {
   display: flex;
   align-items: center;
-  gap: var(--spacing-3);
+  gap: 1rem;
   min-width: 0;
 }
 
 .dashboard-ribbon-icon {
-  width: 2.25rem;
-  height: 2.25rem;
-  border-radius: var(--radius-md);
-  background-color: rgba(61, 190, 128, 0.16);
-  color: var(--brand-green-400, #3dbe80);
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(4px);
+  color: #a7f3d0;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+}
+
+.dashboard-context-ribbon.ribbon-accounting .dashboard-ribbon-icon {
+  color: #93c5fd;
 }
 
 .dashboard-ribbon-info {
@@ -49,42 +58,62 @@
 }
 
 .dashboard-ribbon-title {
-  font-size: var(--font-size-sm);
-  font-weight: 700;
+  font-size: 1.15rem;
+  font-weight: 800;
   color: #ffffff;
+  letter-spacing: -0.01em;
   margin: 0;
 }
 
 .dashboard-ribbon-subtitle {
-  font-size: var(--font-size-xs);
-  color: var(--dark-text-muted, #9ca3af);
-  margin: 0;
+  font-size: 0.825rem;
+  color: #d1fae5;
+  margin: 4px 0 0 0;
+}
+
+.dashboard-context-ribbon.ribbon-accounting .dashboard-ribbon-subtitle {
+  color: #bfdbfe;
 }
 
 .dashboard-ribbon-metrics {
   display: flex;
   align-items: center;
-  gap: var(--spacing-4);
+  gap: 1rem;
   flex-wrap: wrap;
 }
 
 .dashboard-ribbon-metric-item {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: flex-start;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 8px;
+  padding: 0.625rem 1rem;
+  min-width: 110px;
 }
 
 .dashboard-ribbon-metric-label {
-  font-size: 0.6875rem;
-  color: var(--dark-text-muted, #9ca3af);
+  font-size: 0.725rem;
+  color: #a7f3d0;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin-top: 3px;
+  order: 2;
+}
+
+.dashboard-context-ribbon.ribbon-accounting .dashboard-ribbon-metric-label {
+  color: #bfdbfe;
 }
 
 .dashboard-ribbon-metric-value {
-  font-size: var(--font-size-sm);
-  font-weight: 700;
+  font-size: 1.35rem;
+  font-weight: 800;
   color: #ffffff;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  order: 1;
 }
 
 /* Metric / Pipeline Progress Overview Grid */
@@ -457,7 +486,7 @@
   min-width: 1.125rem;
   height: 1.125rem;
   padding: 0 0.3125rem;
-  border-radius: var(--radius-full);
+  border-radius: var(--radius-sm, 4px);
   font-size: 0.625rem;
   font-weight: 700;
   line-height: 1;

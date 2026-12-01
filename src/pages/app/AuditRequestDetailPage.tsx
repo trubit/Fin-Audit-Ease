@@ -16,6 +16,7 @@ import {
   Globe,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import { useLanguage } from '@/hooks/useLanguage'
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher/LanguageSwitcher'
 import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
@@ -297,8 +298,8 @@ export const AuditRequestDetailPage: React.FC = () => {
 
   return (
     <PageContainer
-      title={request.title}
-      subtitle={`${request.referenceCode} • ${request.category}`}
+      title={localizeRecordText(t, 'auditRequests', request.id, request.title)}
+      subtitle={`${request.referenceCode} | ${localizeRecordText(t, 'categories', request.category, request.category)}`}
       actions={
         isAuditor && !isCompletedEngagement ? (
           <div style={{ display: 'flex', gap: 'var(--spacing-2)', flexWrap: 'wrap' }}>
@@ -632,14 +633,14 @@ export const AuditRequestDetailPage: React.FC = () => {
 
             <div>
               <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: 'var(--font-size-xs)' }}>
-                Created Date
+                {t('auditRequests.createdDate', 'Created Date')}
               </span>
               <span style={{ fontWeight: 600 }}>{formatDate(request.createdAt)}</span>
             </div>
 
             <div>
               <span style={{ color: 'var(--text-muted)', display: 'block', fontSize: 'var(--font-size-xs)' }}>
-                Attached Files
+                {t('auditRequests.attachedFiles', 'Attached Files')}
               </span>
               <span style={{ fontWeight: 600 }}>{documents.length} evidentiary files</span>
             </div>
@@ -1051,10 +1052,10 @@ export const AuditRequestDetailPage: React.FC = () => {
               id="assign-sme-modal-title"
               style={{ fontSize: 'var(--font-size-lg)', fontWeight: 700, color: 'var(--color-slate-900)' }}
             >
-              Assign Audit Request
+              {t('auditRequests.assignRequestTitle', 'Assign Audit Request')}
             </h3>
             <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)', marginTop: 'var(--spacing-1)', marginBottom: 'var(--spacing-4)' }}>
-              Designate a corporate accounting team member or SME responsible for preparing and uploading evidence for this request.
+              {t('auditRequests.assignRequestDesc', 'Designate a corporate accounting team member or SME responsible for preparing and uploading evidence for this request.')}
             </p>
 
             {assignError && (

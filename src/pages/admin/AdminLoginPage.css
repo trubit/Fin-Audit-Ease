@@ -8,18 +8,18 @@
   background: linear-gradient(180deg, #f4fbf6 0%, #fafaf7 40%, #f9fbf9 100%);
   position: relative;
   overflow-x: hidden;
-  font-family: var(--font-body, "Times New Roman", Times, serif);
+  font-family: var(--font-body, "Poppins", sans-serif);
 }
 
 .admin-login-page-wrapper,
 .admin-login-page-wrapper * {
-  font-family: var(--font-body, "Times New Roman", Times, serif);
+  font-family: var(--font-body, "Poppins", sans-serif);
 }
 
 .admin-login-card-title,
 .admin-auth-header-title,
 .admin-2fa-step-title {
-  font-family: var(--font-display, "Times New Roman", Times, serif);
+  font-family: var(--font-display, "Poppins", sans-serif);
 }
 
 /* Ambient Radial Glow in background */
@@ -74,10 +74,9 @@
 }
 
 .admin-auth-header-logo {
-  height: 38px;
+  height: 58px;
   width: auto;
   object-fit: contain;
-  border-radius: var(--radius-sm, 6px);
 }
 
 .admin-auth-header-brand-text {
@@ -143,7 +142,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.85rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-sm, 6px);
   background-color: #e8f5ee;
   border: 1px solid #cce8d8;
   color: var(--brand-green-900, #0a4726);

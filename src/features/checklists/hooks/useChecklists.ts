@@ -3,6 +3,7 @@ import { useAuth } from '@/features/auth/hooks/useAuth'
 import { checklistService } from '../services/checklistService'
 import type {
   ChecklistListParams,
+  CreateChecklistItemPayload,
   UpdateChecklistItemPayload,
   SignOffChecklistPayload,
 } from '../types'
@@ -46,6 +47,23 @@ export const usePreAuditChecklist = (
   })
 }
 
+export const useCreateChecklistItem = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({
+      checklistId,
+      payload,
+    }: {
+      checklistId: string
+      payload: CreateChecklistItemPayload
+    }) => checklistService.createChecklistItem(checklistId, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['checklists'] })
+    },
+  })
+}
+
 export const useUpdateChecklistItem = () => {
   const queryClient = useQueryClient()
 
@@ -59,6 +77,42 @@ export const useUpdateChecklistItem = () => {
       itemId: string
       payload: UpdateChecklistItemPayload
     }) => checklistService.updateChecklistItem(checklistId, itemId, payload),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['checklists'] })
+    },
+  })
+}
+
+export const useDeleteChecklistItem = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({
+      checklistId,
+      itemId,
+    }: {
+      checklistId: string
+      itemId: string
+    }) => checklistService.deleteChecklistItem(checklistId, itemId),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ['checklists'] })
+    },
+  })
+}
+
+export const useUploadChecklistItemDocument = () => {
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: ({
+      checklistId,
+      itemId,
+      file,
+    }: {
+      checklistId: string
+      itemId: string
+      file: File
+    }) => checklistService.uploadItemDocument(checklistId, itemId, file),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ['checklists'] })
     },

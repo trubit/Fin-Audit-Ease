@@ -15,11 +15,12 @@ import {
   Layers,
   CalendarCheck,
   CalendarClock,
-  Coins,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { StatusBadge } from '@/components/common/StatusBadge/StatusBadge'
+import { DonutChart, BarChart } from '@/components/common/Charts'
 import { AttentionCard } from '@/components/common/AttentionCard/AttentionCard'
 import { EmptyState } from '@/components/feedback/EmptyState/EmptyState'
 import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
@@ -168,6 +169,14 @@ export const DashboardPage: React.FC = () => {
     )
   }, [preAuditChecklist])
 
+  const overdueChecklistCount = useMemo(() => {
+    return (
+      (weeklyChecklist?.overdueItemsCount || 0) +
+      (monthEndChecklist?.overdueItemsCount || 0) +
+      (preAuditChecklist?.overdueItemsCount || 0)
+    )
+  }, [weeklyChecklist, monthEndChecklist, preAuditChecklist])
+
   // Request Pipeline breakdown for Auditor
   const pipelineStats = useMemo(() => {
     const open = auditRequests.filter((r) => r.status === 'OPEN').length
@@ -180,7 +189,7 @@ export const DashboardPage: React.FC = () => {
   }, [auditRequests])
 
   const welcomeGreeting = user?.fullName
-    ? `${isAuditorRole ? t('dashboard.auditorWelcome') : t('dashboard.financeWelcome')} • ${user.fullName}`
+    ? `${isAuditorRole ? t('dashboard.auditorWelcome') : t('dashboard.financeWelcome')} | ${localizeRecordText(t, 'demoUsers', user.fullName, user.fullName)}`
     : isAuditorRole
     ? t('dashboard.auditorWelcome')
     : t('dashboard.financeWelcome')
@@ -336,10 +345,10 @@ export const DashboardPage: React.FC = () => {
                   </div>
                   <div className="dashboard-ribbon-info">
                     <p className="dashboard-ribbon-title">
-                      {user?.organizationName || 'FinAuditEase Audit Firm'}
+                      {localizeRecordText(t, 'organizations', user?.organizationName || 'FinAuditEase Audit Firm', user?.organizationName || 'FinAuditEase Audit Firm')}
                     </p>
                     <p className="dashboard-ribbon-subtitle">
-                      {formatUserRole(user?.role, t)} • {t('dashboard.title')}
+                      {formatUserRole(user?.role, t)} | {t('dashboard.title')}
                     </p>
                   </div>
                 </div>
@@ -365,6 +374,17 @@ export const DashboardPage: React.FC = () => {
                     </span>
                     <span className="dashboard-ribbon-metric-value">
                       {completedEngagements.length}
+                    </span>
+                  </div>
+                  <div className="dashboard-ribbon-metric-item">
+                    <span className="dashboard-ribbon-metric-label">
+                      {t('auditRequests.statusRejected', 'Rejected')}
+                    </span>
+                    <span
+                      className="dashboard-ribbon-metric-value"
+                      style={{ color: pipelineStats.rejected > 0 ? '#f87171' : '#ffffff' }}
+                    >
+                      {pipelineStats.rejected}
                     </span>
                   </div>
                 </div>
@@ -410,6 +430,33 @@ export const DashboardPage: React.FC = () => {
                 </button>
               </nav>
 
+              {/* Visual Analytics Charts (Auditor Overview) */}
+              <div className="dashboard-charts-grid">
+                <DonutChart
+                  title={t('charts.auditRequestsTitle', 'Audit Request Pipeline')}
+                  subtitle={t('charts.auditRequestsSubtitle', 'Live status distribution across active engagements')}
+                  centerLabel={t('charts.requestsLabel', 'Requests')}
+                  emptyMessage={t('charts.noData', 'No records available yet.')}
+                  segments={[
+                    { label: t('auditRequests.statusOpen', 'Pending Action'), value: pipelineStats.open, color: '#f59e0b' },
+                    { label: t('auditRequests.statusInReview', 'Under Review'), value: pipelineStats.submittedOrReview, color: '#0284c7' },
+                    { label: t('auditRequests.statusAccepted', 'Approved'), value: pipelineStats.approved, color: '#1a6b4a' },
+                    { label: t('auditRequests.statusRejected', 'Rejected'), value: pipelineStats.rejected, color: '#dc2626' },
+                  ]}
+                />
+                <BarChart
+                  title={t('charts.engagementsOverviewTitle', 'Engagements Overview')}
+                  subtitle={t('charts.engagementsOverviewSubtitle', 'Active, in-review, overdue, and completed audits')}
+                  emptyMessage={t('charts.noData', 'No records available yet.')}
+                  data={[
+                    { label: t('engagements.statusActive', 'Active'), value: engagements.filter((e) => e.status === 'ACTIVE').length, maxValue: Math.max(1, engagements.length), color: '#1a6b4a' },
+                    { label: t('engagements.inReview', 'In Review'), value: engagements.filter((e) => e.status === 'IN_REVIEW').length, maxValue: Math.max(1, engagements.length), color: '#0284c7' },
+                    { label: t('engagements.overdue', 'Overdue'), value: engagements.filter((e) => e.status === 'OVERDUE').length, maxValue: Math.max(1, engagements.length), color: '#dc2626' },
+                    { label: t('engagements.statusCompleted', 'Completed'), value: completedEngagements.length, maxValue: Math.max(1, engagements.length), color: '#475569' },
+                  ]}
+                />
+              </div>
+
               {/* Story Step 1: What Needs Attention Today */}
               {auditorAttentionItems.length > 0 && (
                 <section
@@ -442,7 +489,7 @@ export const DashboardPage: React.FC = () => {
                         <AttentionCard
                           key={item.id}
                           variant={isOverdue ? 'danger' : isSubmitted ? 'info' : 'warning'}
-                          title={item.title}
+                          title={localizeRecordText(t, 'auditRequests', item.id, item.title)}
                           badge={
                             <StatusBadge status={item.status} size="sm" />
                           }
@@ -450,9 +497,9 @@ export const DashboardPage: React.FC = () => {
                           meta={
                             <>
                               <span>{item.referenceCode}</span>
-                              <span>•</span>
+                              <span>|</span>
                               <span>{item.category}</span>
-                              <span>•</span>
+                              <span>|</span>
                               <span>
                                 {t('engagements.targetDate')}: {formatDate(item.dueDate)}
                               </span>
@@ -498,7 +545,7 @@ export const DashboardPage: React.FC = () => {
                       {t('dashboard.recentEngagements')}
                     </h2>
                     <p className="dashboard-section-subtitle">
-                      Active client audit workspaces currently in progress
+                      {t('dashboard.activeWorkspacesSubtitle', 'Active client audit workspaces currently in progress')}
                     </p>
                   </div>
                   <Link to="/engagements" className="btn btn-outline btn-sm">
@@ -527,10 +574,10 @@ export const DashboardPage: React.FC = () => {
                         <div className="dashboard-engagement-card-header">
                           <div>
                             <h3 className="dashboard-engagement-card-title">
-                              {engagement.title}
+                              {localizeRecordText(t, 'engagements', engagement.id, engagement.title)}
                             </h3>
                             <p className="dashboard-engagement-client">
-                              {engagement.clientOrganizationName} • FY{engagement.fiscalYear}
+                              {engagement.clientOrganizationName} | FY{engagement.fiscalYear}
                             </p>
                           </div>
                           <StatusBadge status={engagement.status} size="sm" />
@@ -597,7 +644,7 @@ export const DashboardPage: React.FC = () => {
                       {t('dashboard.progressTitle')}
                     </h2>
                     <p className="dashboard-section-subtitle">
-                      Live status distribution across all client audit requests
+                      {t('charts.auditRequestsSubtitle', 'Live status distribution across all client audit requests')}
                     </p>
                   </div>
                   <Link to="/audit-requests" className="btn btn-outline btn-sm">
@@ -651,14 +698,14 @@ export const DashboardPage: React.FC = () => {
       {!isLoading && !isError && !isAuditorRole && user?.role !== 'ACCOUNTING_MANAGER' && (
         <div className="dashboard-root">
           {/* Fiscal Countdown & Context Ribbon */}
-          <div className="dashboard-context-ribbon">
+          <div className="dashboard-context-ribbon ribbon-accounting">
             <div className="dashboard-ribbon-left">
               <div className="dashboard-ribbon-icon">
                 <Building size={20} />
               </div>
               <div className="dashboard-ribbon-info">
                 <p className="dashboard-ribbon-title">
-                  {user?.organizationName || 'Corporate Accounting Entity'}
+                  {localizeRecordText(t, 'organizations', user?.organizationName || 'Corporate Accounting Entity', user?.organizationName || 'Corporate Accounting Entity')}
                 </p>
                 <p className="dashboard-ribbon-subtitle">
                   {t('dashboard.accountingYearEnd')}:{' '}
@@ -695,6 +742,28 @@ export const DashboardPage: React.FC = () => {
                   style={{ color: accountingAttentionItems.length > 0 ? '#ef4444' : '#ffffff' }}
                 >
                   {accountingAttentionItems.length}
+                </span>
+              </div>
+              <div className="dashboard-ribbon-metric-item">
+                <span className="dashboard-ribbon-metric-label">
+                  {t('auditRequests.statusRejected', 'Rejected')}
+                </span>
+                <span
+                  className="dashboard-ribbon-metric-value"
+                  style={{ color: pipelineStats.rejected > 0 ? '#f87171' : '#ffffff' }}
+                >
+                  {pipelineStats.rejected}
+                </span>
+              </div>
+              <div className="dashboard-ribbon-metric-item">
+                <span className="dashboard-ribbon-metric-label">
+                  {t('dashboard.overdueChecklists', 'Overdue Checklists')}
+                </span>
+                <span
+                  className="dashboard-ribbon-metric-value"
+                  style={{ color: overdueChecklistCount > 0 ? '#fbbf24' : '#ffffff' }}
+                >
+                  {overdueChecklistCount}
                 </span>
               </div>
             </div>
@@ -742,6 +811,32 @@ export const DashboardPage: React.FC = () => {
             </button>
           </nav>
 
+          {/* Visual Analytics Charts (Accounting Overview) */}
+          <div className="dashboard-charts-grid">
+            <BarChart
+              title={t('charts.checklistReadinessTitle', 'Accounting Checklist Readiness')}
+              subtitle={t('charts.checklistReadinessSubtitle', 'Completion percentage across Weekly, Month-End, and Pre-Audit')}
+              emptyMessage={t('charts.noData', 'No records available yet.')}
+              data={[
+                { label: t('navigation.weekly', 'Weekly Checklist'), value: weeklyProgressPct, maxValue: 100, color: '#0284c7', unit: '%' },
+                { label: t('navigation.monthEndClose', 'Month-End Close Checklist'), value: monthEndProgressPct, maxValue: 100, color: '#1a6b4a', unit: '%' },
+                { label: t('navigation.preAudit', 'Pre-Audit Preparation'), value: preAuditProgressPct, maxValue: 100, color: '#059669', unit: '%' },
+              ]}
+            />
+            <DonutChart
+              title={t('charts.auditRequestsTitle', 'Audit Request Pipeline')}
+              subtitle={t('charts.accountingRequestsSubtitle', 'Your assigned PBC submissions and review statuses')}
+              centerLabel={t('charts.requestsLabel', 'Requests')}
+              emptyMessage={t('charts.noData', 'No records available yet.')}
+              segments={[
+                { label: t('auditRequests.statusOpen', 'Pending Action'), value: pipelineStats.open, color: '#f59e0b' },
+                { label: t('auditRequests.statusInReview', 'Under Review'), value: pipelineStats.submittedOrReview, color: '#0284c7' },
+                { label: t('auditRequests.statusAccepted', 'Approved'), value: pipelineStats.approved, color: '#1a6b4a' },
+                { label: t('auditRequests.statusRejected', 'Rejected'), value: pipelineStats.rejected, color: '#dc2626' },
+              ]}
+            />
+          </div>
+
           {/* Story Step 1: Immediate Attention Stack (Rejections & Overdue) */}
           {accountingAttentionItems.length > 0 && (
             <section
@@ -755,7 +850,7 @@ export const DashboardPage: React.FC = () => {
                     {t('dashboard.attentionTitle')}
                   </h2>
                   <p className="dashboard-section-subtitle">
-                    Submissions requiring corrections or urgent evidence responses
+                    {t('dashboard.attentionSubtitleAccounting', 'Submissions requiring corrections or urgent evidence responses')}
                   </p>
                 </div>
                 <Link to="/audit-requests" className="btn btn-outline btn-sm">
@@ -773,7 +868,7 @@ export const DashboardPage: React.FC = () => {
                     <AttentionCard
                       key={item.id}
                       variant={isRejected ? 'danger' : 'warning'}
-                      title={item.title}
+                      title={localizeRecordText(t, 'auditRequests', item.id, item.title)}
                       badge={<StatusBadge status={item.status} size="sm" />}
                       description={
                         isRejected
@@ -788,9 +883,9 @@ export const DashboardPage: React.FC = () => {
                       meta={
                         <>
                           <span>{item.referenceCode}</span>
-                          <span>•</span>
+                          <span>|</span>
                           <span>{item.category}</span>
-                          <span>•</span>
+                          <span>|</span>
                           <span>
                             {t('engagements.targetDate')}: {formatDate(item.dueDate)} ({deadline.label})
                           </span>
@@ -824,7 +919,7 @@ export const DashboardPage: React.FC = () => {
             </section>
           )}
 
-          {/* Story Step 2: Year-Round Operations (Finance Module) */}
+          {/* Story Step 2: Year-Round Operations (Accounting Module) */}
           <section
             id="accounting-operations-sec"
             className="dashboard-section"
@@ -832,16 +927,16 @@ export const DashboardPage: React.FC = () => {
           >
             <div style={{ marginBottom: 'var(--spacing-2)' }}>
               <span className="badge badge-success" style={{ fontSize: '0.6875rem', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase' }}>
-                {t('financeModule.badge', 'Finance Module')}
+                {t('financeModule.badge', 'Accounting Module')}
               </span>
             </div>
             <div className="dashboard-section-header">
               <div className="dashboard-section-title-group">
                 <h2 id="year-round-heading" className="dashboard-section-title">
-                  {t('financeModule.operationsTitle', 'Finance Module: Operations & Verification')}
+                  {t('financeModule.operationsTitle', 'Accounting Module: Operations & Controls')}
                 </h2>
                 <p className="dashboard-section-subtitle">
-                  {t('financeModule.operationsSubtitle', 'Year-round month-end checklists, pre-audit runways, and physical asset verification register.')}
+                  {t('financeModule.operationsSubtitle', 'Year-round weekly checkpoints, month-end checklists, and pre-audit readiness runways.')}
                 </p>
               </div>
             </div>
@@ -911,7 +1006,7 @@ export const DashboardPage: React.FC = () => {
                         {t('dashboard.monthEndQuickTitle')}
                       </h3>
                       <p className="dashboard-operation-desc">
-                        {monthEndInfo.monthYearLabel} •{' '}
+                        {monthEndInfo.monthYearLabel} |{' '}
                         {monthEndInfo.daysRemaining > 0
                           ? `${monthEndInfo.daysRemaining} days left`
                           : monthEndInfo.label}
@@ -1001,38 +1096,6 @@ export const DashboardPage: React.FC = () => {
                   <span>{t('dashboard.openPreAudit')}</span>
                 </Link>
               </div>
-
-              {/* Asset Verification Register Card */}
-              <div className="dashboard-operation-card">
-                <div className="dashboard-operation-card-header">
-                  <div className="dashboard-operation-header-left">
-                    <div className="dashboard-operation-icon icon-month-end" style={{ backgroundColor: 'var(--color-emerald-50)', color: 'var(--color-emerald-700)' }}>
-                      <Coins size={22} />
-                    </div>
-                    <div className="dashboard-operation-titles">
-                      <h3 className="dashboard-operation-title">
-                        {t('assets.registerTitle', 'Asset Verification Register')}
-                      </h3>
-                      <p className="dashboard-operation-desc">
-                        {t('assets.registerCardDesc', 'Verify fixed & current assets against physical counts')}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <div style={{ marginTop: 'var(--spacing-3)', marginBottom: 'var(--spacing-3)', fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)' }}>
-                  <span>{t('assets.registerCardDetail', 'Record physical count balances, calculate variance against general ledger, and attach verification documentation.')}</span>
-                </div>
-
-                <Link
-                  to="/asset-verification"
-                  className="btn btn-outline btn-md"
-                  style={{ alignSelf: 'flex-start', marginTop: 'auto' }}
-                >
-                  <Coins size={16} aria-hidden="true" />
-                  <span>{t('assets.openRegister', 'Open Register')}</span>
-                </Link>
-              </div>
             </div>
           </section>
 
@@ -1083,7 +1146,7 @@ export const DashboardPage: React.FC = () => {
                           <div>
                             <h3 className="dashboard-engagement-card-title">{request.title}</h3>
                             <p className="dashboard-engagement-client">
-                              {request.referenceCode} • {request.category}
+                              {request.referenceCode} | {request.category}
                             </p>
                           </div>
                           <StatusBadge status={request.status} size="sm" />

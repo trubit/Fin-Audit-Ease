@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react'
-import type { RouteObject } from 'react-router-dom'
+import { Navigate, type RouteObject } from 'react-router-dom'
 import { RootLayout } from '@/layouts/RootLayout'
 import { PublicLayout } from '@/layouts/PublicLayout'
 import { AppLayout } from '@/layouts/AppLayout'
@@ -41,6 +41,9 @@ const SignedOutPage = lazy(() =>
 )
 const TermsAndConditionsPage = lazy(() =>
   import('@/pages/public/TermsAndConditionsPage').then((m) => ({ default: m.TermsAndConditionsPage }))
+)
+const DocumentationPage = lazy(() =>
+  import('@/pages/public/DocumentationPage').then((m) => ({ default: m.DocumentationPage }))
 )
 
 // Development Preview Login Page
@@ -85,9 +88,6 @@ const MonthEndPage = lazy(() =>
 )
 const WeeklyChecklistPage = lazy(() =>
   import('@/pages/app/WeeklyChecklistPage').then((m) => ({ default: m.WeeklyChecklistPage }))
-)
-const AssetVerificationPage = lazy(() =>
-  import('@/pages/app/AssetVerificationPage').then((m) => ({ default: m.AssetVerificationPage }))
 )
 const NotificationsPage = lazy(() =>
   import('@/pages/app/NotificationsPage').then((m) => ({ default: m.NotificationsPage }))
@@ -150,6 +150,22 @@ export const appRoutes: RouteObject[] = [
             element: (
               <Suspense fallback={<RouteSuspenseFallback />}>
                 <TermsAndConditionsPage />
+              </Suspense>
+            ),
+          },
+          {
+            path: '/documentation',
+            element: (
+              <Suspense fallback={<RouteSuspenseFallback />}>
+                <DocumentationPage />
+              </Suspense>
+            ),
+          },
+          {
+            path: '/docs',
+            element: (
+              <Suspense fallback={<RouteSuspenseFallback />}>
+                <DocumentationPage />
               </Suspense>
             ),
           },
@@ -359,11 +375,7 @@ export const appRoutes: RouteObject[] = [
               },
               {
                 path: '/asset-verification',
-                element: (
-                  <Suspense fallback={<RouteSuspenseFallback />}>
-                    <AssetVerificationPage />
-                  </Suspense>
-                ),
+                element: <Navigate to="/dashboard" replace />,
               },
               {
                 path: '/notifications',

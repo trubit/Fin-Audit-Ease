@@ -70,8 +70,9 @@ describe('AppSidebar Navigation & Complete Write-Up Suite', () => {
       // Section titles
       expect(html).toContain('Workspace')
       expect(html).toContain('Audit Module')
-      expect(html).toContain('Finance Module')
-      expect(html).toContain('Governance &amp; Account')
+      expect(html).not.toContain('Finance Module')
+      expect(html).toContain('Account &amp; Settings')
+      expect(html).toContain('aria-expanded="true"')
 
       // Complete link labels
       expect(html).toContain('Dashboard')
@@ -81,7 +82,7 @@ describe('AppSidebar Navigation & Complete Write-Up Suite', () => {
       expect(html).toContain('Documents')
       expect(html).toContain('Audit Communication &amp; Meetings')
       expect(html).toContain('Audit Trail')
-      expect(html).toContain('Asset Verification Register')
+      expect(html).not.toContain('Asset Verification Register')
       expect(html).toContain('Notifications')
       expect(html).toContain('Profile')
 
@@ -102,11 +103,10 @@ describe('AppSidebar Navigation & Complete Write-Up Suite', () => {
 
       expect(html).toContain('Wurin Aiki')
       expect(html).toContain('Sashen Binciken Kudi')
-      expect(html).toContain('Sashen Kudi')
-      expect(html).toContain('Gudanarwa &amp; Asusun Aiki')
+      expect(html).toContain('Asusu &amp; Saituna')
       expect(html).toContain('Jerin Binciken Kudi da Takardun Shaida')
       expect(html).toContain('Sadarwar Bincike &amp; Tarurruka')
-      expect(html).toContain('Rijistar Tabbatar da Kadarori')
+      expect(html).not.toContain('Rijistar Tabbatar da Kadarori')
     })
 
     it('renders all Auditor sidebar labels completely in Yoruba (yo)', async () => {
@@ -121,11 +121,10 @@ describe('AppSidebar Navigation & Complete Write-Up Suite', () => {
 
       expect(html).toContain('Ààyè Iṣẹ́')
       expect(html).toContain('Módùlù Àyẹ̀wò Owó')
-      expect(html).toContain('Módùlù Ìṣúná Owó')
-      expect(html).toContain('Àkóso &amp; Àkọọ́lẹ̀')
+      expect(html).toContain('Àkọọ́lẹ̀ &amp; Ètò')
       expect(html).toContain('Àkójọ Àyẹ̀wò àti Àwọn Ìwé Ẹ̀rí')
       expect(html).toContain('Ìbánisọ̀rọ̀ Àyẹ̀wò &amp; Àwọn Ìpàdé')
-      expect(html).toContain('Ìforúkọsílẹ̀ Ìmúdájú Ohun-Ìní')
+      expect(html).not.toContain('Ìforúkọsílẹ̀ Ìmúdájú Ohun-Ìní')
     })
 
     it('renders all Auditor sidebar labels completely in Igbo (ig)', async () => {
@@ -139,12 +138,11 @@ describe('AppSidebar Navigation & Complete Write-Up Suite', () => {
       )
 
       expect(html).toContain('Ebe Ọrụ')
-      expect(html).toContain('Mpaghara Nyocha (Audit Module)')
-      expect(html).toContain('Mpaghara Ego (Finance Module)')
-      expect(html).toContain('Nlekọta &amp; Akaụntụ')
+      expect(html).toContain('Mpaghara Nyocha')
+      expect(html).toContain('Akaụntụ &amp; Ntọala')
       expect(html).toContain('Ndepụta Nyocha na Akwụkwọ Nkwado')
       expect(html).toContain('Nkwukọrịta Nnyocha &amp; Nzukọ')
-      expect(html).toContain('Ndekọ Nkwenye Akụ')
+      expect(html).not.toContain('Ndekọ Nkwenye Akụ')
     })
 
     it('renders all Auditor sidebar labels completely in Nigerian Pidgin (pcm)', async () => {
@@ -159,10 +157,10 @@ describe('AppSidebar Navigation & Complete Write-Up Suite', () => {
 
       expect(html).toContain('Work Space')
       expect(html).toContain('Audit Module')
-      expect(html).toContain('Finance Module')
+      expect(html).toContain('Account &amp; Settings')
       expect(html).toContain('Audit Checklist and Supporting Documents')
       expect(html).toContain('Messages &amp; Video Call')
-      expect(html).toContain('Asset Verification Register')
+      expect(html).not.toContain('Asset Verification Register')
     })
   })
 
@@ -177,10 +175,14 @@ describe('AppSidebar Navigation & Complete Write-Up Suite', () => {
         </MemoryRouter>
       )
 
+      expect(html).toContain('Accounting Module')
+      expect(html).not.toContain('Finance Module')
       expect(html).toContain('Weekly Checklist')
       expect(html).toContain('Month-End Close Checklist')
       expect(html).toContain('Pre-Audit')
       expect(html).toContain('Team Chat &amp; Meetings')
+      expect(html).not.toContain('Asset Verification Register')
+      expect(html).not.toContain('Audit Communication &amp; Meetings')
 
       await i18n.changeLanguage('ha')
       html = renderToString(
@@ -193,6 +195,7 @@ describe('AppSidebar Navigation & Complete Write-Up Suite', () => {
       expect(html).toContain('Jerin Rufe Ƙarshen Wata')
       expect(html).toContain('Kafin Bincike')
       expect(html).toContain('Tattaunawar Kungiya &amp; Tarurruka')
+      expect(html).not.toContain('Sadarwar Bincike &amp; Tarurruka')
     })
   })
 

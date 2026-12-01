@@ -1,6 +1,7 @@
 .comm-top-actions {
   display: flex;
   align-items: center;
+  flex-wrap: wrap;
   gap: var(--spacing-2);
 }
 
@@ -76,6 +77,9 @@
 .comm-split-right {
   height: 100%;
   overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
 }
 
 .comm-full-pane {

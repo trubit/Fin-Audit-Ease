@@ -5,24 +5,17 @@
   font-weight: 600;
   letter-spacing: 0.01em;
   white-space: nowrap;
+  border-radius: var(--radius-sm, 6px);
 }
 
 .status-badge-sm {
-  padding: 0.125rem 0.5rem;
+  padding: 0.1875rem 0.5rem;
   font-size: 0.6875rem;
 }
 
 .status-badge-md {
   padding: 0.25rem 0.625rem;
   font-size: var(--font-size-xs);
-}
-
-.status-badge-dot {
-  width: 0.375rem;
-  height: 0.375rem;
-  border-radius: var(--radius-full);
-  background-color: currentColor;
-  flex-shrink: 0;
 }
 
 .status-badge.badge-success {
@@ -40,7 +33,19 @@
 .status-badge.badge-danger {
   background-color: var(--color-danger-50, #fef2f2);
   color: var(--color-danger-700, #b91c1c);
-  border: 1px solid rgba(185, 28, 28, 0.2);
+  border: 1px solid rgba(185, 28, 28, 0.25);
+}
+
+.status-badge.is-rejected-flag {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #f87171;
+  font-weight: 700;
+}
+
+.status-badge-flag {
+  color: #dc2626;
+  flex-shrink: 0;
 }
 
 .status-badge.badge-info {

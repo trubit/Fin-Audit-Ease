@@ -2,6 +2,8 @@ import { apiClient } from '@/services/api/apiClient'
 import { API_ENDPOINTS } from '@/services/api/endpoints'
 import type { ApiResponse } from '@/types/api.types'
 import { AppApiError } from '@/services/api/apiErrors'
+import { isMockDataEnabled } from '@/mocks/mock-config'
+import { mockCommunicationService } from '@/mocks/services/mock-communication.service'
 import type {
   Conversation,
   ChatMessage,
@@ -13,11 +15,22 @@ import type {
   MeetingProviderStatus,
 } from '../types'
 
-const CHAT_STORAGE_PREFIX = 'finauditease_chat_messages_'
-const MEETINGS_STORAGE_KEY = 'finauditease_scheduled_meetings'
-
 const memoryChatStore: Record<string, ChatMessage[]> = {}
 let memoryMeetingsStore: AuditMeeting[] = []
+
+function isEndpointUnprovisioned(err: unknown): boolean {
+  return (
+    err instanceof AppApiError &&
+    (err.status === 404 || err.status === 501 || err.code === 'CONFIGURATION_ERROR')
+  )
+}
+
+function generateSecureId(prefix: string): string {
+  if (typeof globalThis.crypto?.randomUUID === 'function') {
+    return `${prefix}-${globalThis.crypto.randomUUID()}`
+  }
+  return `${prefix}-${Date.now().toString(36)}`
+}
 
 export const communicationService = {
   /**
@@ -25,6 +38,7 @@ export const communicationService = {
    * If backend is not yet provisioned (404/501), returns an honest empty list.
    */
   async getConversations(engagementId?: string): Promise<ApiResponse<Conversation[]>> {
+    if (isMockDataEnabled()) return mockCommunicationService.getConversations(engagementId)
     try {
       const res = await apiClient.get<Conversation[]>(API_ENDPOINTS.COMMUNICATION.CONVERSATIONS, {
         params: engagementId ? { engagementId } : undefined,
@@ -32,7 +46,7 @@ export const communicationService = {
       if (res && res.data) return res
       return { success: true, data: [] }
     } catch (err: unknown) {
-      if (err instanceof AppApiError && (err.status === 404 || err.status === 501 || err.code === 'CONFIGURATION_ERROR')) {
+      if (isEndpointUnprovisioned(err)) {
         return {
           success: true,
           data: [],
@@ -47,14 +61,16 @@ export const communicationService = {
    * Fetch single conversation details.
    */
   async getConversationById(id: string): Promise<ApiResponse<Conversation>> {
+    if (isMockDataEnabled()) return mockCommunicationService.getConversationById(id)
     return apiClient.get<Conversation>(API_ENDPOINTS.COMMUNICATION.CONVERSATION_DETAIL(id))
   },
 
   /**
    * Fetch historical messages for an authorized conversation.
-   * If backend is not yet provisioned, checks local session storage or returns an empty list.
+   * Never reads plaintext messages from localStorage; uses ephemeral session memory only when endpoint is unprovisioned.
    */
   async getMessages(conversationId: string): Promise<ApiResponse<ChatMessage[]>> {
+    if (isMockDataEnabled()) return mockCommunicationService.getMessages(conversationId)
     try {
       const res = await apiClient.get<ChatMessage[]>(
         API_ENDPOINTS.COMMUNICATION.MESSAGES(conversationId)
@@ -62,88 +78,81 @@ export const communicationService = {
       if (res && res.data) return res
       return { success: true, data: [] }
     } catch (err: unknown) {
-      if (err instanceof AppApiError && (err.status === 404 || err.status === 501 || err.code === 'CONFIGURATION_ERROR')) {
-        try {
-          if (typeof window === 'undefined') {
-            return { success: true, data: memoryChatStore[conversationId] || [] }
-          }
-          const raw = localStorage.getItem(CHAT_STORAGE_PREFIX + conversationId)
-          if (raw) {
-            const stored: ChatMessage[] = JSON.parse(raw)
-            if (Array.isArray(stored)) {
-              return { success: true, data: stored }
-            }
-          }
-        } catch {
-          // ignore storage error
-        }
-        return { success: true, data: [] }
+      if (isEndpointUnprovisioned(err)) {
+        return { success: true, data: memoryChatStore[conversationId] || [] }
       }
       throw err
     }
   },
 
   /**
-   * Send a new message.
+   * Send a new message with strict validation and fail-closed error handling.
    */
   async sendMessage(
     conversationId: string,
     payload: SendMessagePayload,
     senderUser?: { id: string; fullName: string; role: string }
   ): Promise<ApiResponse<ChatMessage>> {
-    const timestamp = new Date().toISOString()
-    const localMsg: ChatMessage = {
-      id: `msg-${Date.now()}-${Math.random().toString(36).substring(2, 6)}`,
-      conversationId,
-      senderId: senderUser?.id || 'usr-current',
-      senderName: senderUser?.fullName || 'User',
-      senderRole: senderUser?.role || 'SYSTEM',
-      content: payload.content,
-      createdAt: timestamp,
-      deliveryStatus: 'SENT',
-      attachments: [],
+    const trimmedContent = payload.content.trim()
+    if (!trimmedContent) {
+      throw new AppApiError({
+        code: 'BAD_REQUEST',
+        status: 400,
+        userMessage: 'Message content cannot be empty.',
+      })
+    }
+
+    const sanitizedPayload: SendMessagePayload = {
+      ...payload,
+      content: trimmedContent,
+    }
+
+    if (isMockDataEnabled()) {
+      return mockCommunicationService.sendMessage(conversationId, sanitizedPayload)
     }
 
     try {
       const res = await apiClient.post<ChatMessage>(
         API_ENDPOINTS.COMMUNICATION.MESSAGES(conversationId),
-        payload
+        sanitizedPayload
       )
       if (res && res.data) {
-        this.saveMessageLocally(conversationId, res.data)
         return res
       }
-    } catch {
-      // offline/dev fallback: persist to local session
+      return res
+    } catch (err: unknown) {
+      if (isEndpointUnprovisioned(err)) {
+        const localMsg: ChatMessage = {
+          id: generateSecureId('msg'),
+          conversationId,
+          senderId: senderUser?.id || 'usr-current',
+          senderName: senderUser?.fullName || 'User',
+          senderRole: senderUser?.role || 'SYSTEM',
+          content: trimmedContent,
+          createdAt: new Date().toISOString(),
+          deliveryStatus: 'SENT',
+          attachments: [],
+        }
+        this.saveMessageInMemory(conversationId, localMsg)
+        return { success: true, data: localMsg }
+      }
+      throw err
     }
-
-    this.saveMessageLocally(conversationId, localMsg)
-    return { success: true, data: localMsg }
   },
 
   /**
-   * Helper to persist messages locally.
+   * Ephemeral in-memory fallback storage (zero plaintext localStorage persistence).
    */
-  saveMessageLocally(conversationId: string, msg: ChatMessage): void {
-    try {
-      if (typeof window === 'undefined') {
-        const list = memoryChatStore[conversationId] || []
-        memoryChatStore[conversationId] = [...list, msg]
-        return
-      }
-      const raw = localStorage.getItem(CHAT_STORAGE_PREFIX + conversationId)
-      const list: ChatMessage[] = raw ? JSON.parse(raw) : []
-      const updated = [...list, msg]
-      localStorage.setItem(CHAT_STORAGE_PREFIX + conversationId, JSON.stringify(updated))
-    } catch {
-      // Ignore storage errors
-    }
+  saveMessageInMemory(conversationId: string, msg: ChatMessage): void {
+    const list = memoryChatStore[conversationId] || []
+    memoryChatStore[conversationId] = [...list, msg]
   },
 
   /**
    * Fetch scheduled/historical audit meetings.
    */
   async getMeetings(engagementId?: string): Promise<ApiResponse<AuditMeeting[]>> {
+    if (isMockDataEnabled()) return mockCommunicationService.getMeetings(engagementId)
     try {
       const res = await apiClient.get<AuditMeeting[]>(API_ENDPOINTS.COMMUNICATION.MEETINGS, {
         params: engagementId ? { engagementId } : undefined,
@@ -151,22 +160,11 @@ export const communicationService = {
       if (res && res.data) return res
       return { success: true, data: [] }
     } catch (err: unknown) {
-      if (err instanceof AppApiError && (err.status === 404 || err.status === 501 || err.code === 'CONFIGURATION_ERROR')) {
-        try {
-          if (typeof window === 'undefined') {
-            return { success: true, data: memoryMeetingsStore }
-          }
-          const raw = localStorage.getItem(MEETINGS_STORAGE_KEY)
-          if (raw) {
-            const stored: AuditMeeting[] = JSON.parse(raw)
-            if (Array.isArray(stored)) {
-              return { success: true, data: stored }
-            }
-          }
-        } catch {
-          // ignore storage error
-        }
-        return { success: true, data: [] }
+      if (isEndpointUnprovisioned(err)) {
+        const filtered = engagementId
+          ? memoryMeetingsStore.filter((m) => m.engagementId === engagementId)
+          : memoryMeetingsStore
+        return { success: true, data: filtered }
       }
       throw err
     }
@@ -176,68 +174,80 @@ export const communicationService = {
    * Fetch single meeting details.
    */
   async getMeetingById(id: string): Promise<ApiResponse<AuditMeeting>> {
+    if (isMockDataEnabled()) return mockCommunicationService.getMeetingById(id)
     return apiClient.get<AuditMeeting>(API_ENDPOINTS.COMMUNICATION.MEETING_DETAIL(id))
   },
 
   /**
-   * Schedule a new audit meeting.
+   * Schedule a new audit meeting with fail-closed error handling.
    */
   async scheduleMeeting(payload: ScheduleMeetingPayload): Promise<ApiResponse<AuditMeeting>> {
-    const timestamp = new Date().toISOString()
-    const newMeeting: AuditMeeting = {
-      id: `meet-${Date.now()}`,
-      engagementId: payload.engagementId,
-      title: payload.title,
-      agenda: payload.agenda || '',
-      meetingType: payload.meetingType || 'WALKTHROUGH',
-      status: 'SCHEDULED',
-      scheduledDate: payload.scheduledDate,
-      startTime: payload.startTime,
-      durationMinutes: payload.durationMinutes || 45,
-      timezone: payload.timezone || 'Africa/Lagos',
-      recordingPolicy: payload.recordingPolicy || 'MANDATORY',
-      joinUrl: `https://meet.finauditease.ng/room-${Date.now().toString(36)}`,
-      meetingRoomId: `room-${Date.now().toString(36)}`,
-      participants: (payload.participantUserIds || []).map((uid) => ({
-        userId: uid,
-        fullName: 'Team Member',
-        email: `${uid}@finauditease.ng`,
-        role: 'PARTICIPANT',
-        consentStatus: 'PENDING',
-      })),
-      createdAt: timestamp,
+    const trimmedTitle = payload.title.trim()
+    if (!trimmedTitle) {
+      throw new AppApiError({
+        code: 'BAD_REQUEST',
+        status: 400,
+        userMessage: 'Meeting title cannot be empty.',
+      })
+    }
+
+    const sanitizedPayload: ScheduleMeetingPayload = {
+      ...payload,
+      title: trimmedTitle,
+      agenda: (payload.agenda || '').trim(),
+    }
+
+    if (isMockDataEnabled()) {
+      return mockCommunicationService.scheduleMeeting(sanitizedPayload)
     }
 
     try {
-      const res = await apiClient.post<AuditMeeting>(API_ENDPOINTS.COMMUNICATION.MEETINGS, payload)
+      const res = await apiClient.post<AuditMeeting>(
+        API_ENDPOINTS.COMMUNICATION.MEETINGS,
+        sanitizedPayload
+      )
       if (res && res.data) {
-        this.saveMeetingLocally(res.data)
         return res
       }
-    } catch {
-      // offline/dev fallback
+      return res
+    } catch (err: unknown) {
+      if (isEndpointUnprovisioned(err)) {
+        const roomId = generateSecureId('room')
+        const newMeeting: AuditMeeting = {
+          id: generateSecureId('meet'),
+          engagementId: sanitizedPayload.engagementId,
+          title: sanitizedPayload.title,
+          agenda: sanitizedPayload.agenda,
+          meetingType: sanitizedPayload.meetingType || 'WALKTHROUGH',
+          status: 'SCHEDULED',
+          scheduledDate: sanitizedPayload.scheduledDate,
+          startTime: sanitizedPayload.startTime,
+          durationMinutes: sanitizedPayload.durationMinutes || 45,
+          timezone: sanitizedPayload.timezone || 'Africa/Lagos',
+          recordingPolicy: sanitizedPayload.recordingPolicy || 'MANDATORY',
+          joinUrl: `https://meet.finauditease.ng/${roomId}`,
+          meetingRoomId: roomId,
+          participants: (sanitizedPayload.participantUserIds || []).map((uid) => ({
+            userId: uid,
+            fullName: 'Team Member',
+            email: `${uid}@finauditease.ng`,
+            role: 'PARTICIPANT',
+            consentStatus: 'PENDING',
+          })),
+          createdAt: new Date().toISOString(),
+        }
+        this.saveMeetingInMemory(newMeeting)
+        return { success: true, data: newMeeting }
+      }
+      throw err
     }
-
-    this.saveMeetingLocally(newMeeting)
-    return { success: true, data: newMeeting }
   },
 
   /**
-   * Helper to persist meetings locally.
+   * Ephemeral in-memory fallback storage for unprovisioned meeting endpoint.
    */
-  saveMeetingLocally(meeting: AuditMeeting): void {
-    try {
-      if (typeof window === 'undefined') {
-        memoryMeetingsStore = [meeting, ...memoryMeetingsStore.filter((m) => m.id !== meeting.id)]
-        return
-      }
-      const raw = localStorage.getItem(MEETINGS_STORAGE_KEY)
-      const list: AuditMeeting[] = raw ? JSON.parse(raw) : []
-      const updated = [meeting, ...list.filter((m) => m.id !== meeting.id)]
-      localStorage.setItem(MEETINGS_STORAGE_KEY, JSON.stringify(updated))
-    } catch {
-      // Ignore storage errors
-    }
+  saveMeetingInMemory(meeting: AuditMeeting): void {
+    memoryMeetingsStore = [meeting, ...memoryMeetingsStore.filter((m) => m.id !== meeting.id)]
   },
 
   /**
@@ -247,6 +257,12 @@ export const communicationService = {
     meetingId: string,
     payload: SubmitConsentPayload
   ): Promise<ApiResponse<AuditMeeting>> {
+    if (isMockDataEnabled()) {
+      return mockCommunicationService.submitMeetingConsent(
+        meetingId,
+        payload.consent === 'GRANT' ? 'GRANTED' : 'DECLINED'
+      )
+    }
     return apiClient.post<AuditMeeting>(
       API_ENDPOINTS.COMMUNICATION.MEETING_CONSENT(meetingId),
       payload
@@ -260,6 +276,7 @@ export const communicationService = {
     engagementId?: string
     meetingId?: string
   }): Promise<ApiResponse<MeetingRecording[]>> {
+    if (isMockDataEnabled()) return mockCommunicationService.getRecordings(params)
     try {
       const res = await apiClient.get<MeetingRecording[]>(API_ENDPOINTS.COMMUNICATION.RECORDINGS, {
         params,
@@ -278,6 +295,7 @@ export const communicationService = {
    * Get single recording details.
    */
   async getRecordingById(id: string): Promise<ApiResponse<MeetingRecording>> {
+    if (isMockDataEnabled()) return mockCommunicationService.getRecordingById(id)
     return apiClient.get<MeetingRecording>(API_ENDPOINTS.COMMUNICATION.RECORDING_DETAIL(id))
   },
 
@@ -285,6 +303,7 @@ export const communicationService = {
    * Check video provider configuration and server status.
    */
   async getProviderStatus(): Promise<ApiResponse<MeetingProviderStatus>> {
+    if (isMockDataEnabled()) return mockCommunicationService.getProviderStatus()
     try {
       return await apiClient.get<MeetingProviderStatus>(API_ENDPOINTS.COMMUNICATION.PROVIDER_STATUS)
     } catch (err: unknown) {

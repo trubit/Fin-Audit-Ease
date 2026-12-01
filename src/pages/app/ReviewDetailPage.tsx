@@ -9,6 +9,7 @@ import {
   XCircle,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs/Breadcrumbs'
 import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
@@ -167,10 +168,17 @@ export const ReviewDetailPage: React.FC = () => {
     </div>
   )
 
+  const localizedTitle = item
+    ? localizeRecordText(t, 'reviews', item.id, item.title)
+    : t('review.detailTitle', 'Review Item Details')
+  const localizedEngagement = item
+    ? localizeRecordText(t, 'engagements', item.engagementId, item.engagementName || item.engagementId)
+    : ''
+
   return (
     <PageContainer
-      title={item?.title || t('review.detailTitle', 'Review Item Details')}
-      subtitle={item ? `${t('review.engagement', 'Engagement')}: ${item.engagementName || item.engagementId}` : ''}
+      title={localizedTitle}
+      subtitle={item ? `${t('review.engagement', 'Engagement')}: ${localizedEngagement}` : ''}
       actions={headerActions}
       maxWidth="lg"
     >
@@ -181,7 +189,7 @@ export const ReviewDetailPage: React.FC = () => {
             { label: t('navigation.dashboard', 'Dashboard'), to: '/dashboard' },
             { label: t('auditModule.title', 'Audit Module') },
             { label: t('review.pageTitle', 'Audit Checklist and Supporting Documents'), to: '/review' },
-            { label: item?.title || t('review.detailTitle', 'Review Details') },
+            { label: item ? localizedTitle : t('review.detailTitle', 'Review Details') },
           ]}
         />
       </div>

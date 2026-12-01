@@ -75,7 +75,7 @@ export const CreateAuditRequestPage: React.FC = () => {
             {t('errors.unauthorized')}
           </p>
           <p style={{ color: 'var(--text-muted)', marginBottom: 'var(--spacing-6)' }}>
-            Only certified auditors and engagement managers can create formal client audit requests.
+            {t('auditRequests.onlyAuditorsCreate', 'Only certified auditors and engagement managers can create formal client audit requests.')}
           </p>
           <Link to="/audit-requests" className="btn btn-primary btn-sm">
             <span>{t('common.backToQueue', 'Return to Audit Requests')}</span>

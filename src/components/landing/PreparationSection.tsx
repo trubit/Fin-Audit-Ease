@@ -56,10 +56,8 @@ export const PreparationSection: React.FC = () => {
                   <div className="prep-flow-item" role="listitem">
                     <span className="prep-flow-num">{idx + 1}</span>
                     <span className="prep-flow-name">{stepName}</span>
-                    {idx === monthEndSteps.length - 1 ? (
+                    {idx === monthEndSteps.length - 1 && (
                       <CheckCircle2 size={16} className="prep-status-done" aria-hidden="true" />
-                    ) : (
-                      <span className="prep-status-dot" aria-hidden="true" />
                     )}
                   </div>
 

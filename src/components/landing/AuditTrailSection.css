@@ -27,7 +27,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.35rem 0.95rem;
-  border-radius: 9999px;
+  border-radius: var(--radius-sm, 6px);
   background: rgba(34, 153, 94, 0.15);
   border: 1px solid rgba(52, 211, 153, 0.3);
   color: #6ee7b7;
@@ -43,7 +43,7 @@
 }
 
 .trail-dark-title {
-  font-family: var(--font-serif, "Times New Roman", Times, serif);
+  font-family: var(--font-display, "Poppins", sans-serif);
   font-size: clamp(2.4rem, 4.5vw, 3.6rem);
   font-weight: 400;
   color: #ffffff;

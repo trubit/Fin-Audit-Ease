@@ -17,6 +17,7 @@ import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSk
 import { EmptyState } from '@/components/feedback/EmptyState/EmptyState'
 import { PageError } from '@/components/feedback/PageError/PageError'
 import { StatusBadge } from '@/components/common/StatusBadge/StatusBadge'
+import { DonutChart, BarChart } from '@/components/common/Charts'
 import { useEngagements } from '@/features/engagements/hooks/useEngagements'
 import { useAuditRequests } from '@/features/auditRequests/hooks/useAuditRequests'
 import { useAuditTrail } from '@/features/auditTrail/hooks/useAuditTrail'
@@ -207,6 +208,7 @@ export const AdminDashboardPage: React.FC = () => {
       totalRequests,
       acceptedRequests,
       inReviewRequests,
+      rejectedRequests: auditRequests.filter((r) => r.status === 'REJECTED').length,
       overdueRequests,
       securityAlertsCount: securityAlerts.length,
       notificationsCount: notifications.length,
@@ -233,7 +235,7 @@ export const AdminDashboardPage: React.FC = () => {
             <p className="admin-page-description">
               {t(
                 'admin.dashboard.description',
-                'Single central administrative console providing complete visibility, monitoring, and governance across all application roles — Lead Auditors, Audit Managers, Accounting Teams, Accounting Managers, and Administrators.'
+                'Single central administrative console providing complete visibility, monitoring, and governance across all application roles: Lead Auditors, Audit Managers, Accounting Teams, Accounting Managers, and Administrators.'
               )}
             </p>
           </div>
@@ -361,11 +363,39 @@ export const AdminDashboardPage: React.FC = () => {
               </div>
               <div className="admin-metric-value">{stats.overdueRequests}</div>
               <div className="admin-metric-subtext">
-                <span style={{ color: stats.overdueRequests > 0 ? '#b91c1c' : 'var(--brand-green-800)', fontWeight: 600 }}>
-                  {stats.securityAlertsCount} {t('admin.dashboard.securityAlertsLabel', 'Security Notices')}
+                <span style={{ color: stats.overdueRequests > 0 || stats.rejectedRequests > 0 ? '#b91c1c' : 'var(--brand-green-800)', fontWeight: 600 }}>
+                  {stats.rejectedRequests} {t('auditRequests.statusRejected', 'Rejected')} • {stats.securityAlertsCount} {t('admin.dashboard.securityAlertsLabel', 'Security Notices')}
                 </span>
               </div>
             </div>
+          </div>
+
+          {/* ADMIN PLATFORM CHARTS */}
+          <div className="dashboard-charts-grid">
+            <BarChart
+              title={t('charts.adminUsersDistributionTitle', 'Platform Role Distribution')}
+              subtitle={t('charts.adminUsersDistributionSubtitle', 'Registered users across Audit, Accounting, and Administration')}
+              emptyMessage={t('charts.noData', 'No records available yet.')}
+              data={[
+                { label: t('roles.auditor', 'Lead Auditor'), value: stats.totalAuditors, maxValue: Math.max(1, stats.totalUsers), color: '#1a6b4a' },
+                { label: t('roles.auditManager', 'Audit Manager'), value: stats.totalAuditManagers, maxValue: Math.max(1, stats.totalUsers), color: '#0284c7' },
+                { label: t('roles.accountingMember', 'Accounting Member'), value: stats.totalFinanceUsers, maxValue: Math.max(1, stats.totalUsers), color: '#059669' },
+                { label: t('roles.accountingManager', 'Accounting Manager'), value: stats.totalAccountingManagers, maxValue: Math.max(1, stats.totalUsers), color: '#d97706' },
+                { label: t('roles.admin', 'Administrator'), value: stats.totalAdmins, maxValue: Math.max(1, stats.totalUsers), color: '#475569' },
+              ]}
+            />
+            <DonutChart
+              title={t('charts.adminRequestHealthTitle', 'Platform Audit Request Health')}
+              subtitle={t('charts.adminRequestHealthSubtitle', 'Aggregate PBC workflow health across all organisations')}
+              centerLabel={t('charts.requestsLabel', 'Requests')}
+              emptyMessage={t('charts.noData', 'No records available yet.')}
+              segments={[
+                { label: t('auditRequests.statusAccepted', 'Approved'), value: stats.acceptedRequests, color: '#1a6b4a' },
+                { label: t('auditRequests.statusInReview', 'Under Review'), value: stats.inReviewRequests, color: '#0284c7' },
+                { label: t('dashboard.overdueBadge', 'Overdue'), value: stats.overdueRequests, color: '#f59e0b' },
+                { label: t('auditRequests.statusRejected', 'Rejected'), value: stats.rejectedRequests, color: '#dc2626' },
+              ]}
+            />
           </div>
 
           {/* CENTRAL CROSS-ROLE OPERATIONAL MONITORING CONSOLE */}

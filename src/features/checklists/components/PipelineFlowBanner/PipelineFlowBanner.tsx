@@ -63,7 +63,6 @@ export const PipelineFlowBanner: React.FC<PipelineFlowBannerProps> = ({
     <div className="pipeline-flow-banner" role="region" aria-label="Continuous Preparation Pipeline">
       <div className="pipeline-flow-header">
         <div className="pipeline-flow-badge">
-          <span className="pipeline-pulse-dot" />
           <span>{t('pipeline.continuousFlowTitle', 'Continuous Preparation Pipeline')}</span>
         </div>
         <p className="pipeline-flow-desc">

@@ -127,10 +127,9 @@ export const TermsAndConditionsPage: React.FC = () => {
 
           <div className="terms-badge-row">
             <div className="terms-brand-pill">
-              <span className="terms-pill-dot" aria-hidden="true" />
               <span>{t('legal.poweredBy', 'FinAuditEase, powered by Sabi Africa Innovations Limited')}</span>
             </div>
-            <span className="terms-official-seal">Official Corporate Document</span>
+            <span className="terms-official-seal">{t('legal.officialDocument', 'Official Corporate Document')}</span>
           </div>
 
           <h1 className="terms-page-title">
@@ -153,7 +152,7 @@ export const TermsAndConditionsPage: React.FC = () => {
             <div className="terms-meta-divider" aria-hidden="true" />
             <div className="terms-meta-chip">
               <span className="terms-meta-chip-label">{t('legal.jurisdictionLabel', 'Jurisdiction')}:</span>
-              <span className="terms-meta-chip-value">Federal Republic of Nigeria</span>
+              <span className="terms-meta-chip-value">{t('legal.jurisdiction', 'Federal Republic of Nigeria')}</span>
             </div>
             <div className="terms-meta-divider" aria-hidden="true" />
             <div className="terms-meta-chip">

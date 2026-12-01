@@ -30,7 +30,7 @@
     "dismiss": "Wepụ",
     "selectAll": "Họrọ Ha Niile",
     "refresh": "Mee Ka Ọ Dị Ọhụrụ",
-    "showingRecords": "Na-egosi {{start}}–{{end}} n'ime {{total}}",
+    "showingRecords": "Na-egosi {{start}} to {{end}} n'ime {{total}}",
     "previous": "Nke gara aga",
     "next": "Osote",
     "first": "Ihu akwụkwọ mbụ",
@@ -62,7 +62,10 @@
     "signingOut": "Na-akwụsị...",
     "viewAll": "Lee Ha Niile",
     "timeline": "Ụbọchị Ngwụcha SLA",
-    "notApplicable": "Ọ dịghị emetụta"
+    "notApplicable": "Ọ dịghị emetụta",
+    "deleting": "Na-ehichapụ...",
+    "confirmDelete": "Kwenye Nhichapụ",
+    "poweredBySabi": "Site na Sabi Africa Innovations Limited"
   },
   "navigation": {
     "home": "Ụlọ",
@@ -104,7 +107,8 @@
     "weekly": "Ndepụta Nlele Kwa Izu",
     "monthEndClose": "Ndepụta Mmechi Ọgwụgwụ Ọnwa",
     "communication": "Nkwukọrịta Nnyocha & Nzukọ",
-    "teamChat": "Mkparịta Ụka Otu & Nzukọ"
+    "teamChat": "Mkparịta Ụka Otu & Nzukọ",
+    "documentation": "Akwụkwọ Ntuziaka"
   },
   "authentication": {
     "signInTitle": "Banye na FinAuditEase",
@@ -345,7 +349,10 @@
     "allPrepCompleted": "Usoro nkwadebe afọ niile zuru oke.",
     "weeklyQuickTitle": "Ndepụta Nlele Kwa Izu",
     "weeklyQuickDesc": "Tule ego ụlọ akụ, gụọ obere ego ma kwekọọ akwụkwọ ọnụahịa",
-    "openWeekly": "Mepee Ndepụta Kwa Izu"
+    "openWeekly": "Mepee Ndepụta Kwa Izu",
+    "overdueChecklists": "Ndepụta Gafere Oge",
+    "activeWorkspacesSubtitle": "Ọrụ nyocha ndị ahịa na-arụ ọrụ ugbu a",
+    "attentionSubtitleAccounting": "Nnyefe chọrọ ndozi ma ọ bụ nzaghachi akaebe ngwa ngwa"
   },
   "engagements": {
     "title": "Nkwekọrịta Nnyocha Ego",
@@ -410,7 +417,11 @@
     "assignFieldLead": "Kenyere Onye Ndú Nyocha Ego nke Ubi",
     "assignFieldLeadDesc": "Kenyere ma ọ bụ kenyegharịa onye nyocha ego nwere ikike ilekọta ma rụọ ọrụ ubi maka ọrụ a.",
     "confirmAssignment": "Kwado Nkenye",
-    "saving": "Na-echekwa..."
+    "saving": "Na-echekwa...",
+    "onlyAuditorsCreate": "Naanị ndị nyocha ego nwere asambodo na ndị njikwa nyocha nwere ikike ịmepụta ọrụ nyocha ọhụrụ.",
+    "rosterLoadError": "Enweghị ike ibugo ndepụta ndị otu ugbu a.",
+    "identificationSection": "Njirimara Ọrụ Nyocha",
+    "timelinesSection": "Oge Nyocha na Ụbọchị Mgwụcha"
   },
   "auditRequests": {
     "title": "Arịrịọ Nnyocha Ego",
@@ -506,7 +517,12 @@
     "formallyAccepted": "A nabatara arịrịọ a n'ụzọ iwu ma kwado ya.",
     "evaluateSubmittedEvidence": "Nyochaa ihe akaebe akwụkwọ ndị e tinyere wee kaa akara ka akwadoro ma ọ bụ rịọ mgbazi.",
     "confirmAssignment": "Kwado Nkenye",
-    "saving": "Na-echekwa..."
+    "saving": "Na-echekwa...",
+    "createdDate": "Ụbọchị E Mepụtara",
+    "attachedFiles": "Faịlụ Ejikọtara",
+    "assignRequestTitle": "Kenye Arịrịọ Nyocha",
+    "onlyAuditorsCreate": "Naanị ndị nyocha ego nwere asambodo na ndị njikwa nyocha nwere ike ịmepụta arịrịọ nyocha.",
+    "assignRequestDesc": "Họrọ onye otu ndekọ ego ma ọ bụ ọkachamara ga-akwadebe ma bulite ihe akaebe maka arịrịọ a."
   },
   "profile": {
     "title": "Nkọwa Onye Ọrụ",
@@ -536,7 +552,7 @@
   "documents": {
     "title": "Ebe Nchekwa Akwụkwọ",
     "subtitle": "Ebe nchekwa etiti maka akwụkwọ ndekọ ego enwetara nkwenye na akaebe nnyocha.",
-    "uploadPlaceholder": "Ntinye Akwụkwọ Nchekwa (Oke karịrị 25MB - PDF, Excel, Word, JPEG, PNG)",
+    "uploadPlaceholder": "Ntinye Akwụkwọ Nchekwa (Oke karịrị 25MB: PDF, Excel, Word, JPEG, PNG)",
     "chooseFile": "Họrọ faịlụ",
     "orDragDrop": "ma ọ bụ dọrọ dọba ebe a",
     "fileRequirementsHint": "Ụdị faịlụ kwadoro: PDF, Excel, Word, JPEG, PNG, Oke kachasị bụ 25MB na faịlụ ọ bụla.",
@@ -554,8 +570,8 @@
     "emptyTitle": "Enweghị akwụkwọ ọ bụla",
     "emptyDescription": "Enweghị faịlụ akaebe ma ọ bụ ndekọ e tinyere ugbu a.",
     "classBankStatement": "Nkwupụta Ego Ụlọ Akụ",
-    "classTrialBalance": "Akwụkwọ Nlele Nnwale (Trial Balance)",
-    "classGeneralLedger": "Nnukwu Akwụkwọ Ndekọ Ego (General Ledger)",
+    "classTrialBalance": "Akwụkwọ Nlele Nnwale",
+    "classGeneralLedger": "Nnukwu Akwụkwọ Ndekọ Ego",
     "classInvoice": "Akwụkwọ Ụgwọ / Inwọis",
     "classContract": "Nkwekọrịta Iwu",
     "classTaxReturn": "Ndekọ Ụtụ Isi",
@@ -591,7 +607,7 @@
     "statusRejected": "Ajụrụ",
     "statusApproved": "Kwadoro",
     "fileLabel": "Faịlụ:",
-    "sizeLabel": "Size:",
+    "sizeLabel": "Oke:",
     "uploadedByLabel": "Onye bulitere:",
     "dateLabel": "Ụbọchị:",
     "rejectionReasonLabel": "Ihe Mere Onye Nnyocha Ji Jụ:",
@@ -694,7 +710,7 @@
     "completeBy": "Mechaa tupu",
     "statutoryDueDate": "Ụbọchị Ikpeazụ nke Iwu Kwadoro",
     "notes": "Ihe edeturu na Nkọwa",
-    "timeTakenLabel": "Oge e jiri mechaa (Nkeji)",
+    "timeTakenLabel": "Oge e jiri mechaa",
     "supportingEvidence": "Ihe Akaebe na Akwụkwọ Nkwado",
     "missingEvidenceWarning": "Ihe a chọrọ akwụkwọ ọnụahịa na-akwado ya, nkwupụta ego, ma ọ bụ usoro ihe omume.",
     "noAttachedDocs": "Enwebeghị akwụkwọ agbakwunyere. Bulite akwụkwọ ọnụahịa ma ọ bụ usoro ihe omume site na ngalaba akwụkwọ.",
@@ -753,12 +769,12 @@
     "lockSignedOffNotice": "Ebinyela aka n'oge mkpesa a ma kpọchie ya kpamkpam. A gbanyụrụ njikwa ndezi iji chebe iguzosi ike n'ezi ihe nke mmechi akwụkwọ ego.",
     "preparerSubmittedNotice": "Enyefela ọrụ onye nkwadebe. Na-eche nleba anya onye njikwa na mbinye aka oge.",
     "noteLengthWarning": "Ihe nkọwa karịrị oke mkpụrụedemede 500.",
-    "currentCloseMonth": "Ọktoba 2026 (Mmechi Ugbu a)",
+    "currentCloseMonth": "Ọktoba 2026",
     "nextCloseMonth": "Novemba 2026",
     "yearEndCloseMonth": "Disemba 2026 (Ngwụcha Afọ)",
     "catFixedAssets": "Ngwongwo, Ụlọ Ọrụ & Akụrụngwa (Ngwongwo Na-adịgide Adịgide)",
     "catBankDocs": "Akwụkwọ Ụlọ Akụ & Nkwenye",
-    "catTaxDocs": "Akwụkwọ Ụtụ Isi (WHT, VAT, CIT)",
+    "catTaxDocs": "Akwụkwọ Ụtụ Isi",
     "catPayroll": "Ụgwọ Ọnwa & Ịkwụ Ụgwọ Iwu",
     "catReceivables": "Ego A Na-akwụ na Mmebi",
     "catInventory": "Ngwongwo Ụlọ Ahịa & Ntụle Ọnụahịa",
@@ -770,7 +786,25 @@
     "verifiedSchedule": "Usoro Ekwadoro",
     "forwardedToRepoNote": "Usoro nke onye nlekọta kwadoro ka e zigara n'ebe nchekwa akwụkwọ etiti.",
     "emptyWeeklyTitle": "Enweghị Nlele Kwa Izu",
-    "emptyWeeklyDesc": "Enwebeghị nlele ego kwa izu edebanyere aha."
+    "emptyWeeklyDesc": "Enwebeghị nlele ego kwa izu edebanyere aha.",
+    "documentUploadedSuccess": "Ebugoro {{name}} nke ọma.",
+    "documentUploadError": "Enweghị ike ibugo akwụkwọ nkwado.",
+    "deleteItemError": "Enweghị ike ihichapụ ihe dị na ndepụta.",
+    "titleRequired": "Achọrọ aha ihe ndepụta.",
+    "addNewItem": "Tinye Ihe Ndepụta Ọhụrụ",
+    "rejectedFlagTitle": "Ajụrụ: Chọrọ Ndozi",
+    "itemTitlePlaceholder": "dịka, Mezie akaụntụ ụlọ akụ isi",
+    "itemDescription": "Nkọwa / Ntuziaka",
+    "itemDescPlaceholder": "Kọwaa usoro achọrọ ma ọ bụ akwụkwọ nkwado...",
+    "responsibleParty": "Onye Nwere Ọrụ",
+    "assigneePlaceholder": "Aha ma ọ bụ otu",
+    "categoryPlaceholder": "dịka, Ego & Ụlọ Akụ",
+    "startDate": "Ụbọchị Mmalite",
+    "submittedDate": "Ụbọchị Nnyefe",
+    "completedDate": "Ụbọchị Mmecha",
+    "statusAwaitingReview": "Na-eche Nnyocha",
+    "uploadDocument": "Bugo Akwụkwọ",
+    "createItemBtn": "Tinye Ihe"
   },
   "review": {
     "title": "Ogige Nyocha nke Onye Nyocha",
@@ -858,7 +892,8 @@
     "overdueAttention": "Ntinye Oge Ha Agafeela Maka Mkpebi Onye Nnyocha",
     "pendingAttention": "Ntinye Na-eche Mkpebi Onye Nnyocha",
     "attentionDesc": "Nyochaa akwụkwọ akaebe ngwa ngwa ka ị ghara igbochi ndị otu ndekọ ego.",
-    "filterPendingOnly": "Leba anya na Ndị Na-eche"
+    "filterPendingOnly": "Leba anya na Ndị Na-eche",
+    "rejectedBy": "Onye jụrụ ya"
   },
   "notifications": {
     "title": "Ebe Ozi Ncheta",
@@ -1035,19 +1070,19 @@
       "heading": "Mgbe ahụ nnyocha na-amalite.",
       "lead": "Ugbu a, kama ịmalite ọzọ site na mbido, onye ọ bụla maara ebe ọrụ ahụ dị.",
       "subtitle": "Usoro nnyocha na-aga n'ihu n'ụzọ doro anya, na-ejikọta ntinye aka, arịrịọ, ọrụ e kenyere, akwụkwọ, nyocha, mkpebi, na mmecha n'otu agbụ na-adịghị agbaji.",
-      "step1Title": "Ntinye Aka (Engagement)",
+      "step1Title": "Ntinye Aka",
       "step1Desc": "Onye na-enyocha na-emepe nnyocha, na-akọwa oke ọrụ na oge ọ ga-ewe.",
-      "step2Title": "Arịrịọ (Request)",
+      "step2Title": "Arịrịọ",
       "step2Desc": "Onye nyocha na-eziga arịrịọ akwụkwọ nwere ụbọchị mmecha na ụdị ya doro anya.",
-      "step3Title": "Ọrụ E Kenyere (Assignment)",
+      "step3Title": "Ọrụ E Kenyere",
       "step3Desc": "A na-ekenye arịrịọ ndị ahụ kpọmkwem nye ndị otu ndekọ ego na-ahụ maka ya.",
-      "step4Title": "Akwụkwọ (Document)",
+      "step4Title": "Akwụkwọ",
       "step4Desc": "Ndị otu ndekọ ego na-ebugote akwụkwọ akaebe kpọmkwem n'arịrịọ ahụ.",
-      "step5Title": "Nyocha (Review)",
+      "step5Title": "Nyocha",
       "step5Desc": "Onye nyocha na-enyocha akaebe n'ime oghere nyocha pụrụ iche.",
-      "step6Title": "Mkpebi (Decision)",
+      "step6Title": "Mkpebi",
       "step6Desc": "Onye nyocha na-akwado akaebe ma ọ bụ jụ ya site n'inye ezi ihe kpatara ya n'akwụkwọ.",
-      "step7Title": "Mmecha (Complete)",
+      "step7Title": "Mmecha",
       "step7Desc": "Nnyocha ahụ eruo mmecha ma debe akụkọ nnyocha na-enweghị mgbanwe ruo mgbe ebighị ebi.",
       "actorAuditor": "Onye Nyocha",
       "actorAccounting": "Onye Otu Ndekọ Ego",
@@ -1384,10 +1419,10 @@
     "title": "Nbanye Nlele Mmepe",
     "subtitle": "Maka mmepe naanị, ọ bụghị ezigbo nkwenye njirimara. Maka nlele ihuenyo naanị.",
     "notice": "Nlele mmepe a na-enye ohere inyocha ihuenyo Onye Nyocha Ego na Otu Ndekọ Ego tupu ezigbo usoro azụ na API adịrị njikere. Enweghị ozi nzuzo ma ọ bụ arịrịọ ezigara na sava.",
-    "auditorRole": "Ọrụ Onye Nyocha Ego (Auditor)",
+    "auditorRole": "Ọrụ Onye Nyocha Ego",
     "auditorDescription": "Nyochaa deshibọdụ onye nyocha, ọrụ nyocha, ịmepụta arịrịọ nyocha, na nchekwa akwụkwọ.",
     "enterAuditor": "Banye dịka Onye Nyocha Ego",
-    "financeRole": "Ọrụ Ndị Otu Ndekọ Ego (Accounting Team)",
+    "financeRole": "Ọrụ Ndị Otu Ndekọ Ego",
     "financeDescription": "Nyochaa deshibọdụ ndị otu ndekọ ego, ọrụ e kenyere, nzaghachi arịrịọ, na ntinye akwụkwọ.",
     "enterFinance": "Banye dịka Onye Otu Ndekọ Ego",
     "adminRole": "Ọrụ Onye Nlekọta Sistemụ",
@@ -1432,7 +1467,7 @@
     "lastUpdated": "Mmelite Ikpeazụ",
     "effectiveDate": "Ụbọchị Mmalite",
     "governingLaw": "Iwu Na-achịkwa",
-    "jurisdiction": "Federal Republic of Nigeria",
+    "jurisdiction": "Ọchịchị Etiti Naịjirịa",
     "companyName": "Sabi Africa Innovations Limited",
     "poweredBy": "FinAuditEase, nke Sabi Africa Innovations Limited kwadoro",
     "authoritativeNoticeTitle": "Akwụkwọ Iwu Nwere Ikike",
@@ -1450,7 +1485,7 @@
     "returnHome": "← Laghachi na FinAuditEase",
     "authoritativeNoticeBody": "Sabi Africa Innovations Limited na-enye naanị teknụzụ usoro ọrụ sọftụwia ma anaghị enye ndụmọdụ gbasara ndekọ ego, nyocha, ụtụ isi, iwu, ma ọ bụ itinye ego. Ụdị Bekee nke Usoro Ndị a bụ akwụkwọ iwu nwere ikike n'okpuru iwu Naijiria. Ọ bụrụ na enwere esemokwu ma ọ bụ ọdịiche na ntụgharị asụsụ, ederede Bekee ga-aka.",
     "searchTerms": "Chọọ ngalaba...",
-    "officialDocument": "Akwụkwọ Ụlọ Ọrụ Gọọmentị Kwadoro",
+    "officialDocument": "Akwụkwọ Ụlọ Ọrụ Gọọmentị",
     "registeredOffice": "Ụlọ Ọrụ Edebanyere Aha:",
     "generalEmail": "Ozi Ịntanetị Izugbe:",
     "securityEmail": "Ozi Ịntanetị Nchekwa:"
@@ -1485,27 +1520,27 @@
     "documentRepoForwardHint": "Na-eziga usoro nkwenye a kwadoro ozugbo na Nchekwa Akwụkwọ maka nyocha ego."
   },
   "auditModule": {
-    "title": "Mpaghara Nyocha (Audit Module)",
+    "title": "Mpaghara Nyocha",
     "badge": "Mpaghara Nyocha"
   },
   "financeModule": {
-    "title": "Mpaghara Ego (Finance Module)",
-    "badge": "Mpaghara Ego",
-    "operationsTitle": "Mpaghara Ego: Ọrụ na Nkwenye Akụ",
-    "operationsSubtitle": "Ndepụta ngwụcha ọnwa afọ niile, nkwadebe tupu nyocha, na ndekọ nkwenye akụ anụ ahụ."
+    "title": "Mpaghara Akaụntụ",
+    "badge": "Mpaghara Akaụntụ",
+    "operationsTitle": "Mpaghara Akaụntụ: Ọrụ na Nchịkwa",
+    "operationsSubtitle": "Ndepụta kwa izu, ngwụcha ọnwa afọ niile, na nkwadebe tupu nyocha."
   },
   "assets": {
     "registerTitle": "Ndekọ Nkwenye Akụ",
     "registerSubtitle": "Mpaghara Ego: Tulee ọnụọgụ dị na kọmpụta na nsonaazụ nkwenye anụ ahụ ma dekọọ ọdịiche.",
-    "fixedAssets": "Akụ Na-adịgide Adịgide (Fixed Assets)",
-    "currentAssets": "Akụ Dị Ugbu A (Current Assets)",
+    "fixedAssets": "Akụ Na-adịgide Adịgide",
+    "currentAssets": "Akụ Dị Ugbu A",
     "verificationDate": "Ụbọchị Nkwenye",
     "additions": "Mgbakwunye",
-    "depreciation": "Mbelata Uru (Depreciation)",
-    "amortisation": "Mbelata Nkebi (Amortisation)",
+    "depreciation": "Mbelata Uru",
+    "amortisation": "Mbelata Nkebi",
     "systemFigure": "Ọnụọgụ Kọmpụta",
     "physicalBalance": "Ọnụọgụ Anụ Ahụ",
-    "variance": "Ọdịiche (Variance)",
+    "variance": "Ọdịiche",
     "supportingDocuments": "Akwụkwọ Nkwado",
     "approved": "A Kwadoro",
     "notApproved": "A Kwadoghị",
@@ -1605,6 +1640,34 @@
     "messageContent": "Ọdịnaya Ozi",
     "sendMessage": "Zipu Ozi",
     "composerRegulatoryHint": "A na-edekọ ozi niile e zigara ebe a n'akwụkwọ ọrụ nnyocha ruo mgbe ebighị ebi.",
+    "chatHeading": "Mkparịta ụka",
+    "filterAll": "Niile",
+    "filterUnread": "Nke a gụghị",
+    "filterMeetingChats": "Mkparịta ụka nzukọ",
+    "favourites": "Ọkacha mmasị",
+    "chatsSection": "Mkparịta ụka",
+    "newChat": "Mkparịta ụka ọhụrụ",
+    "recordingReady": "Ndekọ adịla njikere",
+    "searchInConversation": "Chọọ na mkparịta ụka",
+    "audioCall": "Nzukọ olu",
+    "videoCall": "Nzukọ vidiyo",
+    "conversationInfo": "Nkọwa mkparịta ụka",
+    "meetingStartedEvent": "Nzukọ ebidola",
+    "meetingEndedEvent": "Nzukọ agwụla",
+    "recordingLabel": "Ndekọ",
+    "playback": "Kpọọ",
+    "recordingUnavailable": "Ndekọ adịghị",
+    "recordingProcessing": "Na-ahazi ndekọ...",
+    "activeMeetingPanel": "Nzukọ Na-aga N'ihu",
+    "muteMic": "Mechie igwe okwu",
+    "unmuteMic": "Meghee igwe okwu",
+    "turnCameraOff": "Gbanyụọ igwefoto",
+    "turnCameraOn": "Gbanye igwefoto",
+    "shareScreen": "Kekọrịta ihuenyo",
+    "leaveMeeting": "Pụọ",
+    "endMeetingForAll": "Mechie nzukọ",
+    "typeMessagePlaceholder": "Pịnye ozi",
+    "insertEmoji": "Tinye emoji",
     "messageEndpointPending": "Ọnụ ụzọ izipu ozi dị n'azụ na-eche mwepụta. Enweghị ike ibuga ozi ruo mgbe ọrụ ahụ dị na ntanetị.",
     "scheduleAuditMeeting": "Hazie Nzukọ Nnyocha Ego",
     "auditEngagement": "Ọrụ Nnyocha Ego",
@@ -1626,7 +1689,7 @@
     "agenda": "Ihe A Ga-atụle na Nzukọ",
     "agendaPlaceholder": "Kọwaa mpaghara ego a ga-eleba anya, akwụkwọ nkwado, na ihe ndị a ga-enyocha...",
     "recordingGovernancePolicy": "Usoro Nlekọta Ndekọ Ọdịyo/Vidio",
-    "policyMandatory": "Ndekọ Iwu Kwadoro (Ihe Akaebe Nnyocha)",
+    "policyMandatory": "Ndekọ Iwu Kwadoro",
     "policyMandatoryDesc": "A chọrọ ya maka nlele ihe akaebe na nzukọ mmechi. Ndị niile so na ya ga-enyerịrị nkwenye tupu nzukọ amalite.",
     "policyOptional": "Ndekọ Nhọrọ",
     "policyOptionalDesc": "A na-amalite ndekọ ma ọ bụrụ na ndị niile so na ya kwenyere.",
@@ -1646,7 +1709,7 @@
     "schedulingEndpointPending": "Ebe nchekwa nzukọ POST /api/v1/communication/meetings ka na-eche mwepụta. Enweghị ike izipu ọkpụkpọ òkù ezigbo ruo mgbe arụchara nkwado azụ.",
     "auditMeetingRoom": "Ọnụ Ụlọ Nzukọ Nnyocha",
     "recordingActiveAria": "A na-edekọ nzukọ a maka ihe akaebe nnyocha",
-    "recordingActiveLabel": "● NDEKỌ NA-AGA N'IHU (NDEBE IHE AKAEBE)",
+    "recordingActiveLabel": "● NDEKỌ NA-AGA N'IHU",
     "participantConsentRequired": "A Chọrọ Nkwenye Onye So na Ya",
     "consentGateTitle": "Nkwenye Ndekọ Nzukọ nke Iwu Kwadoro",
     "consentGateDescription": "A họpụtara nzukọ nnyocha a maka ndekọ iwu kwadoro n'okpuru usoro nkwenye ego. A ga-edekọ ọdịyo, vidio, na ihuenyo, dozie ha, ma chekwaa ha ruo mgbe ebighị ebi n'ebe nchekwa ihe akaebe.",
@@ -1664,7 +1727,7 @@
     "videoGateway": "Ọnụ Ụzọ Vidio",
     "recordingPipeline": "Usoro Ndekọ N'ime Sava",
     "consentLedger": "Akwụkwọ Ndekọ Nkwenye",
-    "evidenceRetention": "Nchekwa Ihe Akaebe (WORM)",
+    "evidenceRetention": "Nchekwa Ihe Akaebe",
     "active": "Na-arụ Ọrụ",
     "serverPipelinePending": "Na-eche Usoro Sava",
     "consentGateOperational": "Na-arụ Ọrụ (Usoro Iwu Na-achịkwa)",
@@ -1836,7 +1899,7 @@
       "exportCsv": "Mepụta Ndepụta (CSV)",
       "searchPlaceholder": "Chọọ onye nyocha site na aha, ụlọ ọrụ, ma ọ bụ nọmba...",
       "filterBody": "Nyochaa site na Òtù Ọrụ",
-      "allBodies": "Òtù Ọrụ Niile (ICAN, ANAN, ACCA, ICAEW)",
+      "allBodies": "Òtù Ọrụ Niile",
       "tableAuditor": "Onye Nyocha & Ụlọ Ọrụ",
       "tableBody": "Òtù Ọrụ",
       "tableMembership": "Nọmba Akwụkwọ Ikike #",
@@ -1894,7 +1957,7 @@
       "description": "Nyochaa ọkwa ndenye aha ụlọ ọrụ, usoro mmeghari, na ọnọdụ ịkwụ ụgwọ n'ofe ụlọ ọrụ niile.",
       "syncGateway": "Jikọọ Ọnụ Ụzọ Ịkwụ Ụgwọ",
       "exportCsv": "Mepụta Ndepụta (CSV)",
-      "pciNoticeTitle": "Enweghị Mkpughe Ihe Nzuzo Ịkwụ Ụgwọ (PCI-DSS)",
+      "pciNoticeTitle": "Enweghị Mkpughe Ihe Nzuzo Ịkwụ Ụgwọ",
       "pciNoticeDesc": "FinAuditEase anaghị echekwa ma ọ bụ gosi nọmba kaadị akụ, CVV, ma ọ bụ koodu API nzuzo na pẹpẹ nlekọta. A na-akwado azụmahịa niile site na nchekwa webhook e zoro ezo.",
       "syncNoticeHeader": "Oke Njikọ Ọnụ Ụzọ Ịkwụ Ụgwọ",
       "gatewaySyncNotice": "Ebe njikọ POST /api/v1/admin/subscriptions/sync na-eche nkwado serva. Ndekọ ugbu a dabeere na nkwekọrịta ụlọ ọrụ na-arụ ọrụ.",
@@ -2029,7 +2092,7 @@
       "matrixDocumentAccess": "Ohere Akwụkwọ",
       "matrixAdminAccess": "Ohere Pẹpẹ Nlekọta",
       "securityTitle": "Iwu Nchekwa Ụlọ Ọrụ & Oke Nkwụsị Ọrụ",
-      "labelInactivityTimeout": "Oge Nkwụsị Ọrụ Nbanye (Nkeji)",
+      "labelInactivityTimeout": "Oge Nkwụsị Ọrụ Nbanye",
       "enforce2faTitle": "Nkwenye Nzọụkwụ Abụọ nke Iwu (2FA)",
       "saveSecurityBtn": "Tinye Iwu Nchekwa n'Ọrụ",
       "languagesTitle": "Asụsụ Ndị A Kwadoro & Obodo",
@@ -2134,7 +2197,7 @@
       "kpiConsent": "Akwụkwọ Nkwenye E Binyere Aka",
       "tableAria": "Ndepụta Ọwa Nkwukọrịta",
       "consentLedgerHeading": "Akwụkwọ Nkwenye Dị Irè",
-      "consentLedgerBody": "Ndị niile sonyere na ọwa a nyere ikike maka ndekọ ọdịyo/vidiyo dabere na Iwu Nchekwa Data Naịjirịa (NDPR) na ụkpụrụ nyocha ego mba ụwa."
+      "consentLedgerBody": "Ndị niile sonyere na ọwa a nyere ikike maka ndekọ ọdịyo/vidiyo dabere na Iwu Nchekwa Data Naịjirịa na ụkpụrụ nyocha ego mba ụwa."
     },
     "notifications": {
       "title": "Ọkwa Sistemu & Mgbasa Ozi Mberede",
@@ -2296,7 +2359,7 @@
     "noAuditorData": "Enweghị data nkenye onye nyocha ego edekọrọ.",
     "highWorkload": "Ibu Ọrụ Dị Elu",
     "available": "Dị Njikere",
-    "managerReviewQueue": "Usoro Nyocha Nlekọta (Njikwa Ogo)",
+    "managerReviewQueue": "Usoro Nyocha Nlekọta",
     "openReviewCentre": "Mepee Ebe Nyocha",
     "allEvidenceReviewed": "E nyochaala ihe akaebe niile ndị ahịa nyefere.",
     "zeroPendingQualityControl": "Enweghị nkwenye njikwa ogo na-echere na usoro nlekọta.",
@@ -2307,5 +2370,315 @@
     "tableDueDate": "Ụbọchị Ngwụcha",
     "tableAction": "Omume",
     "review": "Nyochaa"
+  },
+  "charts": {
+    "auditRequestsTitle": "Usoro Arịrịọ Nyocha",
+    "auditRequestsSubtitle": "Ọnọdụ dị ugbu a n'ọrụ nyocha na-aga n'ihu",
+    "accountingRequestsSubtitle": "Nnyefe PBC e nyere gị na ọnọdụ nyocha",
+    "managerPortfolioSubtitle": "Ọnọdụ njikwa mma n'ọrụ ndị ahịa niile",
+    "engagementsOverviewTitle": "Nchịkọta Ọrụ Nyocha",
+    "engagementsOverviewSubtitle": "Ndị na-arụ ọrụ, na-enyocha, gafere oge, na ndị e mechara",
+    "checklistReadinessTitle": "Njikere Ndepụta Akaụntụ",
+    "checklistReadinessSubtitle": "Pasentị mmecha maka Kwa Izu, Ngwụcha Ọnwa, na Tupu Nyocha",
+    "adminUsersDistributionTitle": "Nkesa Ọrụ Ndị Ọrụ Platform",
+    "adminUsersDistributionSubtitle": "Ndị ọrụ debanyere aha n'Nyocha, Akaụntụ, na Nlekọta",
+    "adminRequestHealthTitle": "Ahụike Arịrịọ Nyocha Platform",
+    "adminRequestHealthSubtitle": "Mkpokọta usoro PBC n'ụlọ ọrụ niile",
+    "requestsLabel": "Arịrịọ",
+    "noData": "Enweghị ndekọ dị ugbu a."
+  },
+  "demoData": {
+    "engagements": {
+      "eng-2026-001": {
+        "title": "Nyocha Ego Iwu nke FY2026"
+      },
+      "eng-2026-002": {
+        "title": "Nlele Nchịkwa na Ego Mbata nke Q3"
+      },
+      "eng-2026-003": {
+        "title": "Nyocha Ụtụ Isi na Nkwụnye Ego Iwu nke FY2026"
+      },
+      "eng-2025-004": {
+        "title": "Nyocha Iwu nke Ngwụcha Afọ FY2025"
+      }
+    },
+    "milestones": {
+      "ms-001": {
+        "title": "Nkwenye Atụmatụ na Nyocha Ihe Ịma Aka"
+      },
+      "ms-002": {
+        "title": "Nlele Nnwale Etiti Oge na Nkwụsị Ego Ụlọ Akụ"
+      },
+      "ms-003": {
+        "title": "Nnyocha Ikpeazụ nke Ngwugwu Ihe Akaebe PBC"
+      },
+      "ms-004": {
+        "title": "Echiche Nyocha Mbụ na Akwụkwọ Ozi Nchịkwa"
+      }
+    },
+    "auditRequests": {
+      "req-2026-001": {
+        "title": "Akwụkwọ Nkwekọrịta Ụlọ Akụ nke Ọktoba na Nọvemba E Tinyere Aka",
+        "description": "Wepụta akwụkwọ nkwekọrịta ụlọ akụ maka akaụntụ NGN na USD niile tinyere akwụkwọ ụlọ akụ nwere akara.",
+        "rejectionReason": "Peeji nke 3 nke akwụkwọ Zenith Bank adịghị na ya ma ndepụta check nke Ọktoba ekwekọghị na GL 1010.",
+        "reviewNotes": "Biko bulite akwụkwọ nwere akara zuru ezu na nkwekọrịta emelitere."
+      },
+      "req-2026-002": {
+        "title": "Akwụkwọ Nlele Nnwale na Ndekọ Isi nke Jenụwarị ruo Nọvemba 2026",
+        "description": "Wepụta akwụkwọ nlele nnwale zuru ezu na nkọwa ndekọ isi n'ụdị Excel ma ọ bụ CSV.",
+        "reviewNotes": "E zigara Onye Isi Nyocha ka ọ lelee izu oke ya."
+      },
+      "req-2026-003": {
+        "title": "Usoro Oge Ụgwọ Ndị Ahịa na Nkwado Ụgwọ Ọjọọ",
+        "description": "Wepụta nkewa oge ụgwọ ndị ahịa na ngụkọ mfu kredit nke IFRS 9."
+      },
+      "req-2026-004": {
+        "title": "Akwụkwọ Nnata Ụtụ Isi PAYE, VAT na WHT nke NRS na FIRS",
+        "description": "Bulite akwụkwọ nnata ụtụ isi FIRS na LIRS na ndepụta ụgwọ ọnwa.",
+        "reviewNotes": "E kwadoro ọnwa 10 niile megide akwụkwọ nchịkwa ụtụ isi."
+      },
+      "req-2026-005": {
+        "title": "Nkwekọrịta Ego Mbata 20 Kachasị Elu na Nlele Akwụkwọ Nnyefe",
+        "description": "Wepụta nkwekọrịta ndị ahịa e mezuru na akwụkwọ nnyefe e tinyere aka."
+      },
+      "req-2026-006": {
+        "title": "Ndepụta Ụgwọ Ndị Na-eweta Ngwaahịa na Mmefu E Chekwara",
+        "description": "Wepụta akwụkwọ ọnụahịa ndị na-eweta ngwaahịa na usoro mmefu e chekwara.",
+        "reviewNotes": "Biko kọwaa ndekọ ntụgharị JV-2026-114."
+      }
+    },
+    "requestComments": {
+      "cmt-001": {
+        "content": "A jụrụ ya n'ihi na peeji nke 3 nke akwụkwọ Zenith Bank adịghị na ya ma ngụkọta check dị iche na ₦145,000."
+      },
+      "cmt-002": {
+        "content": "E deturu ya: ngalaba ego na-eweta peeji nke 3 nwere akara n'ụlọ akụ ma anyị ga-ebulite ya taa."
+      }
+    },
+    "reviews": {
+      "rev-2026-001": {
+        "title": "Akwụkwọ Nkwekọrịta Ụlọ Akụ nke Ọktoba na Nọvemba E Tinyere Aka",
+        "description": "Ngwugwu nkwekọrịta ụlọ akụ na akwụkwọ Zenith Bank nwere akara.",
+        "rejectionReason": "Peeji nke 3 nke akwụkwọ Zenith Bank adịghị na ya ma ndepụta check nke Ọktoba ekwekọghị na GL 1010."
+      },
+      "rev-2026-002": {
+        "title": "Akwụkwọ Nlele Nnwale na Ndekọ Isi nke Jenụwarị ruo Nọvemba 2026",
+        "description": "Akwụkwọ nlele nnwale zuru ezu na nkọwa ndekọ isi."
+      },
+      "rev-2026-003": {
+        "title": "Nkwekọrịta Ego Mbata 20 Kachasị Elu na Nlele Akwụkwọ Nnyefe",
+        "description": "Nkwekọrịta ndị ahịa na akwụkwọ nnyefe e tinyere aka."
+      },
+      "rev-2026-004": {
+        "title": "Akwụkwọ Nnata Ụtụ Isi PAYE, VAT na WHT nke NRS na FIRS",
+        "description": "Ihe akaebe nkwụnye ụtụ isi iwu nke gọọmentị."
+      }
+    },
+    "reviewFeedback": {
+      "fb-001": {
+        "comment": "Biko tinye peeji akwụkwọ ụlọ akụ furu efu na ndepụta check emelitere."
+      },
+      "fb-002": {
+        "comment": "E kwadoro ya megide akwụkwọ nnata FIRS TaxPro-Max na akaụntụ nchịkwa ụtụ isi GL."
+      }
+    },
+    "documents": {
+      "doc-001": {
+        "rejectionReason": "Peeji nke 3 nke akwụkwọ Zenith Bank nwere akara na nkwekọrịta FX adịghị na ya.",
+        "comment": "Ana m ebulite PDF zuru ezu nwere akara n'oge adịghị anya."
+      },
+      "doc-002": {
+        "comment": "Akwụkwọ nlele nnwale tupu mgbanwe dịka na 30 Nọvemba 2026."
+      }
+    },
+    "checklists": {
+      "chk-weekly-2026-w48": {
+        "title": "Nchịkwa Ego na Nkwekọrịta Kwa Izu",
+        "periodLabel": "Izu 48 (23 Nọv ruo 29 Nọv 2026)"
+      },
+      "chk-month-end-2026-11": {
+        "title": "Ndepụta Mmechi Ọnwa",
+        "periodLabel": "Nọvemba 2026"
+      },
+      "chk-pre-audit-2026": {
+        "title": "Ndepụta Nkwadebe Tupu Nyocha",
+        "periodLabel": "Ụzọ Nyocha Iwu nke FY2026"
+      }
+    },
+    "checklistItems": {
+      "wk-item-1": {
+        "title": "Dozie isi akaụntụ ụlọ akụ NGN na obere ego dị n'aka",
+        "description": "Kwado ego na-abata na nke na-apụta kwa ụbọchị megide akwụkwọ ego."
+      },
+      "wk-item-2": {
+        "title": "Kwado akwụkwọ nnata ngwaahịa megide ọnụahịa ndị na-eweta",
+        "description": "Lelee nkwekọrịta ụzọ atọ nke PO, GRN na akwụkwọ ọnụahịa tupu ịkwụ ụgwọ."
+      },
+      "wk-item-3": {
+        "title": "Tinye nchịkọta ego ndị ahịa kwa izu ma dozie ego echekwara",
+        "description": "Kekọọ ego ndị ahịa zitere ma dozie ego dị n'akaụntụ nchedo.",
+        "notes": "Na-eche nkọwa maka ego abụọ si n'akaụntụ ndị ahịa."
+      },
+      "wk-item-4": {
+        "title": "Nyochaa ndekọ ụgwọ ọnwa na mbelata iwu kwadoro",
+        "description": "Lelee mbelata PAYE, penshọn na NHF megide ndepụta ụgwọ ọnwa."
+      },
+      "me-item-1": {
+        "title": "Mechaa nkwekọrịta akaụntụ ụlọ akụ na ego niile",
+        "description": "Dozie akaụntụ NGN na USD ma tinye ngwugwu nkwekọrịta e tinyere aka.",
+        "rejectionReason": "Ọdịiche ntụgharị ego mba ofesi nke ₦82,400 na akaụntụ USD enweghị nkọwa."
+      },
+      "me-item-2": {
+        "title": "Tinye ndepụta mbelata uru na ụgwọ e kwụrụ n'ọdịnihu kwa ọnwa",
+        "description": "Mee ndekọ mbelata uru kwa ọnwa ma kwado NBV."
+      },
+      "me-item-3": {
+        "title": "Gụọ ma kwụọ ụtụ PAYE na penshọn iwu kwa ọnwa",
+        "description": "Lelee ndepụta PAYE tupu ụbọchị 10 nke iwu."
+      },
+      "me-item-4": {
+        "title": "Dozie ego dị n'etiti ụlọ ọrụ na mmefu e chekwara",
+        "description": "Kwenye na enweghị ọdịiche n'etiti ngalaba ụlọ ọrụ."
+      },
+      "me-item-5": {
+        "title": "Kwadebe ndepụta nkwụghachi VAT na WHT kwa ọnwa",
+        "description": "Dozie VAT mbata na mpụta na akwụkwọ kredit WHT tupu izipu."
+      },
+      "pa-item-1": {
+        "title": "Chịkọta Akwụkwọ Nlele Nnwale na mapụ Tsarin Akaụntụ",
+        "description": "Hụ na akaụntụ GL niile kwekọrọ na usoro IFRS."
+      },
+      "pa-item-2": {
+        "title": "Chịkọta akwụkwọ ozi nkwenye ụlọ akụ na usoro ngwụcha afọ",
+        "description": "Kwadebe akwụkwọ ozi nkwenye maka ụlọ akụ niile na-arụ ọrụ.",
+        "rejectionReason": "Mbinye aka onye nwere ikike adịghị na arịrịọ nkwenye Access Bank."
+      },
+      "pa-item-3": {
+        "title": "Kwadebe ndepụta nkwenye ego ndị ahịa na ndị na-eweta ngwaahịa",
+        "description": "Họrọ ndị ji ụgwọ na ndị e ji ụgwọ 25 kachasị elu maka nkwenye nyocha."
+      },
+      "pa-item-4": {
+        "title": "Nyochaa mgbanwe nyocha afọ gara aga na isi okwu nchịkwa",
+        "description": "Detuo ọnọdụ mmezu maka ndụmọdụ akwụkwọ ozi nchịkwa FY2025."
+      },
+      "pa-item-5": {
+        "title": "Hazie akwụkwọ nnwere onwe ụtụ isi na akụkọ FIRS na NRS",
+        "description": "Chịkọta akwụkwọ nyocha CIT, EDT, VAT na WHT na akwụkwọ nnata."
+      }
+    },
+    "notifications": {
+      "notif-001": {
+        "title": "A Jụrụ Nnyefe: Akwụkwọ Nkwekọrịta Ụlọ Akụ",
+        "message": "Adebayo Ogunleye jụrụ PBC-2026-001. Peeji nke 3 nke Zenith Bank na nkwekọrịta GL 1010 adịghị na ya."
+      },
+      "notif-002": {
+        "title": "Ihe Ndepụta Gara Oge: Nkwekọrịta Ụlọ Akụ Ngwụcha Ọnwa",
+        "message": "Ihe ngwụcha ọnwa #1 nke Nọvemba 2026 agafeela oge ma chọọ mmezi."
+      },
+      "notif-003": {
+        "title": "Ihe Akaebe Na-eche Nyocha",
+        "message": "Funke Adeyemi bulitere FY2026_Unadjusted_Trial_Balance.xlsx maka PBC-2026-002."
+      },
+      "notif-004": {
+        "title": "Oge Iwu PAYE Na-eru Nso",
+        "message": "Ndepụta nkwụnye PAYE nke Nọvemba 2026 na-eche nkwenye onye nlekọta tupu ụbọchị 10."
+      },
+      "notif-005": {
+        "title": "E Kwenyere Ihe Akaebe Nkwụnye Ụtụ Isi",
+        "message": "Onye Isi Nyocha kwadoro PBC-2026-004 (Akwụkwọ nnata PAYE, VAT na WHT)."
+      }
+    },
+    "auditTrail": {
+      "at-001": {
+        "description": "E kwenyere ma zipu Nov2026_Depreciation_Prepayments.xlsx na Ebe Nchekwa Akwụkwọ."
+      },
+      "at-002": {
+        "description": "A jụrụ PBC-2026-001 (Zenith_Bank_Rec_Oct_Nov_2026.pdf) n'ihi peeji nke 3 furu efu na ọdịiche GL."
+      },
+      "at-003": {
+        "description": "E bulitere FY2026_Unadjusted_Trial_Balance.xlsx maka PBC-2026-002."
+      },
+      "at-004": {
+        "description": "E kwenyere PBC-2026-004 (Akwụkwọ nnata PAYE, VAT na WHT)."
+      },
+      "at-005": {
+        "description": "E mechara ihe tupu nyocha #1: Chịkọta Akwụkwọ Nlele Nnwale na mapụ Tsarin Akaụntụ."
+      },
+      "at-006": {
+        "description": "E mepụtara ọrụ nyocha FY2026 Statutory Financial Audit maka Kano Agro-Allied Holdings Plc."
+      }
+    },
+    "conversations": {
+      "conv-eng-001": {
+        "title": "Nyocha Iwu FY2026: Ọwa Isi Òtù"
+      },
+      "conv-eng-002": {
+        "title": "Ọwa Nlele Ego Mbata nke Q3"
+      },
+      "conv-priv-001": {
+        "title": "Adebayo Ogunleye na Tunde Bakare"
+      }
+    },
+    "messages": {
+      "msg-001": {
+        "content": "Ụtụtụ ọma òtù. Biko bugharịa PBC-2026-001 (Nkwekọrịta Ụlọ Akụ) na PBC-2026-002 (Nlele Nnwale) n'ihu izu a."
+      },
+      "msg-002": {
+        "content": "Rịba ama: A kpọrọ PBC-2026-001 A Jụrụ n'ihi na e wepụrụ peeji nke 3 nke akwụkwọ Zenith Bank."
+      },
+      "msg-003": {
+        "content": "Ngalaba ego ezipụla peeji nke 3 nwere akara; ana m ebulite ngwugwu nkwekọrịta emelitere n'oge adịghị anya."
+      },
+      "msg-201": {
+        "content": "Daalụ maka ibulite nkwekọrịta ndị ahịa 20 kachasị elu. Nnwale ihe nlele ga-amalite echi."
+      },
+      "msg-301": {
+        "content": "Anyị nwere ike ịlele ndekọ ntụgharị FX nke ngwụcha ọnwa Nọvemba n'oge nzukọ Tọzdee?"
+      }
+    },
+    "meetings": {
+      "mtg-001": {
+        "title": "Nlele Nkwekọrịta Ego na Ụlọ Akụ",
+        "agenda": "Nyocha usoro ngwụcha ụlọ akụ nke Ọktoba na Nọvemba na nchịkwa FX."
+      },
+      "mtg-002": {
+        "title": "Nkwadebe Tupu Nyocha na Nlele PBC",
+        "agenda": "Kwekọrịta n'ihe PBC fọdụrụnụ na ibulite akwụkwọ ụlọ akụ ọzọ."
+      }
+    },
+    "recordings": {
+      "rec-001": {
+        "title": "Nlele Nkwekọrịta Ego na Ụlọ Akụ: Ndekọ Ihe Akaebe"
+      }
+    },
+    "categories": {
+      "cashEquivalents": "Ego na Ihe Yiri Ego",
+      "generalLedger": "Ndekọ Isi na Nlele Nnwale",
+      "accountsReceivable": "Ụgwọ Ndị Ahịa Ji",
+      "taxationStatutory": "Ụtụ Isi na Iwu",
+      "revenueContracts": "Ego Mbata na Nkwekọrịta",
+      "accountsPayable": "Ụgwọ E Ji Ndị Ọzọ",
+      "fixedAssets": "Akụ Na-adịgide Adịgide",
+      "payrollStatutory": "Ụgwọ Ọnwa na Iwu",
+      "cashBank": "Ego na Ụlọ Akụ",
+      "payables": "Ụgwọ E Ji Ndị Ọzọ",
+      "receivables": "Ụgwọ Ndị Ahịa Ji",
+      "taxPayroll": "Ụtụ Isi na Ụgwọ Ọnwa",
+      "accrualsAssets": "Mmefu E Chekwara na Akụ",
+      "financingIntercompany": "Ego na Etiti Ụlọ Ọrụ",
+      "reviewLock": "Nyocha na Mkpọchi"
+    },
+    "organizations": {
+      "auditFirm": "Ụlọ Ọrụ Nyocha Ego",
+      "corporateAccountingEntity": "Ụlọ Ọrụ Ndekọ Ego",
+      "corporateAccountingDepartment": "Ngalaba Ndekọ Ego Ụlọ Ọrụ"
+    },
+    "demoUsers": {
+      "leadAuditor": "Onye Nyocha Ego Ndị Isi",
+      "corporateAccountingLead": "Onye Isi Ndekọ Ego Ụlọ Ọrụ",
+      "auditEngagementManager": "Onye Isi Nlekọta Nyocha Ego",
+      "accountingEngagementManager": "Onye Isi Nlekọta Ndekọ Ego",
+      "systemAdministrator": "Onye Nchịkwa Usoro"
+    }
   }
 }

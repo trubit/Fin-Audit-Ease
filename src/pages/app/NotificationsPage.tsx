@@ -23,6 +23,7 @@ import { EmptyState } from '@/components/feedback/EmptyState/EmptyState'
 import { Badge } from '@/components/common/Badge/Badge'
 import { Pagination } from '@/components/common/Pagination'
 import { formatDate, formatDateTime, formatRelativeTime } from '@/utils/dateUtils'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import {
   useNotifications,
   useMarkAsRead,
@@ -356,7 +357,7 @@ export const NotificationsPage: React.FC = () => {
                       )}
                       {getSeverityBadge(item.severity)}
                       <h3 className="notification-title">
-                        {item.title}
+                        {localizeRecordText(t, 'notifications', item.id, item.title)}
                       </h3>
                       <span
                         className="notification-meta-time"
@@ -368,16 +369,21 @@ export const NotificationsPage: React.FC = () => {
                     </div>
 
                     <p className="notification-message">
-                      {item.message}
+                      {localizeRecordText(t, 'notifications', item.id, item.message, 'message')}
                     </p>
 
                     {/* Context Metadata Tags */}
                     {(item.engagementName || item.auditRequestId) && (
                       <div className="notification-context-tags">
                         {item.engagementName && (
-                          <span className="notification-context-tag" title={item.engagementName}>
+                          <span
+                            className="notification-context-tag"
+                            title={localizeRecordText(t, 'engagements', item.engagementId, item.engagementName)}
+                          >
                             <Building size={11} aria-hidden="true" />
-                            <span>{item.engagementName}</span>
+                            <span>
+                              {localizeRecordText(t, 'engagements', item.engagementId, item.engagementName)}
+                            </span>
                           </span>
                         )}
                         {item.auditRequestId && (

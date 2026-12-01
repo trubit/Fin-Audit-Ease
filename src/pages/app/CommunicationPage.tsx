@@ -26,6 +26,7 @@ import {
   ChatWindow,
   ScheduleMeetingModal,
   MeetingRoomModal,
+  MeetingParticipantPanel,
   RecordingList,
   CommunicationAuditEvents,
   type Conversation,
@@ -41,6 +42,11 @@ export const CommunicationPage: React.FC = () => {
   const { t } = useTranslation()
   const [searchParams, setSearchParams] = useSearchParams()
   const { user } = useAuth()
+  const isAuditor =
+    user?.role === 'AUDITOR' || user?.role === 'AUDIT_MANAGER' || user?.role === 'ADMIN'
+  const pageTitle = isAuditor
+    ? t('communication.pageTitle', 'Audit Communication & Meeting Centre')
+    : t('navigation.teamChat', 'Team Chat & Meetings')
 
   // URL parameters for deep-linking
   const urlEngagementId = searchParams.get('engagementId')
@@ -166,9 +172,11 @@ export const CommunicationPage: React.FC = () => {
   // Meeting Provider Integration Status
   const { data: providerStatus } = useMeetingProviderStatus()
 
-  // Modals state
+  // Modals & Active Meeting Panel state
   const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false)
   const [isMeetingRoomOpen, setIsMeetingRoomOpen] = useState(false)
+  const [isMeetingPanelActive, setIsMeetingPanelActive] = useState(false)
+  const [meetingWithVideo, setMeetingWithVideo] = useState(true)
   const [activeMeetingForRoom, setActiveMeetingForRoom] = useState<AuditMeeting | null>(null)
 
   // Mobile view state: 'list' or 'chat'
@@ -220,7 +228,7 @@ export const CommunicationPage: React.FC = () => {
     setMobileView('chat')
   }
 
-  const handleOpenMeetingRoom = () => {
+  const handleOpenMeetingRoom = (withVideo = true) => {
     // Select first scheduled or in-progress meeting, or fallback to current engagement session
     const currentMeeting = meetings[0] || (activeEngagement ? {
       id: `mtg-${activeEngagement.id}`,
@@ -252,7 +260,8 @@ export const CommunicationPage: React.FC = () => {
     } : null)
 
     setActiveMeetingForRoom(currentMeeting)
-    setIsMeetingRoomOpen(true)
+    setMeetingWithVideo(withVideo)
+    setIsMeetingPanelActive(true)
   }
 
   const handleScheduleSubmit = async (payload: ScheduleMeetingPayload) => {
@@ -265,7 +274,7 @@ export const CommunicationPage: React.FC = () => {
 
   return (
     <PageContainer
-      title={t('communication.pageTitle')}
+      title={pageTitle}
       actions={
         <div className="comm-top-actions">
           <button
@@ -279,7 +288,7 @@ export const CommunicationPage: React.FC = () => {
           <button
             type="button"
             className="btn btn-primary btn-md"
-            onClick={handleOpenMeetingRoom}
+            onClick={() => handleOpenMeetingRoom(true)}
           >
             <Video size={16} aria-hidden="true" />
             <span>{t('communication.joinMeeting')}</span>
@@ -290,7 +299,7 @@ export const CommunicationPage: React.FC = () => {
       <Breadcrumbs
         items={[
           { label: t('navigation.dashboard'), to: '/dashboard' },
-          { label: t('communication.pageTitle') },
+          { label: pageTitle },
         ]}
       />
 
@@ -354,11 +363,26 @@ export const CommunicationPage: React.FC = () => {
                 onTabChange={setChannelType}
                 onOpenScheduleModal={() => setIsScheduleModalOpen(true)}
                 currentUserId={user?.id}
+                meetings={meetings}
+                recordings={recordings}
               />
             </aside>
 
-            {/* Right Pane: Active Chat & Meeting Actions */}
+            {/* Right Pane: Active Chat & Floating Meeting Participant Panel */}
             <main className="comm-split-right">
+              <MeetingParticipantPanel
+                isOpen={isMeetingPanelActive}
+                meeting={activeMeetingForRoom}
+                engagementMembers={engagementMembers}
+                providerStatus={providerStatus}
+                currentUserId={user?.id}
+                currentUserName={user?.fullName}
+                canEndForAll={isAuditor}
+                initialVideoEnabled={meetingWithVideo}
+                onLeave={() => setIsMeetingPanelActive(false)}
+                onEndForAll={() => setIsMeetingPanelActive(false)}
+                onExpandRoom={() => setIsMeetingRoomOpen(true)}
+              />
               <ChatWindow
                 conversation={activeConversation}
                 messages={messages}
@@ -373,6 +397,8 @@ export const CommunicationPage: React.FC = () => {
                 engagementMembers={engagementMembers}
                 currentUserId={user?.id}
                 onBackToList={() => setMobileView('list')}
+                meetings={meetings}
+                recordings={recordings}
               />
             </main>
           </div>

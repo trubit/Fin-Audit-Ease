@@ -19,6 +19,7 @@ import {
   MessagesSquare,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs/Breadcrumbs'
 import { Badge } from '@/components/common/Badge/Badge'
@@ -221,7 +222,7 @@ export const EngagementDetailPage: React.FC = () => {
   return (
     <PageContainer
       title={engagement.title}
-      subtitle={`${engagement.clientOrganizationName} • Fiscal Year ${engagement.fiscalYear}`}
+      subtitle={`${engagement.clientOrganizationName} | Fiscal Year ${engagement.fiscalYear}`}
       actions={
         isAuditor && !isCompleted ? (
           <div style={{ display: 'flex', gap: 'var(--spacing-2)', flexWrap: 'wrap' }}>
@@ -459,7 +460,7 @@ export const EngagementDetailPage: React.FC = () => {
           {!membersLoading && membersError && (
             <div className="card" style={{ padding: 'var(--spacing-4)', color: 'var(--color-slate-600)' }}>
               <p style={{ fontSize: 'var(--font-size-sm)', margin: 0 }}>
-                Unable to load member roster at this time.
+                {t('engagements.rosterLoadError', 'Unable to load member roster at this time.')}
               </p>
             </div>
           )}
@@ -629,7 +630,7 @@ export const EngagementDetailPage: React.FC = () => {
                         {req.referenceCode}
                       </td>
                       <td style={{ padding: 'var(--spacing-3) var(--spacing-4)', fontWeight: 500 }}>
-                        {req.title}
+                        {localizeRecordText(t, 'auditRequests', req.id, req.title)}
                       </td>
                       <td style={{ padding: 'var(--spacing-3) var(--spacing-4)' }}>
                         <StatusBadge status={req.priority} size="sm" />
@@ -696,7 +697,7 @@ export const EngagementDetailPage: React.FC = () => {
                           color: milestone.isCompleted ? 'var(--text-muted)' : 'inherit',
                         }}
                       >
-                        {milestone.title}
+                        {localizeRecordText(t, 'milestones', milestone.id, milestone.title)}
                       </span>
                     </div>
                     <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)' }}>

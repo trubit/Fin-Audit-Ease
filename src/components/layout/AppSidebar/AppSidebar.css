@@ -131,6 +131,45 @@
   margin-bottom: var(--spacing-1);
 }
 
+.app-sidebar-group-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--spacing-2);
+  width: 100%;
+  padding: 0.4375rem var(--spacing-2);
+  margin-bottom: 2px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  background: transparent;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast);
+}
+
+.app-sidebar-group-toggle:hover {
+  background-color: var(--color-slate-100);
+}
+
+.app-sidebar-group-toggle.is-module-active {
+  background-color: rgba(26, 107, 74, 0.06);
+  border-color: rgba(26, 107, 74, 0.18);
+}
+
+.app-sidebar-group-chevron {
+  color: var(--color-slate-500);
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.app-sidebar-group-toggle.is-module-active .app-sidebar-group-chevron {
+  color: var(--green-deep, #1a6b4a);
+}
+
+.app-sidebar-group-chevron.is-rotated {
+  transform: rotate(180deg);
+}
+
 .app-sidebar-group-title {
   font-size: 0.8125rem;
   font-weight: 700;

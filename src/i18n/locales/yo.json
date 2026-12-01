@@ -30,7 +30,7 @@
     "dismiss": "Fò Kọjá",
     "selectAll": "Yan Gbogbo Rẹ̀",
     "refresh": "Tún Kà Sílẹ̀",
-    "showingRecords": "Ìfihàn {{start}}–{{end}} lára {{total}}",
+    "showingRecords": "Ìfihàn {{start}} to {{end}} lára {{total}}",
     "previous": "Ti tẹ́lẹ̀",
     "next": "Tókàn",
     "first": "Ojú-ewé àkọ́kọ́",
@@ -62,7 +62,10 @@
     "signingOut": "Ń fòpin sí i...",
     "viewAll": "Wo Gbogbo Rẹ̀",
     "timeline": "Ọjọ́ Àkókò Ìparí SLA",
-    "notApplicable": "Kò wúlò"
+    "notApplicable": "Kò wúlò",
+    "deleting": "Ń pa rẹ́...",
+    "confirmDelete": "Jẹ́rìísí Píparẹ́",
+    "poweredBySabi": "Láti ọwọ́ Sabi Africa Innovations Limited"
   },
   "navigation": {
     "home": "Ilé",
@@ -104,7 +107,8 @@
     "weekly": "Àkójọ Ìṣirò Ọ̀sọ̀ọ̀sẹ̀",
     "monthEndClose": "Àkójọ Ìparí Oṣù Ìṣirò",
     "communication": "Ìbánisọ̀rọ̀ Àyẹ̀wò & Àwọn Ìpàdé",
-    "teamChat": "Iwiregbe Egbe & Ipade"
+    "teamChat": "Iwiregbe Egbe & Ipade",
+    "documentation": "Àwọn Ìwé Ìtọ́kasí"
   },
   "authentication": {
     "signInTitle": "Wọlé sí FinAuditEase",
@@ -345,7 +349,10 @@
     "allPrepCompleted": "Gbogbo ètò ìmúrasílẹ̀ ọdún ti péye dáradára.",
     "weeklyQuickTitle": "Àkójọ Ìṣirò Ọ̀sọ̀ọ̀sẹ̀",
     "weeklyQuickDesc": "Ṣe ìbámu owó ilé ìfowópamọ́, ka owó kékeré àti ìwé owó",
-    "openWeekly": "Ṣí Àkójọ Ọ̀sọ̀ọ̀sẹ̀"
+    "openWeekly": "Ṣí Àkójọ Ọ̀sọ̀ọ̀sẹ̀",
+    "overdueChecklists": "Àkójọ Tó Ti Kọjá Àkókò",
+    "activeWorkspacesSubtitle": "Àwọn iṣẹ́ àyẹ̀wò oníbàárà tó ń lọ lọ́wọ́",
+    "attentionSubtitleAccounting": "Àwọn ìfiránṣẹ́ tó nílò àtúnṣe tàbí ìdáhùn ẹ̀rí kíákíá"
   },
   "engagements": {
     "title": "Àwọn Àdéhùn Àyẹ̀wò",
@@ -410,7 +417,11 @@
     "assignFieldLead": "Yan Olórí Olùṣàyẹ̀wò Ojú-ogun",
     "assignFieldLeadDesc": "Yan tàbí tún yan olùṣàyẹ̀wò tí a fọwọ́sí láti bójútó àti láti ṣe iṣẹ́ ojú-ogun fún iṣẹ́ yìí.",
     "confirmAssignment": "Fidájú Ìpínfúnni",
-    "saving": "Ń fipamọ́..."
+    "saving": "Ń fipamọ́...",
+    "onlyAuditorsCreate": "Àwọn olùṣàyẹ̀wò tó ní ìwé àṣẹ àti àwọn olùdarí àyẹ̀wò nìkan ló ní àṣẹ láti dá iṣẹ́ àyẹ̀wò tuntun sílẹ̀.",
+    "rosterLoadError": "Kò ṣeé ṣe láti gbé àkójọ àwọn ọmọ ẹgbẹ́ sókè lọ́wọ́lọ́wọ́.",
+    "identificationSection": "Idanimọ Iṣẹ Ayẹwo",
+    "timelinesSection": "Akoko Ayẹwo ati Awọn Ọjọ Ipari"
   },
   "auditRequests": {
     "title": "Àwọn Ìbéèrè Àyẹ̀wò",
@@ -506,7 +517,12 @@
     "formallyAccepted": "A ti gba ìbéèrè yìí ní ọ̀nà ẹ̀tọ́ tí a sì ti fọwọ́ sí i.",
     "evaluateSubmittedEvidence": "Ṣe àgbéyẹ̀wò àwọn ẹ̀rí àkọsílẹ̀ tí a fi ránṣẹ́ kí o sì sàmì sí i gẹ́gẹ́ bí èyí tí a fọwọ́sí tàbí béèrè fún àtúnṣe.",
     "confirmAssignment": "Fidájú Ìpínfúnni",
-    "saving": "Ń fipamọ́..."
+    "saving": "Ń fipamọ́...",
+    "createdDate": "Ọjọ́ Ìdásílẹ̀",
+    "attachedFiles": "Àwọn Fáìlì Tó So Mọ́",
+    "assignRequestTitle": "Yan Ibeere Ayẹwo",
+    "onlyAuditorsCreate": "Àwọn olùṣàyẹ̀wò tó ní ìwé àṣẹ àti àwọn olùdarí àyẹ̀wò nìkan ló lè ṣẹ̀dá ìbéèrè àyẹ̀wò.",
+    "assignRequestDesc": "Yan ọmọ ẹgbẹ iṣiro ile-iṣẹ tabi amoye ti yoo ṣetan ti yoo si gbe ẹri sori ẹrọ fun ibeere yii."
   },
   "profile": {
     "title": "Ìrísí Olùlò",
@@ -536,7 +552,7 @@
   "documents": {
     "title": "Àbò Ìwé Àkọsílẹ̀",
     "subtitle": "Àyè gbogboogbò fún àwọn ìwé ẹ̀rí ìṣúná tí a fọwọ́sí, ìmúdájú ilé-ìfowópamọ́, àti ẹ̀rí àyẹ̀wò.",
-    "uploadPlaceholder": "Ìpìlẹ̀ Fífi Ìwé Ránṣẹ́ (Ó pọ̀ jù 25MB - PDF, Excel, Word, JPEG, PNG)",
+    "uploadPlaceholder": "Ìpìlẹ̀ Fífi Ìwé Ránṣẹ́ (Ó pọ̀ jù 25MB: PDF, Excel, Word, JPEG, PNG)",
     "chooseFile": "Yan fáìlì kan",
     "orDragDrop": "tàbí wọ́ ọ wá síbí",
     "fileRequirementsHint": "Àwọn irú fáìlì: PDF, Excel, Word, JPEG, PNG, Ó pọ̀ jù 25MB fún fáìlì kọ̀ọ̀kan.",
@@ -598,7 +614,7 @@
     "sha256Checksum": "Àmì Àbò SHA-256",
     "permanentNotice": "Àwọn ìwé tí a gbé wọlé yóò wà gẹ́gẹ́ bí apá kan àkọsílẹ̀ àyẹ̀wò títí láé.",
     "uploadExternalHeading": "Gbe Akosile Ode Wọle",
-    "uploadExternalOptional": "Gbe Akosile Ode Wọle (Ti o ba wulo)",
+    "uploadExternalOptional": "Gbe Akosile Ode Wọle",
     "optionalNotice": "Ti o ba wulo: O wulo nikan fun awon iwe tabi eto ti a gba lati ode eto yii. Eyikeyi eto tabi iwe ti a fowosi ninu FinAuditEase yoo ranse taara si ibi ipamọ.",
     "hideUpload": "Pa Ibi Gbigbe Wọle Mọ",
     "statusSource": "Orisun & Imudaniloju",
@@ -758,7 +774,7 @@
     "yearEndCloseMonth": "Oṣu Kejila 2026 (Opin Ọdun)",
     "catFixedAssets": "Ohun-ini, Ile-iṣẹ & Awọn Ohun-elo (Awọn Ohun-ini Titi)",
     "catBankDocs": "Awọn Iwe Ifowopamọ & Awọn Ifidimulẹ",
-    "catTaxDocs": "Awọn Iwe Owo-ori (WHT, VAT, CIT)",
+    "catTaxDocs": "Awọn Iwe Owo-ori",
     "catPayroll": "Owo Oṣu & Awọn Isanwo Ofin",
     "catReceivables": "Awọn Gbese Ti a Nreti & Idinku Iye",
     "catInventory": "Ọja Ipamọ & Idiyele",
@@ -770,7 +786,25 @@
     "verifiedSchedule": "Ètò Tí A Fọwọ́sí",
     "forwardedToRepoNote": "Ètò tí olùbójútó fọwọ́sí ni a rán sí ibi ìpamọ́ àkọsílẹ̀ àárín gbùngbùn.",
     "emptyWeeklyTitle": "Kò Sí Àwọn Àyẹ̀wò Ọ̀sọ̀ọ̀sẹ̀",
-    "emptyWeeklyDesc": "Kò tíì sí àwọn àyẹ̀wò owó ọ̀sọ̀ọ̀sẹ̀ tí a forúkọsílẹ̀ síbẹ̀."
+    "emptyWeeklyDesc": "Kò tíì sí àwọn àyẹ̀wò owó ọ̀sọ̀ọ̀sẹ̀ tí a forúkọsílẹ̀ síbẹ̀.",
+    "documentUploadedSuccess": "A gbé {{name}} sórí ẹ̀rọ ní àṣeyọrí.",
+    "documentUploadError": "Kò ṣeé ṣe láti gbé ìwé ẹ̀rí sórí ẹ̀rọ.",
+    "deleteItemError": "Kò ṣeé ṣe láti pa ohun àkójọ rẹ́.",
+    "titleRequired": "Àkọlé ohun àkójọ ṣe pàtàkì.",
+    "addNewItem": "Fi Ohun Àkójọ Kun",
+    "rejectedFlagTitle": "A Kọ̀ Ọ́: Nílò Àtúnṣe",
+    "itemTitlePlaceholder": "fún àpẹẹrẹ, Ṣe àtúnṣe àkọọ́lẹ̀ ilé-ìfowópamọ́",
+    "itemDescription": "Àpèjúwe / Ìtọ́nisọ́nà",
+    "itemDescPlaceholder": "Ṣàlàyé ìlànà tó yẹ tàbí ìwé ẹ̀rí ìrànwọ́...",
+    "responsibleParty": "Ẹni Tó Ní Ojúṣe",
+    "assigneePlaceholder": "Orúkọ tàbí ẹgbẹ́",
+    "categoryPlaceholder": "fún àpẹẹrẹ, Owó & Ilé-ìfowópamọ́",
+    "startDate": "Ọjọ́ Ìbẹ̀rẹ̀",
+    "submittedDate": "Ọjọ́ Ìfiránṣẹ́",
+    "completedDate": "Ọjọ́ Ìparí",
+    "statusAwaitingReview": "Ń Retí Àyẹ̀wò",
+    "uploadDocument": "Gbé Ìwé Sókè",
+    "createItemBtn": "Fi Ohun Kun"
   },
   "review": {
     "title": "Àyè Àyẹ̀wò Olùṣàyẹ̀wò",
@@ -858,7 +892,8 @@
     "overdueAttention": "Àwọn Ìfisílẹ̀ tí Àkókò Ìpinnu Olùṣàyẹ̀wò Ti Kọjá",
     "pendingAttention": "Àwọn Ìfisílẹ̀ tí ń Dúró de Ìpinnu Olùṣàyẹ̀wò",
     "attentionDesc": "Yẹ àwọn ẹ̀rí ìwé wò ní kíákíá kí ẹgbẹ́ ìṣirò owó má bàa dánilọ́wọ́ kọ́.",
-    "filterPendingOnly": "Fojú sori Èyí tí ń Dúró"
+    "filterPendingOnly": "Fojú sori Èyí tí ń Dúró",
+    "rejectedBy": "Ẹni tó kọ̀ ọ́"
   },
   "notifications": {
     "title": "Gbọ̀ngàn Ìfitíletí",
@@ -1035,19 +1070,19 @@
       "heading": "Nígbà náà, àyẹ̀wò bẹ̀rẹ̀.",
       "lead": "Àti nísinsìnyí, dípò bẹ̀rẹ̀ láti ìbẹ̀rẹ̀ pátápátá, olúkúlùkù mọ ibi tí iṣẹ́ náà wà.",
       "subtitle": "Ètò iṣẹ́ àyẹ̀wò ń lọ pẹ̀lú ìmọ́lẹ̀ kedere, ó so àwọn àyẹ̀wò, ìbéèrè, iṣẹ́ tí a pín, àwọn ìwé, àtúnyẹ̀wò, ìpinnu, àti ìparí pọ̀ nínú ẹ̀wọ̀n tí kò já.",
-      "step1Title": "Àyẹ̀wò (Engagement)",
+      "step1Title": "Àyẹ̀wò",
       "step1Desc": "Olùṣàyẹ̀wò yóò gbé àwọn ìlànà àyẹ̀wò, àkókò iṣẹ́, àti àwọn olùkópa kalẹ̀.",
-      "step2Title": "Ìbéèrè (Request)",
+      "step2Title": "Ìbéèrè",
       "step2Desc": "Olùṣàyẹ̀wò yóò fi àwọn ìbéèrè ìwé ránṣẹ́ pẹ̀lú àkókò ìparí tó dunjú àti ìpín sí ẹ̀ka.",
-      "step3Title": "Ìpín Iṣẹ́ (Assignment)",
+      "step3Title": "Ìpín Iṣẹ́",
       "step3Desc": "A pín àwọn ìbéèrè taàràtà sí ọwọ́ àwọn ọmọ ẹgbẹ́ ìṣirò owó tó ń bójú tó e.",
-      "step4Title": "Ìwé Àṣẹ (Document)",
+      "step4Title": "Ìwé Àṣẹ",
       "step4Desc": "Ẹgbẹ́ ìṣirò owó yóò gbé àwọn ìwé tí a bèèrè wọlé taàràtà sí abẹ́ ìbéèrè kọ̀ọ̀kan.",
-      "step5Title": "Àtúnyẹ̀wò (Review)",
+      "step5Title": "Àtúnyẹ̀wò",
       "step5Desc": "Olùṣàyẹ̀wò yóò wo àwọn ẹ̀rí nínú àyè àtúnyẹ̀wò pàtó.",
-      "step6Title": "Ìpinnu (Decision)",
+      "step6Title": "Ìpinnu",
       "step6Desc": "Olùṣàyẹ̀wò yóò fọwọ́sí ẹ̀rí tàbí kọ̀ ọ́ pẹ̀lú àlàyé kíkọ kedere.",
-      "step7Title": "Ìparí (Complete)",
+      "step7Title": "Ìparí",
       "step7Desc": "Gbogbo ohun tí a bèèrè ti pé, a sì ti tọ́jú gbogbo àkọsílẹ̀ àyẹ̀wò náà títí lọ.",
       "actorAuditor": "Oluyẹwo",
       "actorAccounting": "Ọmọ Ẹgbẹ Iṣiro",
@@ -1234,7 +1269,7 @@
       "event5": "A kọ ìpinnu sílẹ̀ pẹ̀lú àlàyé",
       "event6": "Àdéhùn parí",
       "event7": "Àkọsílẹ̀ ìtàn wà lárọ̀ọ́wọ́tó ní gbogbo ìgbà",
-      "readonlyTitle": "Ipa Ọna Ayẹwo Iṣẹ (Kika Nikan)",
+      "readonlyTitle": "Ipa Ọna Ayẹwo Iṣẹ",
       "multiYearPreserved": "A Ṣe Itọju Akọsilẹ Ọpọlọpọ Ọdun",
       "retainedForever": "Ti Pa Mọ Titilae",
       "loggedAndSealed": "Ti Ṣe Igbasilẹ & Ti Ti Pa",
@@ -1384,7 +1419,7 @@
     "title": "Wọlé Àkíyèsí Ìdàgbàsókè",
     "subtitle": "Fún ìdàgbàsókè nìkan, kì í ṣe ìfọwọ́sowọ́pọ̀ tòótọ́. Fún àyẹ̀wò ojú-ìwé nìkan.",
     "notice": "Àkíyèsí ìdàgbàsókè yìí fàyè gba àyẹ̀wò àwọn ojú-ìwé Olùṣàyẹ̀wò àti Ẹgbẹ́ Ìṣirò Owó kí ètò ìfọwọ́sowọ́pọ̀ àti API lẹ́yìn tó ṣetán. Kò sí àwọn kókó àṣírí tàbí ìbéèrè tí a fi ránṣẹ́ sí ẹ̀rọ-ayélujára.",
-    "auditorRole": "Ipa Olùṣàyẹ̀wò (Auditor)",
+    "auditorRole": "Ipa Olùṣàyẹ̀wò",
     "auditorDescription": "Ṣàyẹ̀wò pátákó Olùṣàyẹ̀wò, àwọn iṣẹ́ ìṣàyẹ̀wò, dídá ìbéèrè ìṣàyẹ̀wò, àti àkójọ àwọn ìwé-ẹrí.",
     "enterAuditor": "Wọlé gẹ́gẹ́ bí Olùṣàyẹ̀wò",
     "financeRole": "Ipa Ẹgbẹ́ Ìṣirò Owó",
@@ -1450,7 +1485,7 @@
     "returnHome": "← Padà sí FinAuditEase",
     "authoritativeNoticeBody": "Sabi Africa Innovations Limited ń pèsè ìmọ̀-ẹ̀rọ iṣẹ́ sọfitiwia nìkan, kì í ṣe ìmọ̀ràn ìṣirò owó, àyẹ̀wò, owó orí, òfin, tàbí ìdókòwò. Èdè Gẹ̀ẹ́sì ti Àwọn Ìlànà wọ̀nyí ni ìwé òfin tó lágbára lábẹ́ òfin orílẹ̀-èdè Nàìjíríà. Bí ìyàtọ̀ kankan bá wà nínú ìtumọ̀, ọ̀rọ̀ èdè Gẹ̀ẹ́sì ni yóò borí.",
     "searchTerms": "Wá àwọn apá...",
-    "officialDocument": "Ìwé Ìṣe Ilé-iṣẹ́ Pàtàkì",
+    "officialDocument": "Ìwé Ilé-iṣẹ́ Àṣẹ",
     "registeredOffice": "Ọ́fíìsì tí a Forúkọsílẹ̀:",
     "generalEmail": "Ímeèlì Gbbogbogbò:",
     "securityEmail": "Ímeèlì Àbò:"
@@ -1489,23 +1524,23 @@
     "badge": "Módùlù Àyẹ̀wò"
   },
   "financeModule": {
-    "title": "Módùlù Ìṣúná Owó",
-    "badge": "Módùlù Ìṣúná",
-    "operationsTitle": "Módùlù Ìṣúná Owó: Àwọn Iṣẹ́ àti Ìmúdájú",
-    "operationsSubtitle": "Àkójọ ìparí oṣù ọdọọdún, ìmúrasílẹ̀ kí àyẹ̀wò tó bẹ̀rẹ̀, àti ìforúkọsílẹ̀ ìmúdájú ohun-ìní."
+    "title": "Módùlù Ìṣirò Owó",
+    "badge": "Módùlù Ìṣirò Owó",
+    "operationsTitle": "Módùlù Ìṣirò Owó: Àwọn Iṣẹ́ àti Ìṣàkóso",
+    "operationsSubtitle": "Àkójọ ọ̀sẹ̀ọ̀sẹ̀, ìparí oṣù ọdọọdún, àti ìmúrasílẹ̀ kí àyẹ̀wò tó bẹ̀rẹ̀."
   },
   "assets": {
     "registerTitle": "Ìforúkọsílẹ̀ Ìmúdájú Ohun-Ìní",
     "registerSubtitle": "Módùlù Ìṣúná: Ṣe àfiwé àwọn nọ́mbà ẹ̀rọ ìṣirò pẹ̀lú àbájáde àyẹ̀wò ojúkorojú kí o sì kọ ìyàtọ̀ sílẹ̀.",
-    "fixedAssets": "Àwọn Ohun-Ìní Gbígbékalẹ̀ (Fixed Assets)",
-    "currentAssets": "Àwọn Ohun-Ìní Lọ́wọ́lọ́wọ́ (Current Assets)",
+    "fixedAssets": "Àwọn Ohun-Ìní Gbígbékalẹ̀",
+    "currentAssets": "Àwọn Ohun-Ìní Lọ́wọ́lọ́wọ́",
     "verificationDate": "Ọjọ́ Ìmúdájú",
     "additions": "Àwọn Àfikún",
-    "depreciation": "Ìdínkù Iye (Depreciation)",
-    "amortisation": "Ìdínkù Iye Kọ̀ọ̀kan (Amortisation)",
+    "depreciation": "Ìdínkù Iye",
+    "amortisation": "Ìdínkù Iye Kọ̀ọ̀kan",
     "systemFigure": "Iye Orí Kọ̀mpútà",
     "physicalBalance": "Iye Ojúkorojú",
-    "variance": "Ìyàtọ̀ (Variance)",
+    "variance": "Ìyàtọ̀",
     "supportingDocuments": "Àwọn Ìwé Ẹ̀rí Ìrànwọ́",
     "approved": "Fọwọ́sí",
     "notApproved": "Kò Fọwọ́sí",
@@ -1546,7 +1581,7 @@
     "dismiss": "Kì í ṣe Nísinsìnyí",
     "installed": "A ti fi FinAuditEase sí ẹ̀rọ rẹ",
     "iosInstructionsTitle": "Fi sí ẹ̀rọ iOS (iPhone/iPad)",
-    "iosInstructions": "Tẹ bọ́tìnì Pín (Share) ní Safari, lẹ́yìn náà yan 'Add to Home Screen'.",
+    "iosInstructions": "Tẹ bọ́tìnì Pín ní Safari, lẹ́yìn náà yan 'Add to Home Screen'.",
     "offlineTitle": "O kò sí lórí intanẹ́ẹ̀tì báyìí",
     "offlineDesc": "Àkọsílẹ̀ àyẹ̀wò àti ìṣirò owó ojúlówó nílò intanẹ́ẹ̀tì. A ti dẹ́kun ìgbéwọlé títí tí intanẹ́ẹ̀tì yóò fi padà bọ̀.",
     "backOnline": "Intanẹ́ẹ̀tì ti padà bọ̀. O ti wà lórí ayélujára báyìí.",
@@ -1605,6 +1640,34 @@
     "messageContent": "Àkóónú Ìfiranṣẹ́",
     "sendMessage": "Fi Ìfiranṣẹ́ Ránṣẹ́",
     "composerRegulatoryHint": "Àwọn ìfiranṣẹ́ tí a fi ránṣẹ́ níhìn-ín ni a fi pamọ́ títí láé sínú àwọn ìwé iṣẹ́ àyẹ̀wò.",
+    "chatHeading": "Ìbánisọ̀rọ̀",
+    "filterAll": "Gbogbo rẹ̀",
+    "filterUnread": "Tí a kò tíì kà",
+    "filterMeetingChats": "Ìbánisọ̀rọ̀ ìpàdé",
+    "favourites": "Àwọn àyànfẹ́",
+    "chatsSection": "Àwọn ìbánisọ̀rọ̀",
+    "newChat": "Ìbánisọ̀rọ̀ tuntun",
+    "recordingReady": "Ìgbàsílẹ̀ ti ṣetán",
+    "searchInConversation": "Wá nínú ìbánisọ̀rọ̀",
+    "audioCall": "Ìpàdé ohùn",
+    "videoCall": "Ìpàdé fídíò",
+    "conversationInfo": "Àlàyé ìbánisọ̀rọ̀",
+    "meetingStartedEvent": "Ìpàdé ti bẹ̀rẹ̀",
+    "meetingEndedEvent": "Ìpàdé ti parí",
+    "recordingLabel": "Ìgbàsílẹ̀",
+    "playback": "Ṣiṣẹ́",
+    "recordingUnavailable": "Ko si ìgbàsílẹ̀",
+    "recordingProcessing": "Ìgbàsílẹ̀ ń lọ lọ́wọ́...",
+    "activeMeetingPanel": "Ìpàdé Lọ́wọ́lọ́wọ́",
+    "muteMic": "Pa ohùn",
+    "unmuteMic": "Ṣí ohùn",
+    "turnCameraOff": "Pa kámẹ́rà",
+    "turnCameraOn": "Tan kámẹ́rà",
+    "shareScreen": "Pín ojú ìbòjú",
+    "leaveMeeting": "Kúrò",
+    "endMeetingForAll": "Parí ìpàdé",
+    "typeMessagePlaceholder": "Kọ ìfiranṣẹ́ kan",
+    "insertEmoji": "Fi àmì sínú rẹ̀",
     "messageEndpointPending": "Ẹnu-ọ̀nà ìfiranṣẹ́ ẹ̀yìn ń dúró de gbígbékalẹ̀. A kò lè fi ìfiranṣẹ́ ránṣẹ́ títí tí ẹ̀ka ẹ̀yìn yóò fi wà lórí ayélujára.",
     "scheduleAuditMeeting": "Ṣètò Ìpàdé Àyẹ̀wò Owó",
     "auditEngagement": "Iṣẹ́ Àyẹ̀wò Owó",
@@ -1664,7 +1727,7 @@
     "videoGateway": "Olùpèsè Ẹnubodè Fídíò",
     "recordingPipeline": "Ọ̀nà Gbígba Ohùn/Fídíò Lórí Kọ̀mpútà Ẹ̀yìn",
     "consentLedger": "Àkọsílẹ̀ Ìfọwọ́sí Olùkópa",
-    "evidenceRetention": "Ìpamọ́ Ẹ̀rí (WORM)",
+    "evidenceRetention": "Ìpamọ́ Ẹ̀rí",
     "active": "Ń Ṣiṣẹ́",
     "serverPipelinePending": "Ń Dúró De Ọ̀nà Ẹ̀rọ Ẹ̀yìn",
     "consentGateOperational": "Ń Ṣiṣẹ́ (Nípasẹ̀ Ẹnu-ọ̀nà Ìlànà)",
@@ -1836,7 +1899,7 @@
       "exportCsv": "Gba Àtòjọ Sílẹ̀ (CSV)",
       "searchPlaceholder": "Wá olùṣàyẹ̀wò nípa orúkọ, ilé-iṣẹ́, tàbí nọ́mbà...",
       "filterBody": "Ṣàlàyé nípa Ẹgbẹ́ Ẹ̀kọ́",
-      "allBodies": "Gbogbo Àwọn Ẹgbẹ́ (ICAN, ANAN, ACCA, ICAEW)",
+      "allBodies": "Gbogbo Àwọn Ẹgbẹ́",
       "tableAuditor": "Olùṣàyẹ̀wò & Ilé-iṣẹ́",
       "tableBody": "Ẹgbẹ́ Ẹ̀kọ́",
       "tableMembership": "Nọ́mbà Ìwé-aṣẹ",
@@ -2134,7 +2197,7 @@
       "kpiConsent": "Ìwé Ìfọwọ́sí tí a Fọwọ́bọ̀",
       "tableAria": "Àkójọ Àwọn Ọ̀nà Ìbánisọ̀rọ̀",
       "consentLedgerHeading": "Ìwé Àkọsílẹ̀ Ìfọwọ́sí tí ń Ṣiṣẹ́",
-      "consentLedgerBody": "Gbogbo àwọn olùkópa nínú ọ̀nà ìbánisọ̀rọ̀ yìí fọwọ́ sí ìgbàsílẹ̀ ohùn/fídíò ní ìbámu pẹ̀lú Òfin Ààbò Dátà Nàìjíríà (NDPR) àti àwọn ìlànà àyẹ̀wò àgbáyé."
+      "consentLedgerBody": "Gbogbo àwọn olùkópa nínú ọ̀nà ìbánisọ̀rọ̀ yìí fọwọ́ sí ìgbàsílẹ̀ ohùn/fídíò ní ìbámu pẹ̀lú Òfin Ààbò Dátà Nàìjíríà àti àwọn ìlànà àyẹ̀wò àgbáyé."
     },
     "notifications": {
       "title": "Àwọn Ìfilọ̀ & Ìkéde Pàjáwìrì",
@@ -2307,5 +2370,315 @@
     "tableDueDate": "Ọjọ́ Ìparí",
     "tableAction": "Ìgbése",
     "review": "Ṣe Àtúnyẹ̀wò"
+  },
+  "charts": {
+    "auditRequestsTitle": "Ìlànà Ìbéèrè Àyẹ̀wò",
+    "auditRequestsSubtitle": "Ìpín ipò lọ́wọ́lọ́wọ́ káàkiri àwọn iṣẹ́ àyẹ̀wò",
+    "accountingRequestsSubtitle": "Àwọn ìfiránṣẹ́ PBC rẹ àti ipò àyẹ̀wò",
+    "managerPortfolioSubtitle": "Ipò ìṣàkóso dídára káàkiri gbogbo iṣẹ́ oníbàárà",
+    "engagementsOverviewTitle": "Àkópọ̀ Àwọn Iṣẹ́ Àyẹ̀wò",
+    "engagementsOverviewSubtitle": "Àwọn iṣẹ́ tó ń lọ, lọ́wọ́ àyẹ̀wò, tó kọjá àkókò, àti tó parí",
+    "checklistReadinessTitle": "Ìmúrasílẹ̀ Àkójọ Ìṣirò Owó",
+    "checklistReadinessSubtitle": "Ìpín ìparí fún Ọ̀sẹ̀ọ̀sẹ̀, Ìparí Oṣù, àti Kí Àyẹ̀wò Tó Bẹ̀rẹ̀",
+    "adminUsersDistributionTitle": "Ìpín Ipò Àwọn Olùmúlò",
+    "adminUsersDistributionSubtitle": "Àwọn olùmúlò ní Àyẹ̀wò, Ìṣirò Owó, àti Ìṣàkóso",
+    "adminRequestHealthTitle": "Ìlera Ìbéèrè Àyẹ̀wò Pẹpẹ",
+    "adminRequestHealthSubtitle": "Àkópọ̀ ìlànà PBC káàkiri gbogbo ilé-iṣẹ́",
+    "requestsLabel": "Ìbéèrè",
+    "noData": "Kò sí àkọsílẹ̀ síbẹ̀."
+  },
+  "demoData": {
+    "engagements": {
+      "eng-2026-001": {
+        "title": "Àyẹ̀wò Ìnáwó Òfin ti FY2026"
+      },
+      "eng-2026-002": {
+        "title": "Àyẹ̀wò Ìṣàkóso Ààrin Gbùngbùn àti Owó Wọlé ti Q3"
+      },
+      "eng-2026-003": {
+        "title": "Àtúnyẹ̀wò Owó-orí àti Ìsanwó Òfin ti FY2026"
+      },
+      "eng-2025-004": {
+        "title": "Àyẹ̀wò Òfin Ìparí Ọdún FY2025"
+      }
+    },
+    "milestones": {
+      "ms-001": {
+        "title": "Ìfọwọ́sí Ètò àti Ìṣàyẹ̀wò Ewu"
+      },
+      "ms-002": {
+        "title": "Ìdánwò Ìwọ̀ntúnwọ̀nsì Ààrin Gbùngbùn àti Owó Ilé-Ìfowópamọ́"
+      },
+      "ms-003": {
+        "title": "Àyẹ̀wò Ìkẹyìn ti Àpò Ẹ̀rí PBC"
+      },
+      "ms-004": {
+        "title": "Àkọsílẹ̀ Èrò Àyẹ̀wò àti Lẹ́tà Ìṣàkóso"
+      }
+    },
+    "auditRequests": {
+      "req-2026-001": {
+        "title": "Àwọn Àkọsílẹ̀ Ìṣàtúnṣe Ilé-Ìfowópamọ́ Oṣù Kẹwàá àti Kọkànlá Tí A Fọwọ́ Sí",
+        "description": "Pèsè ìṣàtúnṣe ilé-ìfowópamọ́ fún gbogbo àkọọ́lẹ̀ NGN àti USD pẹ̀lú àwọn ìwé ilé-ìfowópamọ́ oní-àṣẹ.",
+        "rejectionReason": "Ojú-ewé kẹta ti ìwé ilé-ìfowópamọ́ Zenith Bank kò sí níbẹ̀ àti pé ìtòjọ sọ̀wédowó Oṣù Kẹwàá kò bá GL 1010 mu.",
+        "reviewNotes": "Jọ̀wọ́ gbé ìwé oní-àṣẹ pípé àti ìṣàtúnṣe tuntun sókè."
+      },
+      "req-2026-002": {
+        "title": "Àkọsílẹ̀ Ìwọ̀ntúnwọ̀nsì àti Ìwé Àkọsílẹ̀ Gbogbogbò láti Oṣù Kínní sí Kọkànlá 2026",
+        "description": "Gbe àkọsílẹ̀ ìwọ̀ntúnwọ̀nsì àti àlàyé ìṣúná gbogbogbò jáde ní Excel tàbí CSV.",
+        "reviewNotes": "A ti fi ránṣẹ́ sí Olùṣàyẹ̀wò Àgbà fún ìdánilójú pípé."
+      },
+      "req-2026-003": {
+        "title": "Àtòjọ Ọjọ́-orí Gbèsè Oníbàárà àti Ìpèsè Gbèsè Tí Kò Dára",
+        "description": "Pèsè ìpínsísọ̀rí ọjọ́-orí gbèsè oníbàárà àti ìṣirò àdánù gbèsè IFRS 9."
+      },
+      "req-2026-004": {
+        "title": "Àwọn Ìwé Ẹ̀rí Ìsanwó Owó-orí PAYE, VAT àti WHT ti NRS àti FIRS",
+        "description": "Gbé àwọn ìwé ẹ̀rí ìsanwó owó-orí FIRS àti LIRS àti àtòjọ owó-oṣù oṣooṣù sókè.",
+        "reviewNotes": "Gbogbo oṣù mẹ́wàá ni a ti fìdí rẹ̀ múlẹ̀ pẹ̀lú ìwé ìṣàkóso owó-orí."
+      },
+      "req-2026-005": {
+        "title": "Àwọn Àdéhùn Owó Wọlé 20 Tí Ó Ga Jù àti Àpẹẹrẹ Ìwé Ìfijiṣẹ́",
+        "description": "Pèsè àwọn àdéhùn oníbàárà àti ìwé ìfijiṣẹ́ tí a fọwọ́ sí."
+      },
+      "req-2026-006": {
+        "title": "Àtòjọ Gbèsè Olùpèsè àti Àwọn Ìnáwó Tí A Kò Tíì San",
+        "description": "Pèsè àwọn ìwé ìsanwó olùpèsè lẹ́yìn àkókò àti àtòjọ ìnáwó tí a kójọ.",
+        "reviewNotes": "Jọ̀wọ́ ṣàlàyé ìwé àkọsílẹ̀ ìyípadà JV-2026-114."
+      }
+    },
+    "requestComments": {
+      "cmt-001": {
+        "content": "A kọ̀ ọ́ nítorí ojú-ewé kẹta ti ìwé Zenith Bank kò sí àti pé àpapọ̀ sọ̀wédowó yàtọ̀ sí ₦145,000."
+      },
+      "cmt-002": {
+        "content": "A ti gbà á: ẹ̀ka ìṣúná ń gba ojú-ewé kẹta oní-àṣẹ láti ilé-ìfowópamọ́, a ó sì tún un gbé sókè lónìí."
+      }
+    },
+    "reviews": {
+      "rev-2026-001": {
+        "title": "Àwọn Àkọsílẹ̀ Ìṣàtúnṣe Ilé-Ìfowópamọ́ Oṣù Kẹwàá àti Kọkànlá Tí A Fọwọ́ Sí",
+        "description": "Àkójọ ìṣàtúnṣe ilé-ìfowópamọ́ àti àwọn ìwé Zenith Bank oní-àṣẹ.",
+        "rejectionReason": "Ojú-ewé kẹta ti ìwé ilé-ìfowópamọ́ Zenith Bank kò sí níbẹ̀ àti pé ìtòjọ sọ̀wédowó Oṣù Kẹwàá kò bá GL 1010 mu."
+      },
+      "rev-2026-002": {
+        "title": "Àkọsílẹ̀ Ìwọ̀ntúnwọ̀nsì àti Ìwé Àkọsílẹ̀ Gbogbogbò láti Oṣù Kínní sí Kọkànlá 2026",
+        "description": "Àkọsílẹ̀ ìwọ̀ntúnwọ̀nsì kíkún àti àlàyé ìwé àkọsílẹ̀ gbogbogbò."
+      },
+      "rev-2026-003": {
+        "title": "Àwọn Àdéhùn Owó Wọlé 20 Tí Ó Ga Jù àti Àpẹẹrẹ Ìwé Ìfijiṣẹ́",
+        "description": "Àwọn àdéhùn oníbàárà àti ìwé ìfijiṣẹ́ tí a fọwọ́ sí."
+      },
+      "rev-2026-004": {
+        "title": "Àwọn Ìwé Ẹ̀rí Ìsanwó Owó-orí PAYE, VAT àti WHT ti NRS àti FIRS",
+        "description": "Ẹ̀rí ìsanwó owó-orí òfin ti ìjọba."
+      }
+    },
+    "reviewFeedback": {
+      "fb-001": {
+        "comment": "Jọ̀wọ́ so ojú-ewé ilé-ìfowópamọ́ tí ó sọnù àti àtòjọ sọ̀wédowó tuntun mọ́ ọn."
+      },
+      "fb-002": {
+        "comment": "A ti fìdí rẹ̀ múlẹ̀ pẹ̀lú ìwé ẹ̀rí FIRS TaxPro-Max àti àkọọ́lẹ̀ ìṣàkóso owó-orí GL."
+      }
+    },
+    "documents": {
+      "doc-001": {
+        "rejectionReason": "Ojú-ewé kẹta ti ìwé Zenith Bank oní-àṣẹ àti ìṣàtúnṣe FX kò sí.",
+        "comment": "Mo ń tún PDF oní-àṣẹ pípé gbé sókè láìpẹ́."
+      },
+      "doc-002": {
+        "comment": "Ìwọ̀ntúnwọ̀nsì tí a kò tíì tún ṣe ní 30 Oṣù Kọkànlá 2026."
+      }
+    },
+    "checklists": {
+      "chk-weekly-2026-w48": {
+        "title": "Ìṣàkóso Ìnáwó àti Ìṣàtúnṣe Ọ̀sọ̀ọ̀sẹ̀",
+        "periodLabel": "Ọ̀sẹ̀ 48 (23 Oṣù Bélú sí 29 Oṣù Bélú 2026)"
+      },
+      "chk-month-end-2026-11": {
+        "title": "Àtòjọ Ìparí Oṣù",
+        "periodLabel": "Oṣù Kọkànlá 2026"
+      },
+      "chk-pre-audit-2026": {
+        "title": "Àtòjọ Ìmúrasílẹ̀ Ṣáájú Àyẹ̀wò",
+        "periodLabel": "Ọ̀nà Àyẹ̀wò Òfin FY2026"
+      }
+    },
+    "checklistItems": {
+      "wk-item-1": {
+        "title": "Ṣe àtúnṣe àkọọ́lẹ̀ ilé-ìfowópamọ́ NGN àti owó kékeré ọwọ́",
+        "description": "Fi owó tí ó wọlé àti èyí tí ó jáde ojoojúmọ́ wé ìwé owó."
+      },
+      "wk-item-2": {
+        "title": "Fi ìwé ìgbàwọlé ọjà olùpèsè wé ìwé ìsanwó tí a fọwọ́ sí",
+        "description": "Ṣàyẹ̀wò ìbámu PO, GRN àti ìwé ìsanwó ṣáájú ìsanwó ọ̀sọ̀ọ̀sẹ̀."
+      },
+      "wk-item-3": {
+        "title": "Kọ ìkówójọ oníbàárà ọ̀sọ̀ọ̀sẹ̀ kí o sì ṣàtúnṣe owó tí a fi pamọ́",
+        "description": "Pín owó tí àwọn oníbàárà fi ránṣẹ́ kí o sì nu ìyókù tí ó pẹ́.",
+        "notes": "Ń retí àlàyé láti ọ̀dọ̀ ẹ̀ka ìṣúná oníbàárà fún owó méjì."
+      },
+      "wk-item-4": {
+        "title": "Ṣàyẹ̀wò àkọsílẹ̀ owó-oṣù àti ìdínkù òfin",
+        "description": "Fi PAYE, ìfẹ̀yìntì àti NHF wé ìwé àkọsílẹ̀ owó-oṣù."
+      },
+      "me-item-1": {
+        "title": "Parí gbogbo ìṣàtúnṣe àkọọ́lẹ̀ ilé-ìfowópamọ́ àti owó",
+        "description": "Ṣe àtúnṣe àkọọ́lẹ̀ NGN àti USD kí o sì so àwọn ìwé tí a fọwọ́ sí mọ́ ọn.",
+        "rejectionReason": "Ìyàtọ̀ ìṣirò owó ilẹ̀ òkèèrè ti ₦82,400 lórí àkọọ́lẹ̀ USD kò ní àlàyé."
+      },
+      "me-item-2": {
+        "title": "Kọ ìdínkù iye àti àtòjọ ìsanwó ṣáájú oṣooṣù",
+        "description": "Ṣe àkọsílẹ̀ ìdínkù iye oṣooṣù kí o sì so NBV mọ́ àtòjọ ohun-ìní."
+      },
+      "me-item-3": {
+        "title": "Ṣírò kí o sì san owó-orí PAYE àti ìfẹ̀yìntì oṣooṣù",
+        "description": "Ṣàyẹ̀wò àtòjọ PAYE ṣáájú ọjọ́ kẹwàá òfin."
+      },
+      "me-item-4": {
+        "title": "Ṣe àtúnṣe ìyókù láàrin ilé-iṣẹ́ àti ìnáwó tí a kójọ",
+        "description": "Jẹ́rìísí pé kò sí ìyàtọ̀ láàrin àwọn ẹ̀ka ilé-iṣẹ́."
+      },
+      "me-item-5": {
+        "title": "Pèsè àtòjọ ìpadàbọ̀ VAT àti WHT oṣooṣù",
+        "description": "Ṣe àtúnṣe VAT àti ìwé gbèsè WHT ṣáájú ìfiránṣẹ́."
+      },
+      "pa-item-1": {
+        "title": "Kó Ìwọ̀ntúnwọ̀nsì tí a kò tíì tún ṣe àti Ètò Àkọọ́lẹ̀ jọ",
+        "description": "Rí i dájú pé gbogbo àkọọ́lẹ̀ GL bá ìlànà IFRS mu."
+      },
+      "pa-item-2": {
+        "title": "Kó àwọn lẹ́tà ìfìdí múlẹ̀ ilé-ìfowópamọ́ àti àtòjọ ìparí ọdún jọ",
+        "description": "Pèsè àwọn lẹ́tà ìfìdí múlẹ̀ fún gbogbo ilé-ìfowópamọ́ tí ó ń ṣiṣẹ́.",
+        "rejectionReason": "Àṣẹ ìfọwọ́sí olùfọwọ́sí kò sí lórí ìbéèrè ìfìdí múlẹ̀ Access Bank."
+      },
+      "pa-item-3": {
+        "title": "Pèsè àtòjọ ìfìdí múlẹ̀ ìyókù oníbàárà àti olùpèsè",
+        "description": "Yan àwọn onígbèsè àti olùpèsè 25 tí ó ga jù fún ìfìdí múlẹ̀ àyẹ̀wò."
+      },
+      "pa-item-4": {
+        "title": "Ṣàyẹ̀wò àtúnṣe àyẹ̀wò ọdún tí ó kọjá àti kókó lẹ́tà ìṣàkóso",
+        "description": "Kọ ipò ìparí fún gbogbo ìmọ̀ràn lẹ́tà ìṣàkóso FY2025."
+      },
+      "pa-item-5": {
+        "title": "Ṣètò ìwé ẹ̀rí owó-orí àti ìtàn ìṣàyẹ̀wò FIRS àti NRS",
+        "description": "Kó àwọn ìwé ìṣàyẹ̀wò CIT, EDT, VAT àti WHT àti ìwé ẹ̀rí jọ."
+      }
+    },
+    "notifications": {
+      "notif-001": {
+        "title": "Ìfiránṣẹ́ Tí A Kọ̀: Àwọn Àkọsílẹ̀ Ìṣàtúnṣe Ilé-Ìfowópamọ́",
+        "message": "Adebayo Ogunleye kọ PBC-2026-001. Ojú-ewé kẹta ti Zenith Bank àti ìbámu GL 1010 kò sí."
+      },
+      "notif-002": {
+        "title": "Ohun Àtòjọ Tí Ó Ti Kọjá Àkókò: Ìṣàtúnṣe Ilé-Ìfowópamọ́ Ìparí Oṣù",
+        "message": "Ohun ìparí oṣù #1 ti Oṣù Kọkànlá 2026 ti kọjá àkókò ó sì nílò àtúnṣe."
+      },
+      "notif-003": {
+        "title": "Ẹ̀rí Ń Retí Àyẹ̀wò",
+        "message": "Funke Adeyemi gbé FY2026_Unadjusted_Trial_Balance.xlsx sókè fún PBC-2026-002."
+      },
+      "notif-004": {
+        "title": "Àkókò Òfin PAYE Ń Sún Mọ́lé",
+        "message": "Àtòjọ ìsanwó PAYE ti Oṣù Kọkànlá 2026 ń retí ìfọwọ́sí alábòójútó ṣáájú ọjọ́ kẹwàá."
+      },
+      "notif-005": {
+        "title": "A Ti Fọwọ́ Sí Ẹ̀rí Ìsanwó Owó-orí",
+        "message": "Olùṣàyẹ̀wò Àgbà fọwọ́ sí PBC-2026-004 (Àwọn Ìwé Ẹ̀rí PAYE, VAT àti WHT)."
+      }
+    },
+    "auditTrail": {
+      "at-001": {
+        "description": "A fọwọ́ sí i a sì fi Nov2026_Depreciation_Prepayments.xlsx ránṣẹ́ sí Ibi Ìpamọ́ Ìwé."
+      },
+      "at-002": {
+        "description": "A kọ PBC-2026-001 (Zenith_Bank_Rec_Oct_Nov_2026.pdf) nítorí ojú-ewé kẹta tí ó sọnù àti ìyàtọ̀ GL."
+      },
+      "at-003": {
+        "description": "A gbé FY2026_Unadjusted_Trial_Balance.xlsx sókè fún PBC-2026-002."
+      },
+      "at-004": {
+        "description": "A fọwọ́ sí PBC-2026-004 (Àwọn Ìwé Ẹ̀rí PAYE, VAT àti WHT)."
+      },
+      "at-005": {
+        "description": "A parí ohun ṣáájú àyẹ̀wò #1: Kó Ìwọ̀ntúnwọ̀nsì àti Ètò Àkọọ́lẹ̀ jọ."
+      },
+      "at-006": {
+        "description": "A ṣẹ̀dá iṣẹ́ àyẹ̀wò FY2026 Statutory Financial Audit fún Kano Agro-Allied Holdings Plc."
+      }
+    },
+    "conversations": {
+      "conv-eng-001": {
+        "title": "Àyẹ̀wò Òfin FY2026: Ìkànnì Ẹgbẹ́ Pàtàkì"
+      },
+      "conv-eng-002": {
+        "title": "Ìkànnì Àyẹ̀wò Owó Wọlé ti Q3"
+      },
+      "conv-priv-001": {
+        "title": "Adebayo Ogunleye àti Tunde Bakare"
+      }
+    },
+    "messages": {
+      "msg-001": {
+        "content": "Ẹ káàárọ̀ ẹgbẹ́. Jọ̀wọ́ fi PBC-2026-001 (Ìṣàtúnṣe Ilé-Ìfowópamọ́) àti PBC-2026-002 (Ìwọ̀ntúnwọ̀nsì) sí ipò àkọ́kọ́ lọ́sẹ̀ yìí."
+      },
+      "msg-002": {
+        "content": "Àkíyèsí: A sàmì sí PBC-2026-001 gẹ́gẹ́ bí A Kọ̀ nítorí ojú-ewé kẹta ti ìwé Zenith Bank kò sí."
+      },
+      "msg-003": {
+        "content": "Ẹ̀ka ìṣúná ti fi ojú-ewé kẹta oní-àṣẹ ránṣẹ́; a ń gbé àpò ìṣàtúnṣe tuntun sókè láìpẹ́."
+      },
+      "msg-201": {
+        "content": "Ẹ ṣé fún gbígbé àwọn àdéhùn oníbàárà 20 tí ó ga jù sókè. Ìdánwò àpẹẹrẹ yóò bẹ̀rẹ̀ lọ́la."
+      },
+      "msg-301": {
+        "content": "Ǹjẹ́ a lè ṣàyẹ̀wò ìwé àkọsílẹ̀ ìyípadà FX ti ìparí oṣù Kọkànlá nígbà ìpàdé Ọjọ́bọ̀?"
+      }
+    },
+    "meetings": {
+      "mtg-001": {
+        "title": "Àyẹ̀wò Ìṣàtúnṣe Owó àti Ilé-Ìfowópamọ́",
+        "agenda": "Àtúnyẹ̀wò ìlànà ìparí ilé-ìfowópamọ́ Oṣù Kẹwàá àti Kọkànlá àti ìṣàkóso FX."
+      },
+      "mtg-002": {
+        "title": "Ìmúrasílẹ̀ Ṣáájú Àyẹ̀wò àti Àtúnyẹ̀wò PBC",
+        "agenda": "Ṣàtúnṣe lórí àwọn ohun PBC tí ó kù àti títún ìwé ilé-ìfowópamọ́ gbé sókè."
+      }
+    },
+    "recordings": {
+      "rec-001": {
+        "title": "Àyẹ̀wò Ìṣàtúnṣe Owó àti Ilé-Ìfowópamọ́: Àkọsílẹ̀ Ẹ̀rí"
+      }
+    },
+    "categories": {
+      "cashEquivalents": "Owó Ọwọ́ àti Ohun Tí Ó Jọ Owó",
+      "generalLedger": "Ìwé Àkọsílẹ̀ Gbogbogbò àti Ìwọ̀ntúnwọ̀nsì",
+      "accountsReceivable": "Gbèsè Tí A Ń Gbà",
+      "taxationStatutory": "Owó-orí àti Òfin",
+      "revenueContracts": "Owó Wọlé àti Àdéhùn",
+      "accountsPayable": "Gbèsè Tí A Ń San",
+      "fixedAssets": "Ohun-ìní Tí Ó Wà Pẹ́",
+      "payrollStatutory": "Owó-oṣù àti Òfin",
+      "cashBank": "Owó àti Ilé-Ìfowópamọ́",
+      "payables": "Gbèsè Tí A Ń San",
+      "receivables": "Gbèsè Tí A Ń Gbà",
+      "taxPayroll": "Owó-orí àti Owó-oṣù",
+      "accrualsAssets": "Ìnáwó Kíkójọ àti Ohun-ìní",
+      "financingIntercompany": "Ìnáwó àti Láàrin Ilé-iṣẹ́",
+      "reviewLock": "Àyẹ̀wò àti Títìpa"
+    },
+    "organizations": {
+      "auditFirm": "Ilé-Iṣẹ́ Àyẹ̀wò Ìnáwó",
+      "corporateAccountingEntity": "Ilé-Iṣẹ́ Ìṣirò Owó",
+      "corporateAccountingDepartment": "Ẹ̀ka Ìṣirò Owó Ilé-Iṣẹ́"
+    },
+    "demoUsers": {
+      "leadAuditor": "Olùṣàyẹ̀wò Àgbà",
+      "corporateAccountingLead": "Olórí Ìṣirò Owó Ilé-Iṣẹ́",
+      "auditEngagementManager": "Olùṣàkóso Iṣẹ́ Àyẹ̀wò",
+      "accountingEngagementManager": "Olùṣàkóso Iṣẹ́ Ìṣirò",
+      "systemAdministrator": "Alákòóso Ètò"
+    }
   }
 }

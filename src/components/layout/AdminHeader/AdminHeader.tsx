@@ -51,7 +51,7 @@ export const AdminHeader: React.FC = () => {
 
             <Link to="/admin/dashboard" className="admin-header-brand" aria-label="FinAuditEase Administration Platform Dashboard">
               <img
-                src="/images/sabi-africa-logo.jpg"
+                src="/images/sabi-africa-logo.png"
                 alt="Sabi Africa Innovations Limited Logo"
                 className="admin-header-sabi-logo"
                 width="42"
@@ -72,7 +72,6 @@ export const AdminHeader: React.FC = () => {
           {/* Right: Security Status, Language, User Badge & Logout */}
           <div className="admin-header-right">
             <div className="admin-header-status-badge" role="status" aria-label="System status: live administrative session">
-              <span className="admin-header-status-dot" aria-hidden="true" />
               <span>{t('admin.header.liveSession', 'Admin Live Session')}</span>
             </div>
 

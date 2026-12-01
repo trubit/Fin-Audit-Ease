@@ -4,16 +4,23 @@ import {
   User,
   Search,
   Briefcase,
-  CalendarPlus,
+  Video,
+  SquarePen,
   MessageSquare,
-  ShieldAlert,
+  Star,
+  ChevronDown,
+  ChevronRight,
+  Calendar,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import type { Conversation, ConversationType } from '../../types'
+import type { Conversation, ConversationType, AuditMeeting, MeetingRecording } from '../../types'
 import type { Engagement, EngagementMember } from '@/features/engagements/types'
 import { formatUserRole } from '@/features/auth/utils/roleUtils'
 import { formatDate } from '@/utils/dateUtils'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import './ConversationList.css'
+
+export type SidebarFilter = 'ALL' | 'UNREAD' | 'MEETINGS' | 'GROUP' | 'PRIVATE'
 
 export interface ConversationListProps {
   readonly conversations: readonly Conversation[]
@@ -28,6 +35,16 @@ export interface ConversationListProps {
   readonly onTabChange: (tab: ConversationType) => void
   readonly onOpenScheduleModal: () => void
   readonly currentUserId?: string
+  readonly meetings?: readonly AuditMeeting[]
+  readonly recordings?: readonly MeetingRecording[]
+}
+
+function getInitials(name: string): string {
+  const parts = name.trim().split(/\s+/)
+  if (parts.length >= 2) {
+    return `${parts[0].charAt(0)}${parts[1].charAt(0)}`.toUpperCase()
+  }
+  return name.slice(0, 2).toUpperCase() || 'CH'
 }
 
 export const ConversationList: React.FC<ConversationListProps> = ({
@@ -43,70 +60,274 @@ export const ConversationList: React.FC<ConversationListProps> = ({
   onTabChange,
   onOpenScheduleModal,
   currentUserId,
+  meetings = [],
+  recordings = [],
 }) => {
   const { t } = useTranslation()
   const [searchQuery, setSearchQuery] = useState('')
+  const [showSearch, setShowSearch] = useState(false)
   const [showMemberPicker, setShowMemberPicker] = useState(false)
+  const [filterMode, setFilterMode] = useState<SidebarFilter>('ALL')
+  const [favCollapsed, setFavCollapsed] = useState(false)
+  const [chatsCollapsed, setChatsCollapsed] = useState(false)
+  const [favouriteIds, setFavouriteIds] = useState<Set<string>>(() => new Set())
 
-  // Current active engagement
   const currentEngagement = useMemo(
     () => engagements.find((e) => e.id === selectedEngagementId),
     [engagements, selectedEngagementId]
   )
 
-  // Filtered conversations based on tab and search
+  const toggleFavourite = (e: React.MouseEvent, id: string) => {
+    e.stopPropagation()
+    setFavouriteIds((prev) => {
+      const next = new Set(prev)
+      if (next.has(id)) next.delete(id)
+      else next.add(id)
+      return next
+    })
+  }
+
+  // Filter conversations across All / Unread / Meeting chats / Group / Private
   const filteredConversations = useMemo(() => {
     return conversations.filter((c) => {
-      if (c.type !== activeTab) return false
       if (selectedEngagementId && c.engagementId && c.engagementId !== selectedEngagementId) {
         return false
+      }
+      if (filterMode === 'UNREAD' && c.unreadCount <= 0) return false
+      if (filterMode === 'GROUP' && c.type !== 'GROUP') return false
+      if (filterMode === 'PRIVATE' && c.type !== 'PRIVATE') return false
+      if (filterMode === 'MEETINGS') {
+        const hasMeeting =
+          meetings.some((m) => m.conversationId === c.id || m.engagementId === c.engagementId) ||
+          recordings.some((r) => r.conversationId === c.id || r.engagementId === c.engagementId)
+        if (!hasMeeting) return false
       }
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase()
         const matchesTitle = c.title.toLowerCase().includes(q)
+        const matchesPreview = c.lastMessage?.content.toLowerCase().includes(q)
         const matchesParticipant = c.participants.some(
           (p) =>
             p.fullName.toLowerCase().includes(q) ||
             p.email.toLowerCase().includes(q) ||
             p.role.toLowerCase().includes(q)
         )
-        return matchesTitle || matchesParticipant
+        return Boolean(matchesTitle || matchesPreview || matchesParticipant)
       }
       return true
     })
-  }, [conversations, activeTab, selectedEngagementId, searchQuery])
+  }, [conversations, selectedEngagementId, filterMode, meetings, recordings, searchQuery])
 
-  // Filter members available for private 1-on-1 chat (excluding current user)
+  const favouriteConversations = useMemo(
+    () => filteredConversations.filter((c) => favouriteIds.has(c.id)),
+    [filteredConversations, favouriteIds]
+  )
+
+  const regularConversations = useMemo(
+    () => filteredConversations.filter((c) => !favouriteIds.has(c.id)),
+    [filteredConversations, favouriteIds]
+  )
+
   const availableMembers = useMemo(() => {
     return engagementMembers.filter(
       (m) => m.userId !== currentUserId && m.status === 'ACTIVE'
     )
   }, [engagementMembers, currentUserId])
 
+  const handleFilterClick = (mode: SidebarFilter) => {
+    setFilterMode(mode)
+    if (mode === 'GROUP' || mode === 'PRIVATE') {
+      onTabChange(mode)
+    }
+  }
+
+  const renderConversationRow = (c: Conversation) => {
+    const isSelected = c.id === selectedConversationId
+    const isGroup = c.type === 'GROUP'
+    const otherParticipant = !isGroup
+      ? c.participants.find((p) => p.userId !== currentUserId) || c.participants[0]
+      : null
+    const displayName = otherParticipant?.fullName || c.title
+    const hasProcessedRecording = recordings.some(
+      (r) =>
+        (r.conversationId === c.id || r.engagementId === c.engagementId) &&
+        r.processingStatus === 'PROCESSED'
+    )
+    const isFav = favouriteIds.has(c.id)
+
+    return (
+      <div
+        key={c.id}
+        className={`teams-chat-item ${isSelected ? 'is-selected' : ''} ${
+          c.unreadCount > 0 ? 'has-unread' : ''
+        }`}
+      >
+        <button
+          type="button"
+          className="teams-chat-item-btn"
+          onClick={() => onSelectConversation(c.id)}
+          aria-selected={isSelected}
+        >
+          <div className="teams-chat-avatar-wrap">
+            <div className={`teams-chat-avatar ${isGroup ? 'is-group' : 'is-private'}`}>
+              {isGroup ? <Calendar size={16} aria-hidden="true" /> : getInitials(displayName)}
+            </div>
+            {!isGroup && <span className="teams-presence-dot is-online" aria-hidden="true" />}
+          </div>
+
+          <div className="teams-chat-meta">
+            <div className="teams-chat-top-row">
+              <span className="teams-chat-name">{displayName}</span>
+              {c.lastMessage && (
+                <time className="teams-chat-time" dateTime={c.lastMessage.createdAt}>
+                  {formatDate(c.lastMessage.createdAt)}
+                </time>
+              )}
+            </div>
+            <div className="teams-chat-bottom-row">
+              <span className="teams-chat-preview">
+                {c.lastMessage
+                  ? localizeRecordText(t, 'messages', c.lastMessage.id, c.lastMessage.content, 'content')
+                  : hasProcessedRecording
+                  ? t('communication.recordingReady', 'Recording is ready')
+                  : isGroup
+                  ? `${c.participants.length} ${t('communication.authorizedMembers')}`
+                  : otherParticipant
+                  ? formatUserRole(otherParticipant.role, t)
+                  : t('communication.privateChatBadge')}
+              </span>
+              {c.unreadCount > 0 && (
+                <span className="teams-unread-badge" aria-label={`${c.unreadCount} unread`}>
+                  {c.unreadCount}
+                </span>
+              )}
+            </div>
+          </div>
+        </button>
+
+        <button
+          type="button"
+          className={`teams-fav-toggle ${isFav ? 'is-fav' : ''}`}
+          onClick={(e) => toggleFavourite(e, c.id)}
+          aria-label={isFav ? 'Remove from favourites' : 'Add to favourites'}
+          title={isFav ? 'Remove from favourites' : 'Add to favourites'}
+        >
+          <Star size={13} fill={isFav ? 'currentColor' : 'none'} aria-hidden="true" />
+        </button>
+      </div>
+    )
+  }
+
   return (
     <div className="conv-list-container" role="region" aria-label={t('communication.conversations')}>
-      {/* Top Header & Engagement Selector */}
+      {/* Teams-Inspired Top Chat Header */}
       <div className="conv-list-header">
-        <div className="conv-list-header-row">
-          <div className="conv-list-title-group">
-            <h2 className="conv-list-title">{t('communication.auditCommunication')}</h2>
-            <span className="conv-badge-assurance">{t('communication.regulatedEvidence')}</span>
+        <div className="teams-sidebar-title-row">
+          <h2 className="teams-sidebar-heading">{t('communication.chatHeading', 'Chat')}</h2>
+          <div className="teams-sidebar-icon-actions">
+            <button
+              type="button"
+              className={`teams-icon-btn ${showSearch ? 'is-active' : ''}`}
+              onClick={() => setShowSearch((v) => !v)}
+              title={t('communication.searchConversations')}
+              aria-label={t('communication.searchConversations')}
+              aria-expanded={showSearch}
+            >
+              <Search size={16} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className="teams-icon-btn"
+              onClick={onOpenScheduleModal}
+              title={t('communication.scheduleMeeting')}
+              aria-label={t('communication.scheduleMeeting')}
+            >
+              <Video size={16} aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              className={`teams-icon-btn ${showMemberPicker ? 'is-active' : ''}`}
+              onClick={() => setShowMemberPicker((v) => !v)}
+              title={t('communication.newChat', 'New chat')}
+              aria-label={t('communication.newChat', 'New chat')}
+              aria-expanded={showMemberPicker}
+            >
+              <SquarePen size={16} aria-hidden="true" />
+            </button>
           </div>
+        </div>
+
+        {/* Collapsible or Active Search Bar */}
+        {(showSearch || searchQuery.trim().length > 0) && (
+          <div className="conv-search-bar">
+            <Search size={14} className="conv-search-icon" aria-hidden="true" />
+            <input
+              type="search"
+              className="conv-search-input"
+              placeholder={t('communication.searchConversations')}
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              aria-label={t('communication.searchConversations')}
+              autoFocus
+            />
+          </div>
+        )}
+
+        {/* Filter Pills (Teams-style: All, Unread, Meeting chats, Group, Private) */}
+        <div className="teams-filter-pills" role="tablist" aria-label={t('communication.channelTypes')}>
           <button
             type="button"
-            className="btn btn-outline btn-sm conv-schedule-btn"
-            onClick={onOpenScheduleModal}
-            title={t('communication.scheduleMeeting')}
+            role="tab"
+            aria-selected={filterMode === 'ALL'}
+            className={`teams-filter-pill ${filterMode === 'ALL' ? 'is-active' : ''}`}
+            onClick={() => handleFilterClick('ALL')}
           >
-            <CalendarPlus size={15} aria-hidden="true" />
-            <span className="btn-text">{t('communication.scheduleMeeting')}</span>
+            {t('communication.filterAll', 'All')}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filterMode === 'UNREAD'}
+            className={`teams-filter-pill ${filterMode === 'UNREAD' ? 'is-active' : ''}`}
+            onClick={() => handleFilterClick('UNREAD')}
+          >
+            {t('communication.filterUnread', 'Unread')}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filterMode === 'MEETINGS'}
+            className={`teams-filter-pill ${filterMode === 'MEETINGS' ? 'is-active' : ''}`}
+            onClick={() => handleFilterClick('MEETINGS')}
+          >
+            {t('communication.filterMeetingChats', 'Meeting chats')}
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filterMode === 'GROUP' || (filterMode === 'ALL' && activeTab === 'GROUP' && false)}
+            className={`teams-filter-pill ${filterMode === 'GROUP' ? 'is-active' : ''}`}
+            onClick={() => handleFilterClick('GROUP')}
+          >
+            <Users size={12} aria-hidden="true" />
+            <span>{t('communication.groupChannels')}</span>
+          </button>
+          <button
+            type="button"
+            role="tab"
+            aria-selected={filterMode === 'PRIVATE'}
+            className={`teams-filter-pill ${filterMode === 'PRIVATE' ? 'is-active' : ''}`}
+            onClick={() => handleFilterClick('PRIVATE')}
+          >
+            <User size={12} aria-hidden="true" />
+            <span>{t('communication.privateOneToOne')}</span>
           </button>
         </div>
 
-        {/* Engagement Selector dropdown for isolation boundary */}
+        {/* Engagement Scope Selector */}
         <div className="conv-engagement-selector">
           <label htmlFor="engagement-scope-select" className="conv-field-label">
-            <Briefcase size={14} aria-hidden="true" />
+            <Briefcase size={13} aria-hidden="true" />
             <span>{t('communication.engagementScope')}</span>
           </label>
           <select
@@ -131,243 +352,104 @@ export const ConversationList: React.FC<ConversationListProps> = ({
             ))}
           </select>
         </div>
-
-        {/* Channel Type Tabs: Group vs Private */}
-        <div className="conv-tabs" role="tablist" aria-label={t('communication.channelTypes')}>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'GROUP'}
-            className={`conv-tab-btn ${activeTab === 'GROUP' ? 'is-active' : ''}`}
-            onClick={() => onTabChange('GROUP')}
-          >
-            <Users size={15} aria-hidden="true" />
-            <span>{t('communication.groupChannels')}</span>
-          </button>
-          <button
-            type="button"
-            role="tab"
-            aria-selected={activeTab === 'PRIVATE'}
-            className={`conv-tab-btn ${activeTab === 'PRIVATE' ? 'is-active' : ''}`}
-            onClick={() => onTabChange('PRIVATE')}
-          >
-            <User size={15} aria-hidden="true" />
-            <span>{t('communication.privateOneToOne')}</span>
-          </button>
-        </div>
-
-        {/* Search Input */}
-        <div className="conv-search-bar">
-          <Search size={14} className="conv-search-icon" aria-hidden="true" />
-          <input
-            type="search"
-            className="conv-search-input"
-            placeholder={t('communication.searchConversations')}
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            aria-label={t('communication.searchConversations')}
-          />
-        </div>
       </div>
 
-      {/* Main Conversation Feed / List */}
+      {/* New Private Chat Member Picker */}
+      {showMemberPicker && (
+        <div className="conv-member-picker-box">
+          <h4 className="conv-picker-title">{t('communication.selectTeamMember')}</h4>
+          <p className="conv-picker-desc">{t('communication.privateIsolationNotice')}</p>
+          <ul className="conv-member-picker-list">
+            {availableMembers.map((member) => (
+              <li key={member.id} className="conv-member-picker-item">
+                <button
+                  type="button"
+                  className="conv-member-picker-btn"
+                  onClick={() => {
+                    onStartPrivateChat(member)
+                    setShowMemberPicker(false)
+                  }}
+                >
+                  <div className="conv-member-avatar">{getInitials(member.fullName)}</div>
+                  <div className="conv-member-details">
+                    <span className="conv-member-name">{member.fullName}</span>
+                    <span className="conv-member-role">{formatUserRole(member.role, t)}</span>
+                  </div>
+                </button>
+              </li>
+            ))}
+            {availableMembers.length === 0 && (
+              <li className="conv-member-picker-empty">{t('communication.noEligibleMembers')}</li>
+            )}
+          </ul>
+        </div>
+      )}
+
+      {/* Main Scrollable Chat Tree: Favourites & Chats */}
       <div className="conv-list-body">
-        {activeTab === 'GROUP' ? (
-          <div className="conv-items-group">
-            {/* If conversations array returned from backend, show list; otherwise show engagement group container */}
-            {filteredConversations.length > 0 ? (
-              filteredConversations.map((c) => {
-                const isSelected = c.id === selectedConversationId
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    className={`conv-item-card ${isSelected ? 'is-selected' : ''}`}
-                    onClick={() => onSelectConversation(c.id)}
-                    aria-selected={isSelected}
-                  >
-                    <div className="conv-item-icon-col">
-                      <div className="conv-avatar-group">
-                        <Users size={18} aria-hidden="true" />
-                      </div>
-                    </div>
-                    <div className="conv-item-content">
-                      <div className="conv-item-header">
-                        <h3 className="conv-item-title">{c.title}</h3>
-                        {c.lastMessage && (
-                          <time className="conv-item-time" dateTime={c.lastMessage.createdAt}>
-                            {formatDate(c.lastMessage.createdAt)}
-                          </time>
-                        )}
-                      </div>
-                      <p className="conv-item-subtitle">
-                        {c.engagementTitle || currentEngagement?.title || t('communication.engagementWorkspace')}
-                      </p>
-                      {c.lastMessage ? (
-                        <p className="conv-item-preview">{c.lastMessage.content}</p>
-                      ) : (
-                        <span className="conv-item-meta">
-                          {c.participants.length} {t('communication.authorizedParticipants')}
-                        </span>
-                      )}
-                    </div>
-                    {c.unreadCount > 0 && (
-                      <span className="conv-unread-pill" aria-label={`${c.unreadCount} unread messages`}>
-                        {c.unreadCount}
-                      </span>
-                    )}
-                  </button>
-                )
-              })
-            ) : currentEngagement ? (
-              /* Genuine Engagement Group Channel (Always available for selected engagement) */
-              <button
-                type="button"
-                className={`conv-item-card is-primary-channel ${
-                  selectedConversationId === `group-${currentEngagement.id}` ? 'is-selected' : ''
-                }`}
-                onClick={() => onSelectConversation(`group-${currentEngagement.id}`)}
-                aria-selected={selectedConversationId === `group-${currentEngagement.id}`}
-              >
-                <div className="conv-item-icon-col">
-                  <div className="conv-avatar-group">
-                    <Users size={18} aria-hidden="true" />
-                  </div>
-                </div>
-                <div className="conv-item-content">
-                  <div className="conv-item-header">
-                    <h3 className="conv-item-title">
-                      {currentEngagement.clientOrganizationName} • {t('communication.engagementTeam')}
-                    </h3>
-                  </div>
-                  <p className="conv-item-subtitle">
-                    {currentEngagement.title} (FY{currentEngagement.fiscalYear})
-                  </p>
-                  <span className="conv-item-meta">
-                    {engagementMembers.length} {t('communication.authorizedMembers')}
-                  </span>
-                </div>
-              </button>
-            ) : (
-              <div className="conv-empty-state">
-                <MessageSquare size={24} aria-hidden="true" />
-                <p>{t('communication.noEngagementsFound')}</p>
-              </div>
-            )}
-          </div>
-        ) : (
-          /* Private One-to-One Tab */
-          <div className="conv-items-private">
-            <div className="conv-private-actions">
-              <button
-                type="button"
-                className="btn btn-secondary btn-sm conv-new-private-btn"
-                onClick={() => setShowMemberPicker(!showMemberPicker)}
-              >
-                <User size={14} aria-hidden="true" />
-                <span>{t('communication.startPrivateChat')}</span>
-              </button>
-            </div>
-
-            {/* Dropdown / list of engagement members to start a 1-on-1 */}
-            {showMemberPicker && (
-              <div className="conv-member-picker-box">
-                <h4 className="conv-picker-title">{t('communication.selectTeamMember')}</h4>
-                <p className="conv-picker-desc">{t('communication.privateIsolationNotice')}</p>
-                <ul className="conv-member-picker-list">
-                  {availableMembers.map((member) => (
-                    <li key={member.id} className="conv-member-picker-item">
-                      <button
-                        type="button"
-                        className="conv-member-picker-btn"
-                        onClick={() => {
-                          onStartPrivateChat(member)
-                          setShowMemberPicker(false)
-                        }}
-                      >
-                        <div className="conv-member-avatar">
-                          {member.fullName.charAt(0).toUpperCase()}
-                        </div>
-                        <div className="conv-member-details">
-                          <span className="conv-member-name">{member.fullName}</span>
-                          <span className="conv-member-role">{formatUserRole(member.role, t)}</span>
-                        </div>
-                      </button>
-                    </li>
-                  ))}
-                  {availableMembers.length === 0 && (
-                    <li className="conv-member-picker-empty">
-                      {t('communication.noEligibleMembers')}
-                    </li>
-                  )}
-                </ul>
-              </div>
-            )}
-
-            {/* List of existing private conversations */}
-            {filteredConversations.length > 0 ? (
-              filteredConversations.map((c) => {
-                const otherParticipant =
-                  c.participants.find((p) => p.userId !== currentUserId) || c.participants[0]
-                const isSelected = c.id === selectedConversationId
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    className={`conv-item-card ${isSelected ? 'is-selected' : ''}`}
-                    onClick={() => onSelectConversation(c.id)}
-                    aria-selected={isSelected}
-                  >
-                    <div className="conv-item-icon-col">
-                      <div className="conv-avatar-private">
-                        {otherParticipant?.fullName ? otherParticipant.fullName.charAt(0).toUpperCase() : 'U'}
-                      </div>
-                    </div>
-                    <div className="conv-item-content">
-                      <div className="conv-item-header">
-                        <h3 className="conv-item-title">
-                          {otherParticipant?.fullName || c.title}
-                        </h3>
-                        {c.lastMessage && (
-                          <time className="conv-item-time" dateTime={c.lastMessage.createdAt}>
-                            {formatDate(c.lastMessage.createdAt)}
-                          </time>
-                        )}
-                      </div>
-                      <p className="conv-item-subtitle">
-                        {otherParticipant ? formatUserRole(otherParticipant.role, t) : ''}
-                      </p>
-                      {c.lastMessage ? (
-                        <p className="conv-item-preview">{c.lastMessage.content}</p>
-                      ) : (
-                        <span className="conv-item-meta">{t('communication.privateChatBadge')}</span>
-                      )}
-                    </div>
-                    {c.unreadCount > 0 && (
-                      <span className="conv-unread-pill" aria-label={`${c.unreadCount} unread`}>
-                        {c.unreadCount}
-                      </span>
-                    )}
-                  </button>
-                )
-              })
-            ) : (
-              <div className="conv-empty-state">
-                <User size={24} aria-hidden="true" />
-                <p>{t('communication.noPrivateChatsYet')}</p>
-                <span className="conv-empty-sub">{t('communication.startPrivateDesc')}</span>
+        {favouriteConversations.length > 0 && (
+          <div className="teams-chat-section">
+            <button
+              type="button"
+              className="teams-section-toggle"
+              onClick={() => setFavCollapsed((v) => !v)}
+              aria-expanded={!favCollapsed}
+            >
+              {favCollapsed ? <ChevronRight size={14} /> : <ChevronDown size={14} />}
+              <span>{t('communication.favourites', 'Favourites')}</span>
+            </button>
+            {!favCollapsed && (
+              <div className="teams-section-list">
+                {favouriteConversations.map(renderConversationRow)}
               </div>
             )}
           </div>
         )}
-      </div>
 
-      {/* Security and Non-Deletion Policy notice at bottom of sidebar */}
-      <div className="conv-footer-policy">
-        <ShieldAlert size={14} className="conv-policy-icon" aria-hidden="true" />
-        <span className="conv-policy-text">
-          {t('communication.retentionPolicyNotice')}
-        </span>
+        <div className="teams-chat-section">
+          <button
+            type="button"
+            className="teams-section-toggle"
+            onClick={() => setChatsCollapsed((v) => !v)}
+            aria-expanded={!chatsCollapsed}
+          >
+            {chatsCollapsed ? <ChevronRight size={14} /> : <ChevronDown size={14} />}
+            <span>{t('communication.chatsSection', 'Chats')}</span>
+          </button>
+
+          {!chatsCollapsed && (
+            <div className="teams-section-list">
+              {regularConversations.length > 0 ? (
+                regularConversations.map(renderConversationRow)
+              ) : currentEngagement && filterMode === 'ALL' ? (
+                renderConversationRow({
+                  id: `group-${currentEngagement.id}`,
+                  type: 'GROUP',
+                  engagementId: currentEngagement.id,
+                  engagementTitle: currentEngagement.title,
+                  title: `${currentEngagement.clientOrganizationName} • ${t('communication.engagementTeam')}`,
+                  participants: engagementMembers.map((m) => ({
+                    id: m.id,
+                    userId: m.userId,
+                    fullName: m.fullName,
+                    email: m.email,
+                    role: m.role,
+                    organizationId: currentEngagement.clientOrganizationId,
+                    organizationName: currentEngagement.clientOrganizationName,
+                  })),
+                  createdAt: currentEngagement.createdAt,
+                  updatedAt: currentEngagement.updatedAt,
+                  unreadCount: 0,
+                })
+              ) : (
+                <div className="conv-empty-state">
+                  <MessageSquare size={22} aria-hidden="true" />
+                  <p>{t('communication.noEngagementsFound')}</p>
+                </div>
+              )}
+            </div>
+          )}
+        </div>
       </div>
     </div>
   )

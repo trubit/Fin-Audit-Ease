@@ -22,8 +22,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--spacing-1);
-  min-width: 0;
-  flex: 1;
+  min-width: min(100%, 22rem);
+  flex: 1 1 22rem;
 }
 
 .page-header-title-row {
@@ -40,6 +40,9 @@
   line-height: var(--line-height-tight);
   letter-spacing: -0.02em;
   margin: 0;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .page-header-badge {
@@ -53,6 +56,9 @@
   line-height: var(--line-height-normal);
   margin: 0;
   max-width: 48rem;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .page-header-actions {
@@ -60,6 +66,13 @@
   align-items: center;
   gap: var(--spacing-2);
   flex-wrap: wrap;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.page-header-actions > * {
+  max-width: 100%;
 }
 
 @media (max-width: 640px) {

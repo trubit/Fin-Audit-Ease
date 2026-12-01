@@ -16,7 +16,9 @@ import type { AuditRequest } from '@/features/auditRequests/types'
 import type { UserProfile } from '@/features/auth/types'
 import { formatUserRole } from '@/features/auth/utils/roleUtils'
 import { StatusBadge } from '@/components/common/StatusBadge/StatusBadge'
+import { DonutChart, BarChart } from '@/components/common/Charts'
 import { formatDate, getDeadlineInfo } from '@/utils/dateUtils'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import './AuditManagerDashboardView.css'
 
 export interface AuditManagerDashboardViewProps {
@@ -65,6 +67,11 @@ export const AuditManagerDashboardView: React.FC<AuditManagerDashboardViewProps>
     [auditRequests]
   )
 
+  const rejectedRequestsCount = useMemo(
+    () => auditRequests.filter((r) => r.status === 'REJECTED').length,
+    [auditRequests]
+  )
+
   const qualitySignOffRate = useMemo(() => {
     if (auditRequests.length === 0) return 0
     return Math.round((acceptedRequestsCount / auditRequests.length) * 100)
@@ -104,10 +111,10 @@ export const AuditManagerDashboardView: React.FC<AuditManagerDashboardViewProps>
           </div>
           <div>
             <h1 className="audit-manager-ribbon-title">
-              {formatUserRole(user?.role, t)} • {user?.fullName || t('roles.auditManager')}
+              {formatUserRole(user?.role, t)}
             </h1>
             <p className="audit-manager-ribbon-subtitle">
-              {user?.organizationName || 'FinAuditEase Audit Firm'} • {t('dashboard.title', 'Assurance Portfolio Oversight')}
+              {localizeRecordText(t, 'organizations', user?.organizationName || 'FinAuditEase Audit Firm', user?.organizationName || 'FinAuditEase Audit Firm')} | {t('dashboard.title', 'Assurance Portfolio Oversight')}
             </p>
           </div>
         </div>
@@ -136,7 +143,43 @@ export const AuditManagerDashboardView: React.FC<AuditManagerDashboardViewProps>
             <span className="audit-manager-metric-val">{qualitySignOffRate}%</span>
             <span className="audit-manager-metric-lbl">{t('auditManager.acceptanceRate', 'Acceptance Rate')}</span>
           </div>
+          <div className="audit-manager-metric-card">
+            <span
+              className="audit-manager-metric-val"
+              style={{ color: rejectedRequestsCount > 0 ? '#f87171' : '#ffffff' }}
+            >
+              {rejectedRequestsCount}
+            </span>
+            <span className="audit-manager-metric-lbl">{t('auditRequests.statusRejected', 'Rejected')}</span>
+          </div>
         </div>
+      </div>
+
+      {/* Portfolio Visual Analytics Charts */}
+      <div className="dashboard-charts-grid">
+        <DonutChart
+          title={t('charts.auditRequestsTitle', 'Audit Request Pipeline')}
+          subtitle={t('charts.managerPortfolioSubtitle', 'Quality control status across all client engagements')}
+          centerLabel={t('charts.requestsLabel', 'Requests')}
+          emptyMessage={t('charts.noData', 'No records available yet.')}
+          segments={[
+            { label: t('auditRequests.statusOpen', 'Pending Action'), value: auditRequests.filter((r) => r.status === 'OPEN').length, color: '#f59e0b' },
+            { label: t('auditRequests.statusInReview', 'Under Review'), value: managerReviewQueue.length, color: '#0284c7' },
+            { label: t('auditRequests.statusAccepted', 'Approved'), value: acceptedRequestsCount, color: '#1a6b4a' },
+            { label: t('auditRequests.statusRejected', 'Rejected'), value: rejectedRequestsCount, color: '#dc2626' },
+          ]}
+        />
+        <BarChart
+          title={t('charts.engagementsOverviewTitle', 'Engagements Overview')}
+          subtitle={t('charts.engagementsOverviewSubtitle', 'Active, in-review, overdue, and completed audits')}
+          emptyMessage={t('charts.noData', 'No records available yet.')}
+          data={[
+            { label: t('engagements.statusActive', 'Active'), value: activeEngagements.length, maxValue: Math.max(1, engagements.length), color: '#1a6b4a' },
+            { label: t('engagements.inReview', 'In Review'), value: engagements.filter((e) => e.status === 'IN_REVIEW').length, maxValue: Math.max(1, engagements.length), color: '#0284c7' },
+            { label: t('engagements.overdue', 'Overdue'), value: overdueEngagements.length, maxValue: Math.max(1, engagements.length), color: '#dc2626' },
+            { label: t('engagements.statusCompleted', 'Completed'), value: engagements.filter((e) => e.status === 'COMPLETED').length, maxValue: Math.max(1, engagements.length), color: '#475569' },
+          ]}
+        />
       </div>
 
       {/* Grid: Portfolio Oversight & Auditor Workload */}
@@ -172,10 +215,10 @@ export const AuditManagerDashboardView: React.FC<AuditManagerDashboardViewProps>
                     <div className="audit-manager-item-row">
                       <div>
                         <Link to={`/engagements/${eng.id}`} className="audit-manager-item-title">
-                          {eng.title}
+                          {localizeRecordText(t, 'engagements', eng.id, eng.title)}
                         </Link>
                         <div className="audit-manager-item-client">
-                          {eng.clientOrganizationName} • FY {eng.fiscalYear}
+                          {eng.clientOrganizationName} | FY {eng.fiscalYear}
                         </div>
                       </div>
                       <StatusBadge status={eng.status} />
@@ -252,7 +295,7 @@ export const AuditManagerDashboardView: React.FC<AuditManagerDashboardViewProps>
                       {staff.auditorName}
                     </div>
                     <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: 2 }}>
-                      {staff.engagementCount} {t('engagements.title', 'Engagements')} • {staff.requestCount} {t('auditRequests.title', 'Audit Requests')}
+                      {staff.engagementCount} {t('engagements.title', 'Engagements')} | {staff.requestCount} {t('auditRequests.title', 'Audit Requests')}
                     </div>
                   </div>
                   <span
@@ -312,7 +355,7 @@ export const AuditManagerDashboardView: React.FC<AuditManagerDashboardViewProps>
                 {managerReviewQueue.slice(0, 6).map((req) => (
                   <tr key={req.id}>
                     <td style={{ fontWeight: 700, fontFamily: 'monospace' }}>{req.referenceCode}</td>
-                    <td>{req.title}</td>
+                    <td>{localizeRecordText(t, 'auditRequests', req.id, req.title)}</td>
                     <td>{req.engagementId ? `Engagement #${req.engagementId.slice(0, 8)}` : 'Audit Engagement'}</td>
                     <td>
                       <StatusBadge status={req.status} />

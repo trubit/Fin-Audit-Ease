@@ -1,6 +1,6 @@
 /**
  * FinAuditEase Admin Platform Pages Shared Stylesheet
- * Official Typography Enforcement: Times New Roman ("Times New Roman", Times, serif)
+ * Official Typography Enforcement: Poppins ("Poppins", sans-serif)
  * Brand colors: Sabi Africa Emerald (#1a6b4a, #2d9b68, #e8f5ee), Charcoal (#1c1c1c), Slate (#4a4a4a)
  */
 
@@ -24,7 +24,7 @@
 .admin-select,
 .admin-filter-select,
 .admin-modal-card {
-  font-family: var(--font-body, "Times New Roman", Times, serif);
+  font-family: var(--font-body, "Poppins", sans-serif);
 }
 
 .admin-layout-shell h1,
@@ -36,7 +36,7 @@
 .admin-modal-title,
 .admin-metric-value,
 .admin-kpi-value {
-  font-family: var(--font-display, "Times New Roman", Times, serif);
+  font-family: var(--font-display, "Poppins", sans-serif);
 }
 
 .admin-page-header {
@@ -362,6 +362,7 @@
 
 .admin-table {
   width: 100%;
+  min-width: 52rem;
   border-collapse: collapse;
   text-align: left;
   font-size: var(--font-size-sm, 14px);
@@ -379,11 +380,19 @@
   white-space: nowrap;
 }
 
+.admin-table th:first-child,
+.admin-table td:first-child {
+  min-width: 14rem;
+}
+
 .admin-table td {
   padding: 14px 16px;
   border-bottom: 1px solid #f1f5f9;
   color: var(--slate, #4a4a4a);
   vertical-align: middle;
+  line-height: 1.5;
+  word-break: normal;
+  overflow-wrap: break-word;
 }
 
 .admin-table tr:hover td {
@@ -615,7 +624,7 @@
   font-weight: 500;
   color: var(--brand-charcoal, #1c1c1c);
   cursor: pointer;
-  font-family: var(--font-body, "Times New Roman", Times, serif);
+  font-family: var(--font-body, "Poppins", sans-serif);
 }
 
 .admin-select:focus {
@@ -668,6 +677,6 @@
   font-size: 12.5px;
   font-weight: 600;
   color: #334155;
-  font-family: var(--font-body, "Times New Roman", Times, serif);
+  font-family: var(--font-body, "Poppins", sans-serif);
 }
 

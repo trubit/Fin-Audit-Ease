@@ -34,12 +34,10 @@
 }
 
 .app-footer-sabi-logo {
-  height: 52px;
+  height: 82px;
   width: auto;
   object-fit: contain;
-  border-radius: var(--radius-sm);
-  background: #ffffff;
-  padding: 3px 6px;
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.55));
 }
 
 .app-footer-brand-text {

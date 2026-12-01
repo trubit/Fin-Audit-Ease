@@ -14,6 +14,10 @@ import {
   ShieldCheck,
   ExternalLink,
   Send,
+  Plus,
+  Flag,
+  AlertTriangle,
+  Calendar,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAuth } from '@/features/auth/hooks/useAuth'
@@ -22,6 +26,7 @@ import { useToast } from '@/components/feedback/Toast'
 import { documentService } from '@/features/documents/services/documentService'
 import { Badge } from '@/components/common/Badge/Badge'
 import { formatDate, formatDateTime } from '@/utils/dateUtils'
+import { localizeRecordText } from '@/i18n/localizeRecord'
 import type { Checklist, ChecklistItem, ChecklistItemStatus } from '../../types'
 import { useUpdateChecklistItem } from '../../hooks/useChecklists'
 import { evaluateTaxDeadlineStatus } from '../../utils/taxDeadlineUtils'
@@ -50,6 +55,8 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
   const [updatingItemId, setUpdatingItemId] = useState<string | null>(null)
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL')
   const [selectedItemForModal, setSelectedItemForModal] = useState<ChecklistItem | null>(null)
+  const [createModalOpen, setCreateModalOpen] = useState<boolean>(false)
+  const [nowTimestamp] = useState<number>(() => Date.now())
 
   // Inline Note editing state
   const [editingNoteItemId, setEditingNoteItemId] = useState<string | null>(null)
@@ -210,6 +217,27 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
     setNoteError(null)
   }
 
+  const isItemOverdue = (item: ChecklistItem): boolean => {
+    if (
+      item.status === 'COMPLETED' ||
+      item.status === 'DONE' ||
+      item.status === 'REVIEWED' ||
+      item.status === 'NOT_APPLICABLE'
+    ) {
+      return false
+    }
+    if (item.isOverdue) return true
+    if (item.dueDate) {
+      const due = new Date(item.dueDate)
+      due.setHours(23, 59, 59, 999)
+      return !isNaN(due.getTime()) && due.getTime() < nowTimestamp
+    }
+    return false
+  }
+
+  const overdueCount = checklist.items.filter(isItemOverdue).length
+  const rejectedCount = checklist.items.filter((i) => i.status === 'REJECTED').length
+
   const getStatusBadge = (status: ChecklistItemStatus) => {
     switch (status) {
       case 'REVIEWED':
@@ -225,6 +253,29 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
           <span className="badge badge-success" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
             <CheckCircle2 size={12} />
             <span>{t('checklists.statusDone', 'Done')}</span>
+          </span>
+        )
+      case 'AWAITING_REVIEW':
+        return (
+          <span className="badge badge-warning" style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+            <Clock size={12} />
+            <span>{t('checklists.statusAwaitingReview', 'Awaiting Review')}</span>
+          </span>
+        )
+      case 'REJECTED':
+        return (
+          <span
+            className="badge badge-danger"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              gap: '4px',
+              fontWeight: 700,
+              border: '1px solid var(--color-rose-400, #fb7185)',
+            }}
+          >
+            <Flag size={12} aria-hidden="true" />
+            <span>{t('auditRequests.statusRejected', 'Rejected')}</span>
           </span>
         )
       case 'IN_PROGRESS':
@@ -335,14 +386,41 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
       <div className="checklist-meta-card">
         <div className="checklist-header-top">
           <div>
-            <h2 className="checklist-title">{checklist.title}</h2>
+            <h2 className="checklist-title">
+              {localizeRecordText(t, 'checklists', checklist.id, checklist.title)}
+            </h2>
             <span className="checklist-period-badge">
-              {t('checklists.period', 'Period')}: {checklist.periodLabel}
+              {t('checklists.period', 'Period')}: {localizeRecordText(t, 'checklists', checklist.id, checklist.periodLabel, 'periodLabel')}
             </span>
           </div>
-          <Badge variant={progressPercent === 100 ? 'success' : 'info'}>
-            {checklist.completedItemsCount} / {checklist.totalItemsCount} {t('checklists.completed', 'completed')}
-          </Badge>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)', flexWrap: 'wrap' }}>
+            {overdueCount > 0 && (
+              <Badge variant="danger">
+                <AlertTriangle size={12} style={{ marginRight: '4px' }} aria-hidden="true" />
+                {overdueCount} {t('dashboard.overdueBadge', 'Overdue')}
+              </Badge>
+            )}
+            {rejectedCount > 0 && (
+              <Badge variant="danger">
+                <Flag size={12} style={{ marginRight: '4px' }} aria-hidden="true" />
+                {rejectedCount} {t('auditRequests.statusRejected', 'Rejected')}
+              </Badge>
+            )}
+            <Badge variant={progressPercent === 100 ? 'success' : 'info'}>
+              {checklist.completedItemsCount} / {checklist.totalItemsCount} {t('checklists.completed', 'completed')}
+            </Badge>
+            {!isEffectiveReadOnly && (
+              <button
+                type="button"
+                className="btn btn-primary btn-xs"
+                onClick={() => setCreateModalOpen(true)}
+                style={{ display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+              >
+                <Plus size={14} aria-hidden="true" />
+                <span>{t('checklists.addNewItem', 'Add Checklist Item')}</span>
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="checklist-progress-wrapper">
@@ -479,12 +557,14 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
                             #{item.itemNumber}
                           </span>
                         )}
-                        <div>
+                        <div style={{ minWidth: 0, flex: 1 }}>
                           <p className="checklist-item-title">
-                            {item.title}
+                            {localizeRecordText(t, 'checklistItems', item.id, item.title)}
                           </p>
                           {item.description && (
-                            <p className="checklist-item-desc">{item.description}</p>
+                            <p className="checklist-item-desc">
+                              {localizeRecordText(t, 'checklistItems', item.id, item.description, 'description')}
+                            </p>
                           )}
                         </div>
                       </div>
@@ -519,6 +599,40 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
                           }}
                         >
                           <strong>{t('checklists.variance', 'Variance')}:</strong> {item.differenceExplanation}
+                        </div>
+                      )}
+
+                      {/* Rejected Red-Flag Notice */}
+                      {item.status === 'REJECTED' && (
+                        <div
+                          role="alert"
+                          style={{
+                            marginTop: 'var(--spacing-2)',
+                            fontSize: 'var(--font-size-xs)',
+                            color: 'var(--color-rose-900, #881337)',
+                            backgroundColor: 'var(--color-rose-50, #fff1f2)',
+                            border: '1px solid var(--color-rose-200, #fecdd3)',
+                            borderLeft: '3px solid var(--color-rose-600, #e11d48)',
+                            padding: '6px 8px',
+                            borderRadius: '4px',
+                          }}
+                        >
+                          <div style={{ display: 'flex', alignItems: 'center', gap: '4px', fontWeight: 700 }}>
+                            <Flag size={12} aria-hidden="true" />
+                            <span>{t('checklists.rejectedFlagTitle', 'Rejected: Requires Correction')}</span>
+                          </div>
+                          {item.rejectionReason && (
+                            <p style={{ margin: '2px 0 0' }}>
+                              {localizeRecordText(t, 'checklistItems', item.id, item.rejectionReason, 'rejectionReason')}
+                            </p>
+                          )}
+                          {(item.rejectedByUserName || item.rejectedAt) && (
+                            <p style={{ margin: '2px 0 0', opacity: 0.85 }}>
+                              {item.rejectedByUserName ? `${t('review.rejectedBy', 'Rejected by')}: ${item.rejectedByUserName}` : ''}
+                              {item.rejectedByUserName && item.rejectedAt ? ' • ' : ''}
+                              {item.rejectedAt ? formatDateTime(item.rejectedAt) : ''}
+                            </p>
+                          )}
                         </div>
                       )}
 
@@ -608,7 +722,7 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
 
                     <td>{getStatusBadge(item.status)}</td>
 
-                    {/* Due Dates (Section 9: Fixed Statutory & Complete by) */}
+                    {/* Due Dates & Timeline */}
                     <td>
                       {item.statutoryDueDate ? (
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
@@ -631,11 +745,30 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
                             </span>
                           )}
                         </div>
-                      ) : item.dueDate ? (
-                        <span className="checklist-due-date-cell">
-                          <Clock size={13} aria-hidden="true" />
-                          {formatDate(item.dueDate)}
-                        </span>
+                      ) : item.dueDate || item.startDate || item.submittedAt ? (
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '3px' }}>
+                          {item.startDate && (
+                            <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)' }}>
+                              {t('checklists.startDate', 'Start')}: {formatDate(item.startDate)}
+                            </span>
+                          )}
+                          {item.dueDate && (
+                            <span className="checklist-due-date-cell">
+                              <Calendar size={13} aria-hidden="true" />
+                              {formatDate(item.dueDate)}
+                            </span>
+                          )}
+                          {item.submittedAt && (
+                            <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-primary-700)' }}>
+                              {t('checklists.submittedDate', 'Submitted')}: {formatDate(item.submittedAt)}
+                            </span>
+                          )}
+                          {isItemOverdue(item) && (
+                            <span className="badge badge-danger" style={{ fontSize: '0.6875rem', padding: '1px 6px', alignSelf: 'flex-start' }}>
+                              {t('dashboard.overdueBadge', 'Overdue')}
+                            </span>
+                          )}
+                        </div>
                       ) : (
                         <span className="checklist-empty-cell">-</span>
                       )}
@@ -701,9 +834,13 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
                             >
                               <option value="NOT_STARTED">{t('checklists.statusNotStarted', 'Not started')}</option>
                               <option value="IN_PROGRESS">{t('checklists.statusInProgress', 'In progress')}</option>
+                              <option value="AWAITING_REVIEW">{t('checklists.statusAwaitingReview', 'Awaiting Review')}</option>
                               <option value="COMPLETED">{t('checklists.statusDone', 'Done')}</option>
                               {isManager && (
-                                <option value="REVIEWED">{t('checklists.statusReviewed', 'Reviewed')}</option>
+                                <>
+                                  <option value="REVIEWED">{t('checklists.statusReviewed', 'Reviewed')}</option>
+                                  <option value="REJECTED">{t('auditRequests.statusRejected', 'Rejected')}</option>
+                                </>
                               )}
                               <option value="NOT_APPLICABLE">{t('checklists.statusNotApplicable', 'Not Applicable')}</option>
                             </select>
@@ -762,12 +899,16 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
         </div>
       </div>
 
-      {/* Item Detail & Evidence Modal */}
-      {selectedItemForModal && (
+      {/* Item Detail, Create & Evidence Modal */}
+      {(selectedItemForModal || createModalOpen) && (
         <ChecklistItemModal
-          isOpen={!!selectedItemForModal}
-          onClose={() => setSelectedItemForModal(null)}
-          item={selectedItemForModal}
+          isOpen={!!selectedItemForModal || createModalOpen}
+          onClose={() => {
+            setSelectedItemForModal(null)
+            setCreateModalOpen(false)
+          }}
+          item={createModalOpen ? null : selectedItemForModal}
+          mode={createModalOpen ? 'create' : 'edit'}
           checklistId={checklist.id}
           isLocked={isChecklistLocked}
           isAuditor={readOnlyReason === 'AUDITOR'}

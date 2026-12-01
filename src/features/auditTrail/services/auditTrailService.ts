@@ -1,6 +1,8 @@
 import { apiClient } from '@/services/api/apiClient'
 import { API_ENDPOINTS } from '@/services/api/endpoints'
 import type { ApiResponse } from '@/types/api.types'
+import { isMockDataEnabled } from '@/mocks/mock-config'
+import { mockAuditTrailService } from '@/mocks/services/mock-documents-reviews.service'
 import type {
   AuditTrailRecord,
   AuditTrailFilterParams,
@@ -14,6 +16,7 @@ export const auditTrailService = {
   async getAuditTrail(
     params?: AuditTrailFilterParams
   ): Promise<ApiResponse<AuditTrailRecord[]>> {
+    if (isMockDataEnabled()) return mockAuditTrailService.getAuditTrail(params)
     return apiClient.get<AuditTrailRecord[]>(API_ENDPOINTS.AUDIT_TRAIL.LIST, {
       params,
     })
@@ -26,6 +29,7 @@ export const auditTrailService = {
   async exportAuditTrail(
     params: AuditTrailExportParams
   ): Promise<Blob> {
+    if (isMockDataEnabled()) return mockAuditTrailService.exportAuditTrail()
     return apiClient.getBlob(API_ENDPOINTS.AUDIT_TRAIL.EXPORT, {
       params: {
         engagementId: params.engagementId,

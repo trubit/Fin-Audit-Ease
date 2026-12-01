@@ -66,7 +66,7 @@ export const CreateEngagementPage: React.FC = () => {
             {t('errors.unauthorized')}
           </p>
           <p style={{ color: 'var(--text-muted)', marginBottom: 'var(--spacing-6)' }}>
-            Only certified auditors and audit managers are authorized to establish new audit engagements.
+            {t('engagements.onlyAuditorsCreate', 'Only certified auditors and audit managers are authorized to establish new audit engagements.')}
           </p>
           <Link to="/engagements" className="btn btn-primary btn-sm">
             <span>{t('engagements.title')}</span>
@@ -156,7 +156,7 @@ export const CreateEngagementPage: React.FC = () => {
                 borderBottom: '1px solid var(--border-subtle)',
               }}
             >
-              Engagement Identification
+              {t('engagements.identificationSection', 'Engagement Identification')}
             </h3>
 
             {/* Engagement Title */}
@@ -205,7 +205,7 @@ export const CreateEngagementPage: React.FC = () => {
                 borderBottom: '1px solid var(--border-subtle)',
               }}
             >
-              Audit Period & Timelines
+              {t('engagements.timelinesSection', 'Audit Period & Timelines')}
             </h3>
 
             {/* Fiscal Year */}
