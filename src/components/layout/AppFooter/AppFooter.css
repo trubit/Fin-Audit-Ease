@@ -1,6 +1,6 @@
 .app-footer {
   background-color: var(--color-slate-900);
-  color: var(--color-slate-300);
+  color: var(--dark-text-muted);
   border-top: 1px solid var(--color-slate-800);
   padding: var(--spacing-16) 0 var(--spacing-8) 0;
   margin-top: auto;
@@ -28,16 +28,19 @@
 .app-footer-brand {
   display: flex;
   align-items: center;
-  gap: var(--spacing-3);
+  gap: var(--spacing-4);
   text-decoration: none;
   color: var(--color-white);
+  flex-wrap: wrap;
 }
 
 .app-footer-sabi-logo {
-  height: 82px;
+  height: 92px;
   width: auto;
   object-fit: contain;
-  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.55));
+  display: block;
+  background: transparent;
+  filter: brightness(1.45) contrast(1.12) drop-shadow(0 0 6px rgba(255, 255, 255, 0.28));
 }
 
 .app-footer-brand-text {
@@ -62,7 +65,7 @@
 
 .app-footer-desc {
   font-size: var(--font-size-sm);
-  color: var(--color-slate-400);
+  color: var(--dark-text-muted);
   line-height: var(--line-height-relaxed);
   max-width: 22rem;
 }
@@ -92,7 +95,7 @@
 
 .app-footer-link {
   font-size: var(--font-size-sm);
-  color: var(--color-slate-400);
+  color: var(--dark-text-muted);
   text-decoration: none;
   transition: color var(--transition-fast);
 }
@@ -103,7 +106,7 @@
 
 .app-footer-security-note {
   font-size: var(--font-size-xs);
-  color: var(--color-slate-400);
+  color: var(--dark-text-muted);
   line-height: var(--line-height-relaxed);
   background-color: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -123,7 +126,7 @@
 
 .app-footer-copyright {
   font-size: var(--font-size-sm);
-  color: var(--color-slate-400);
+  color: var(--dark-text-muted);
 }
 
 .app-footer-bottom-right {

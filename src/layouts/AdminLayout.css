@@ -1,0 +1,16 @@
+.admin-layout-shell,
+.admin-layout-body,
+.admin-layout-main,
+.admin-layout-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.admin-layout-main {
+  background: var(--bg-app, #f6f8f6);
+}
+
+.admin-layout-content {
+  width: 100%;
+  min-height: 100%;
+}

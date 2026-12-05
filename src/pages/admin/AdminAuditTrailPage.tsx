@@ -332,7 +332,7 @@ export const AdminAuditTrailPage: React.FC = () => {
 
                       <td>
                         <div>
-                          <span style={{ fontSize: '11px', color: 'var(--slate)', fontFamily: 'monospace' }}>
+                          <span style={{ fontSize: '11px', color: 'var(--slate)', fontFamily: 'Manrope' }}>
                             {record.ipAddress || '102.89.44.12'}
                           </span>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>

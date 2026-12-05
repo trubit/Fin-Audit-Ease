@@ -7,6 +7,7 @@ import { isDevAuthEnabled } from '@/features/dev-auth/utils/isDevAuthEnabled'
 import { DevMockBanner } from '@/mocks/components/DevMockBanner'
 import { isMockDataEnabled } from '@/mocks/mock-config'
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary/ErrorBoundary'
+import './AdminLayout.css'
 
 export const AdminLayout: React.FC = () => {
   return (
@@ -16,7 +17,7 @@ export const AdminLayout: React.FC = () => {
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
-        fontFamily: 'var(--font-body, "Poppins", sans-serif)',
+        fontFamily: 'var(--font-body, "Manrope", sans-serif)',
       }}
     >
       <AdminHeader />
@@ -30,10 +31,11 @@ export const AdminLayout: React.FC = () => {
           <DevRoleSwitcher />
         </ErrorBoundary>
       )}
-      <div style={{ display: 'flex', flex: 1, minHeight: 'calc(100vh - 4.25rem)' }}>
+      <div className="admin-layout-body" style={{ display: 'flex', flex: 1, minHeight: 'calc(100vh - 4.25rem)' }}>
         <AdminSidebar />
         <main
           id="main-content"
+          className="admin-layout-main"
           role="main"
           style={{
             flex: 1,
@@ -42,10 +44,10 @@ export const AdminLayout: React.FC = () => {
             overflowY: 'auto',
             display: 'flex',
             flexDirection: 'column',
-            fontFamily: 'var(--font-body, "Poppins", sans-serif)',
+            fontFamily: 'var(--font-body, "Manrope", sans-serif)',
           }}
         >
-          <div style={{ flex: 1, paddingBottom: 'var(--spacing-12, 48px)' }}>
+          <div className="admin-layout-content" style={{ flex: 1, paddingBottom: 'var(--spacing-12, 48px)' }}>
             <Outlet />
           </div>
         </main>

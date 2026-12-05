@@ -2,11 +2,7 @@ import React, { useState } from 'react'
 import {
   Briefcase,
   FileQuestion,
-  UserCheck,
   UploadCloud,
-  FileCheck2,
-  CheckCircle2,
-  FolderArchive,
   ArrowRight,
   ShieldCheck,
   Sparkles
@@ -37,14 +33,6 @@ export const HowItWorksSection: React.FC = () => {
     },
     {
       num: '03',
-      title: t('landing.howItWorks.step3Title'),
-      desc: t('landing.howItWorks.step3Desc'),
-      icon: UserCheck,
-      actor: t('landing.howItWorks.actorBoth', 'Auditor & Accounting Team'),
-      output: t('landing.howItWorks.step3Output', 'Dedicated Accounting Team Member Responsibility'),
-    },
-    {
-      num: '04',
       title: t('landing.howItWorks.step4Title'),
       desc: t('landing.howItWorks.step4Desc'),
       icon: UploadCloud,
@@ -52,28 +40,12 @@ export const HowItWorksSection: React.FC = () => {
       output: t('landing.howItWorks.step4Output', 'Evidentiary Files Uploaded Against Specific Request'),
     },
     {
-      num: '05',
-      title: t('landing.howItWorks.step5Title'),
-      desc: t('landing.howItWorks.step5Desc'),
-      icon: FileCheck2,
-      actor: t('landing.howItWorks.actorAuditor', 'Auditor'),
-      output: t('landing.howItWorks.step5Output', 'Evidence Inspected in Review Workspace'),
-    },
-    {
-      num: '06',
+      num: '04',
       title: t('landing.howItWorks.step6Title'),
       desc: t('landing.howItWorks.step6Desc'),
-      icon: CheckCircle2,
+      icon: UploadCloud,
       actor: t('landing.howItWorks.actorAuditor', 'Auditor'),
       output: t('landing.howItWorks.step6Output', 'Approved Evidence or Rejection with Explicit Reason'),
-    },
-    {
-      num: '07',
-      title: t('landing.howItWorks.step7Title'),
-      desc: t('landing.howItWorks.step7Desc'),
-      icon: FolderArchive,
-      actor: t('landing.howItWorks.actorAll', 'All Stakeholders'),
-      output: t('landing.howItWorks.step7Output', 'Finalized Engagement & Permanent Audit History'),
     },
   ]
 
@@ -89,9 +61,6 @@ export const HowItWorksSection: React.FC = () => {
           <h2 id="how-it-works-heading" className="landing-dark-title">
             {t('landing.howItWorks.heading')}
           </h2>
-          <p className="landing-dark-lead">
-            {t('landing.howItWorks.lead')}
-          </p>
           <p className="landing-dark-subtitle">
             {t('landing.howItWorks.subtitle')}
           </p>
@@ -149,7 +118,7 @@ export const HowItWorksSection: React.FC = () => {
           </div>
 
           <div className="dark-card-right">
-            <span className="dark-result-label">{t('landing.howItWorks.stageMilestone', 'Stage Milestone & Output:')}</span>
+              <span className="dark-result-label">{t('landing.howItWorks.stageMilestone')}</span>
             <div className="dark-result-box">
               <ShieldCheck size={18} className="dark-result-icon" />
               <span>{steps[activeStep].output}</span>

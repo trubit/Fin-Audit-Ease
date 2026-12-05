@@ -1,12 +1,12 @@
 .admin-header {
   height: 4.25rem;
   background-color: #ffffff;
-  border-bottom: 1px solid var(--brand-border, #e2e8e4);
+  border-bottom: 1px solid var(--brand-border, #dce6df);
   position: sticky;
   top: 0;
   z-index: 50;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-  font-family: var(--font-body, "Poppins", sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
 }
 
 .admin-header-container {
@@ -43,7 +43,7 @@
 
 .admin-header-menu-btn:hover {
   background: var(--color-slate-100, #f1f5f9);
-  color: #0f766e;
+  color: var(--brand-green-800);
 }
 
 .admin-header-brand {
@@ -68,7 +68,7 @@
 }
 
 .admin-header-title {
-  font-family: var(--font-display, "Poppins", sans-serif);
+  font-family: var(--font-display, "Manrope", sans-serif);
   font-size: 15px;
   font-weight: 800;
   color: #0f172a;
@@ -90,7 +90,7 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.5px;
-  background-color: #0f766e;
+  background-color: var(--brand-green-800);
   color: #ffffff;
   padding: 1px 7px;
   border-radius: 4px;
@@ -131,8 +131,8 @@
   align-items: center;
   gap: 8px;
   padding: 4px 10px;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
 }
 
@@ -140,7 +140,7 @@
   width: 28px;
   height: 28px;
   border-radius: 6px;
-  background-color: #0f766e;
+  background-color: var(--brand-green-800);
   color: #ffffff;
   display: flex;
   align-items: center;
@@ -163,7 +163,7 @@
 
 .admin-header-user-role {
   font-size: 10px;
-  color: #0d9488;
+  color: var(--brand-green-800);
   font-weight: 600;
 }
 
@@ -173,7 +173,7 @@
   gap: 6px;
   padding: 6px 12px;
   background: transparent;
-  border: 1px solid #e2e8f0;
+  border: 1px solid var(--border-subtle);
   border-radius: 6px;
   font-size: 12px;
   font-weight: 600;

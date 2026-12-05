@@ -1,0 +1,169 @@
+/* Landing-only Manrope hierarchy. Keep product copy and application UI untouched. */
+.landing-page {
+  font-family: var(--font-body);
+  font-synthesis: none;
+}
+
+.landing-page :is(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+.landing-page p {
+  text-wrap: pretty;
+}
+
+.landing-page .landing-hero-title {
+  max-width: 15ch;
+  font-size: clamp(2.75rem, 5.9vw, 5rem);
+  font-weight: 700;
+  line-height: 1.09;
+  letter-spacing: -0.048em;
+  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
+}
+
+.landing-page .landing-hero-subtitle {
+  max-width: 39rem;
+  font-size: clamp(1.0625rem, 1.55vw, 1.3125rem);
+  line-height: 1.65;
+  font-weight: 400;
+  margin-bottom: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.landing-page :is(.landing-hero-btn-primary, .landing-hero-btn-secondary) {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.landing-page .landing-section-header {
+  max-width: 48rem;
+  margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+}
+
+.landing-page :is(.landing-section-title, .landing-dark-title, .landing-faq-title) {
+  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -0.037em;
+}
+
+.landing-page :is(.landing-section-subtitle, .landing-dark-subtitle, .landing-faq-subtitle) {
+  max-width: 42rem;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.68;
+  font-weight: 400;
+}
+
+.landing-page :is(.landing-section-pill, .landing-dark-pill, .landing-faq-eyebrow) {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+}
+
+.landing-page :is(.timeline-card-title, .cluster-title, .role-card-title, .sec-card-title) {
+  font-size: clamp(1.0625rem, 1.45vw, 1.1875rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.018em;
+}
+
+.landing-page :is(.timeline-card-desc, .cluster-subtitle, .cap-detail-desc, .role-card-desc, .sec-card-desc) {
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.65;
+}
+
+.landing-page :is(.cluster-tag, .cap-detail-pill, .how-node-actor, .dark-result-label) {
+  font-weight: 600;
+  letter-spacing: 0.015em;
+}
+
+.landing-page .how-node-title {
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.landing-page .dark-card-heading {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.landing-page .dark-card-desc {
+  font-size: 0.9375rem;
+  line-height: 1.65;
+}
+
+.landing-page .cap-detail-title {
+  font-size: clamp(1.125rem, 1.7vw, 1.3125rem);
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+}
+
+.landing-page .faq-question-text {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+.landing-page .faq-answer-text {
+  font-size: 0.9375rem;
+  line-height: 1.7;
+}
+
+.landing-page :is(.climax-phrase, .final-cta-title) {
+  font-size: clamp(2rem, 4vw, 3.375rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.landing-page .final-cta-subtitle {
+  max-width: 38rem;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+body:has(.landing-page) :is(.app-header-nav-link, .app-footer-link) {
+  font-weight: 500;
+  letter-spacing: -0.005em;
+}
+
+body:has(.landing-page) :is(.app-header-title, .app-footer-brand-title) {
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+body:has(.landing-page) :is(.app-footer-col-title, .app-footer-brand-powered) {
+  font-weight: 600;
+}
+
+body:has(.landing-page) :is(.app-footer-desc, .app-footer-security-note) {
+  line-height: 1.65;
+}
+
+@media (max-width: 640px) {
+  .landing-page .landing-hero-title {
+    max-width: 12ch;
+    font-size: clamp(2.5rem, 10vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: -0.042em;
+  }
+
+  .landing-page .landing-hero-subtitle {
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .landing-page :is(.landing-section-title, .landing-dark-title, .landing-faq-title) {
+    font-size: clamp(1.875rem, 7.5vw, 2.375rem);
+    line-height: 1.2;
+  }
+
+  .landing-page :is(.climax-phrase, .final-cta-title) {
+    font-size: clamp(1.875rem, 7.4vw, 2.5rem);
+  }
+}

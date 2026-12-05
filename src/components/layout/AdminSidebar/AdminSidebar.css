@@ -14,7 +14,7 @@
   transition: width var(--transition-normal, 200ms ease), min-width var(--transition-normal, 200ms ease);
   z-index: 40;
   user-select: none;
-  font-family: var(--font-body, "Poppins", sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
 }
 
 .admin-sidebar.is-collapsed {
@@ -161,9 +161,10 @@
 }
 
 .admin-nav-link.active {
-  background-color: var(--brand-green-800, #1a6b4a);
-  color: var(--brand-white, #ffffff);
+  background-color: var(--brand-green-50, #e8f5ee);
+  color: var(--brand-green-900, #134e35);
   font-weight: 600;
+  border-left: 3px solid var(--brand-green-700, #1a6b4a);
 }
 
 .admin-nav-icon {

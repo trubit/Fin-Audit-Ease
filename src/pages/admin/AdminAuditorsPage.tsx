@@ -317,7 +317,7 @@ export const AdminAuditorsPage: React.FC = () => {
                         </td>
 
                         <td>
-                          <span style={{ fontSize: '13px', fontFamily: 'monospace', color: 'var(--brand-charcoal)', fontWeight: 600 }}>
+                          <span style={{ fontSize: '13px', fontFamily: 'Manrope', color: 'var(--brand-charcoal)', fontWeight: 600 }}>
                             {aud.membershipNumber}
                           </span>
                         </td>

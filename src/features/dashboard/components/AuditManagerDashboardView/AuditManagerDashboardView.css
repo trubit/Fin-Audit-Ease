@@ -11,11 +11,11 @@
   align-items: center;
   flex-wrap: wrap;
   gap: 1.25rem;
-  background: linear-gradient(135deg, #064e3b 0%, #065f46 50%, #047857 100%);
+  background: linear-gradient(120deg, var(--brand-green-950) 0%, var(--brand-green-800) 100%);
   color: #ffffff;
   padding: 1.5rem 1.75rem;
   border-radius: var(--radius-lg, 12px);
-  box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2);
+  box-shadow: 0 8px 22px rgba(13, 56, 38, 0.14);
 }
 
 .audit-manager-ribbon-left {
@@ -33,7 +33,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #a7f3d0;
+  color: var(--brand-green-100);
   flex-shrink: 0;
 }
 
@@ -47,7 +47,7 @@
 
 .audit-manager-ribbon-subtitle {
   font-size: 0.825rem;
-  color: #d1fae5;
+  color: var(--brand-green-100);
   margin: 4px 0 0 0;
 }
 
@@ -77,7 +77,7 @@
 
 .audit-manager-metric-lbl {
   font-size: 0.725rem;
-  color: #a7f3d0;
+  color: var(--brand-green-100);
   text-transform: uppercase;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -101,10 +101,10 @@
 
 .audit-manager-card {
   background: #ffffff;
-  border: 1px solid var(--color-slate-200, #e2e8f0);
-  border-radius: var(--radius-lg, 12px);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xl);
   padding: 1.25rem 1.5rem;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 1px 3px rgba(18, 48, 31, 0.045);
   display: flex;
   flex-direction: column;
 }
@@ -115,13 +115,13 @@
   align-items: center;
   margin-bottom: 1.25rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--color-slate-100, #f1f5f9);
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .audit-manager-card-title {
   font-size: 1rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-main);
   margin: 0;
   display: flex;
   align-items: center;
@@ -131,7 +131,7 @@
 .audit-manager-card-action {
   font-size: 0.8125rem;
   font-weight: 600;
-  color: #0f766e;
+  color: var(--brand-green-800);
   text-decoration: none;
 }
 
@@ -151,14 +151,14 @@
   flex-direction: column;
   gap: 0.5rem;
   padding: 0.875rem;
-  background: #f8fafc;
-  border: 1px solid #e2e8f0;
+  background: var(--bg-surface-subtle);
+  border: 1px solid var(--border-subtle);
   border-radius: 8px;
   transition: border-color 0.15s ease;
 }
 
 .audit-manager-portfolio-item:hover {
-  border-color: #0f766e;
+  border-color: var(--brand-green-600);
 }
 
 .audit-manager-item-row {
@@ -171,7 +171,7 @@
 .audit-manager-item-title {
   font-size: 0.9375rem;
   font-weight: 700;
-  color: #0f172a;
+  color: var(--text-main);
   text-decoration: none;
 }
 
@@ -202,7 +202,7 @@
 
 .audit-manager-progress-fill {
   height: 100%;
-  background: linear-gradient(90deg, #0d9488 0%, #059669 100%);
+  background: var(--brand-green-600);
   border-radius: 3px;
 }
 
@@ -221,8 +221,8 @@
   gap: 4px;
   font-size: 0.75rem;
   font-weight: 600;
-  color: #0f766e;
-  background: #ccfbf1;
+  color: var(--brand-green-900);
+  background: var(--brand-green-50);
   padding: 2px 8px;
   border-radius: 4px;
 }
@@ -241,19 +241,51 @@
 .audit-manager-table th {
   text-align: left;
   padding: 0.625rem 0.75rem;
-  background: #f1f5f9;
-  color: #475569;
+  background: #f5f8f5;
+  color: var(--color-slate-700);
   font-weight: 700;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid var(--border-subtle);
 }
 
 .audit-manager-table td {
   padding: 0.75rem;
-  border-bottom: 1px solid #f1f5f9;
-  color: #1e293b;
+  border-bottom: 1px solid var(--border-subtle);
+  color: var(--text-main);
 }
 
 .audit-manager-table tr:hover td {
-  background: #f8fafc;
+  background: #f8faf8;
+}
+
+@media (max-width: 767px) {
+  .audit-manager-ribbon {
+    align-items: flex-start;
+    padding: 1.125rem;
+    gap: 1rem;
+  }
+
+  .audit-manager-ribbon-metrics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .audit-manager-metric-card {
+    min-width: 0;
+    padding: 0.625rem 0.75rem;
+  }
+
+  .audit-manager-grid-2col { grid-template-columns: minmax(0, 1fr); }
+
+  .audit-manager-card { padding: 1rem; }
+
+  .audit-manager-card-header {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  .audit-manager-table { min-width: 42rem; }
 }
 

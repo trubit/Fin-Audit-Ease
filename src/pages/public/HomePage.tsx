@@ -2,6 +2,7 @@ import React, { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import { useLanguage } from '@/hooks/useLanguage'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
+import './LandingTypography.css'
 import {
   HeroSection,
   ProblemSection,
@@ -11,6 +12,7 @@ import {
   LanguagesSection,
   SecuritySection,
   RolesSection,
+  FaqSection,
   FinalCtaSection,
 } from '@/components/landing'
 
@@ -21,7 +23,7 @@ export const HomePage: React.FC = () => {
   // Initialize smooth scroll reveal observer
   useScrollReveal()
 
-  // SEO & Document Metadata synchronization
+  // Keep SEO and document metadata synchronized with the active locale.
   useEffect(() => {
     document.title = 'FinAuditEase | Powered by Sabi Africa Innovations Limited'
 
@@ -55,7 +57,7 @@ export const HomePage: React.FC = () => {
   }, [location.hash])
 
   return (
-    <main id="main-content" tabIndex={-1} style={{ outline: 'none' }}>
+    <main id="main-content" className="landing-page" tabIndex={-1} style={{ outline: 'none' }}>
       {/* 1. Hero Section: Editorial Headline, CTAs, and Institutional Trust Bar */}
       <HeroSection />
 
@@ -65,10 +67,10 @@ export const HomePage: React.FC = () => {
       {/* 3. The Solution: Interactive Platform Walkthrough & Verification Console */}
       <SolutionSection />
 
-      {/* 4. How It Works Section: 7-Stage End-to-End Audit Workflow (Stable ID: how-it-works) */}
+      {/* 4. How It Works Section: concise audit workflow (Stable ID: how-it-works) */}
       <HowItWorksSection />
 
-      {/* 5. Capabilities Section: 5 Thematic Clusters & Link to Detailed Documentation (Stable ID: capabilities) */}
+      {/* 5. Capabilities Section: three focused cards and documentation link (Stable ID: capabilities) */}
       <CapabilitiesSection />
 
       {/* 6. Role Clarity Section: Auditor, Accounting Team, and Senior Oversight (Stable ID: roles) */}
@@ -80,7 +82,10 @@ export const HomePage: React.FC = () => {
       {/* 8. Security and Trust Section: Architectural Safeguards by Design (Stable ID: security) */}
       <SecuritySection />
 
-      {/* 9. Final Call-to-Action Section: Summary and Action Pathways */}
+      {/* 9. Frequently Asked Questions Accordion (Stable ID: faq) */}
+      <FaqSection />
+
+      {/* 10. Final Call-to-Action Section: Summary and Action Pathways */}
       <FinalCtaSection />
     </main>
   )

@@ -1,5 +1,5 @@
 .app-header {
-  height: 5.5rem;
+  height: 4.5rem;
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
   position: sticky;
@@ -255,7 +255,7 @@
 }
 
 .app-header-sabi-logo {
-  height: 70px;
+  height: 84px;
   width: auto;
   flex-shrink: 0;
   object-fit: contain;
@@ -288,11 +288,11 @@
 
 @media (max-width: 768px) {
   .app-header {
-    height: 4.85rem;
+    height: 5.25rem;
   }
 
   .app-header-sabi-logo {
-    height: 54px;
+    height: 66px;
   }
 }
 
@@ -313,7 +313,7 @@
   }
 
   .app-header-sabi-logo {
-    height: 48px;
+    height: 54px;
   }
 }
 

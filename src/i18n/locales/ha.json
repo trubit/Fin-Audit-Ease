@@ -1069,33 +1069,33 @@
       "eyebrow": "Tsarin Aikin Bincike",
       "heading": "Sannan binciken yana farawa.",
       "lead": "Kuma yanzu, maimakon farawa daga farko, kowa ya san inda aikin yake.",
-      "subtitle": "Tsarin aikin binciken yana tafiya cikin haske da tsari, yana haɗa alkawura, buƙatu, ayyukan da aka raba, takardu, bita, shawara, da kammalawa a cikin sarkar da ba ta katsewa.",
+      "subtitle": "Fara aikin bincike, nemi bayanan da suka dace, raba takardu, sannan a duba amsa a wuri guda.",
       "step1Title": "Alƙawari",
-      "step1Desc": "Mai bincike yana kafa aikin bincike, yana tsara iyakokin aiki da lokuta.",
+      "step1Desc": "Tsara aikin bincike da masu shiga ciki.",
       "step2Title": "Buƙata",
-      "step2Desc": "Mai bincike yana fitar da buƙatun takardu tare da lokutan ƙarshe da rukunoni daki-daki.",
+      "step2Desc": "Aika buƙatu ga ƙungiyar lissafi tare da ranar ƙarshe.",
       "step3Title": "Raba Aiki",
       "step3Desc": "Ana damƙa buƙatu kai tsaye ga mambobin ƙungiyar lissafin kuɗi masu alhakin aikin.",
       "step4Title": "Takarda",
-      "step4Desc": "Mambobin ƙungiyar lissafin kuɗi suna loda takaddun shaida kai tsaye ga kowace buƙata.",
+      "step4Desc": "Haɗa kowace takarda da buƙatar da take amsawa.",
       "step5Title": "Bita",
       "step5Desc": "Mai bincike yana duba shaidun a cikin keɓantaccen ɗakin bita.",
       "step6Title": "Shawara",
-      "step6Desc": "Mai bincike yana amincewa da shaida ko ƙin karɓa tare da rubutaccen dalili mai bayyane.",
+      "step6Desc": "Duba abin da aka aika sannan a rubuta shawara ko dalilin gyara.",
       "step7Title": "Kammalawa",
       "step7Desc": "Aikin bincike ya cika dukkan buƙatu kuma an adana tarihin binciken har abada.",
       "actorAuditor": "Mai Duba Lissafi",
       "actorAccounting": "Ma'aikacin Sashen Lissafi",
       "actorBoth": "Mai Duba Lissafi & Sashen Lissafi",
       "actorAll": "Duk Masu Ruwa da Tsaki",
-      "step1Output": "An Kafa Iyaka da Sharuɗɗan Aiki",
-      "step2Output": "Buƙatun da Aka Tsara tare da Muhimmanci & Ranar Ƙarewa",
+      "step1Output": "An tsara aikin bincike",
+      "step2Output": "An aika buƙatu",
       "step3Output": "Hakkin Takamaiman Ma'aikacin Lissafi",
-      "step4Output": "Fayilolin Shaida da Aka Loda akan Takamaiman Buƙata",
+      "step4Output": "An raba takardu",
       "step5Output": "An Bincika Shaida a Wurin Binciken Dubawa",
-      "step6Output": "Shaidar da Aka Amince ko Ƙi tare da Cikakken Dalili",
+      "step6Output": "An rubuta shawara",
       "step7Output": "Aikin da Aka Kammala & Tarihin Duba Lissafi na Har Abada",
-      "stageMilestone": "Matakin Aiki & Sakamako:",
+      "stageMilestone": "A wannan mataki:",
       "stagePrefix": "Mataki",
       "stageBadge": "Mataki {{num}}",
       "trackAriaLabel": "Matakan Tsarin Aikin Bincike",
@@ -1103,8 +1103,8 @@
     },
     "capabilities": {
       "eyebrow": "Ƙwarewa da Ayyuka",
-      "heading": "An gina shi don kowane matakin wannan tafiya.",
-      "subtitle": "FinAuditEase yana tattara dukkan sassan binciken kuɗi zuwa ɓangarori biyar masu haɗin gwiwa, yana kawar da tarin takardu a warwatse da imel marasa adadi.",
+      "heading": "Daga shiri zuwa shawara mai ma’ana.",
+      "subtitle": "Haɗa ayyukan yau da kullum, takardu da bita.",
       "prepareTitle": "Shiri",
       "prepareSubtitle": "Shiri Mai Dorewa",
       "prepareItem1": "Jerin duba rufe asusun kowane wata",
@@ -1115,8 +1115,8 @@
       "organizeItem1": "Ayyukan bincike na musamman",
       "organizeItem2": "Sanya fifiko da ɓangare a kowace buƙata",
       "organizeItem3": "Ƙayyadadden lokaci da membobin da aka ware",
-      "respondTitle": "Amsawa",
-      "respondSubtitle": "Loda Takardu",
+      "respondTitle": "Takardu",
+      "respondSubtitle": "Tare da kowace buƙata",
       "respondItem1": "Loda takardun da ke da alaƙa da buƙata (har zuwa 25MB)",
       "respondItem2": "Ƙara bayani a kan takardar da aka tura",
       "respondItem3": "Sake tura takarda bayan an gyara",
@@ -1130,14 +1130,14 @@
       "rememberItem1": "Muhimman sanarwa da tunatarwar ranar ƙarshe",
       "rememberItem2": "Tarihin ayyukan bincike wanda ba ya sauyawa",
       "rememberItem3": "Adana bayanan bincike na shekaru da dama",
-      "prepareTag": "Cikakken Shirye-shirye na Ci Gaba",
-      "prepareSummary": "Kawar da gaggawar ƙarshen shekara ta hanyar kiyaye rufe wata da aka tsara da jerin bincike watanni 6 kafin lokaci.",
+      "prepareTag": "Shiri",
+      "prepareSummary": "Bibiyi rufe wata da shirin bincike ta jerin ayyuka.",
       "organizeTag": "Tsabtar Aikin Duba Lissafi",
       "organizeSummary": "Haɗa ayyukan duba lissafi a wuri ɗaya, sanya buƙatu kai tsaye ga takamaiman ma'aikatan lissafi, da bin ƙa'idodin lokaci.",
-      "respondTag": "Sauƙin Aika Takardu Kai Tsaye",
-      "respondSummary": "Loda hujjoji (har zuwa 25MB) a haɗe kai tsaye da kowace buƙata tare da ƙarin bayani da sauƙin sake aikawa.",
-      "reviewTag": "Bayyanannun Hukunce-hukunce",
-      "reviewSummary": "Masu duba lissafi na duba fayilolin da aka aika, yin rikodin amincewa, da bayar da takamaiman dalilai idan ana buƙatar gyara.",
+      "respondTag": "Gudanar da takardu",
+      "respondSummary": "Haɗa takardun tallafi da buƙatar binciken da ta dace domin amsa ta kasance a wuri guda.",
+      "reviewTag": "Bita",
+      "reviewSummary": "Duba takardun da aka aika sannan a rubuta amincewa ko dalilin gyara.",
       "rememberTag": "Hanyar Bincike & Sanarwa",
       "rememberSummary": "Kula da cikakken tarihin duba lissafi har abada. Amincewa, ƙi, lokaci, da sanarwa ba sa canzawa."
     },
@@ -1229,7 +1229,7 @@
     "document": {
       "eyebrow": "Tsarin Takardun Aiki",
       "heading": "Takardu suna tafiya tare da buƙata, ba cikin rikicin imel ba.",
-      "subtitle": "Membobin ƙungiyar lissafin kuɗi za su iya loda takardun da aka buƙata kai tsaye ga kowace takamaiman buƙata.",
+      "subtitle": "Haɗa fayilolin tallafi da buƙatar binciken da suke amsawa domin amsa ta kasance cikin tsari.",
       "step1": "Buƙatar Bincike",
       "step2": "Loda Takardu",
       "step3": "Ƙara Bayanin Sha'awa",
@@ -1239,7 +1239,7 @@
       "formatExcel": "Fayilolin Excel",
       "formatWord": "Takardun Word",
       "formatImages": "Hotuna da Kwafi",
-      "vaultNote": "Tantance girman fayil har zuwa 25MB a kwamfutar mai aiki"
+      "vaultNote": "Za a iya ƙara fayilolin da ake tallafawa ga buƙata."
     },
     "review": {
       "eyebrow": "Bita da Hukunci",
@@ -1305,11 +1305,11 @@
     "security": {
       "eyebrow": "Tsaro da Amincewa",
       "heading": "Tsaro da aka gina kan bayyana, sirri, da iko.",
-      "subtitle": "Matakan tsaro na fasaha da aka gina sosai bisa ƙa'idodin samfurin FinAuditEase.",
+      "subtitle": "Ana sarrafa damar shiga bisa matsayin aiki, tare da tantancewa da rikodin muhimman ayyuka.",
       "item1Title": "Tantancewar Matakai Biyu",
-      "item1Desc": "Tantancewar mataki na biyu mai wajibi ga dukkan masu bincike da membobin ƙungiyar lissafin kuɗi.",
+      "item1Desc": "Tantancewa ta biyu tana taimaka wa damar shiga asusu.",
       "item2Title": "Iyakantaccen Damar Shiga Yarjejeniya",
-      "item2Desc": "Tsauraran iyakokin izini da ke tabbatar da membobi suna shiga yarjejeniyoyin da aka ba su kawai.",
+      "item2Desc": "Mambobi suna ganin ayyukan binciken da aka ba su.",
       "item3Title": "Kare Damar Duba Takardu",
       "item3Desc": "Ana killace dukkan takardun bincike da jadawalin lissafi bisa iyakokin kowace yarjejeniya.",
       "item4Title": "Kula da Takardu tare da Rufaffiyar Kariya",
@@ -1317,18 +1317,18 @@
       "item5Title": "Amintacciyar Hanyar Sadarwa",
       "item5Desc": "Hanyoyin sadarwa masu kariya da ke toshe bayanan sirri na ciki daga fallasa a waje.",
       "item6Title": "Dindindin Tarihin Bincike",
-      "item6Desc": "Rubuta kowane aiki da hukuncin bita da aka ajiye don binciken gaba."
+      "item6Desc": "Ana rubuta ayyuka da shawarwarin bita domin duba su daga baya."
     },
     "roles": {
       "eyebrow": "Fayyace Matsayin Aiki",
       "heading": "Matsayin aiki mai bayyana ga kowane mai ruwa da tsaki.",
-      "subtitle": "FinAuditEase yana raba nauyin aiki a tsakanin masu bincike da ƙungiyoyin lissafin kuɗi.",
+      "subtitle": "Wurin aiki guda ga masu bincike, ƙungiyar lissafi da masu sa ido.",
       "auditorTitle": "Mai Binciken Kuɗi",
-      "auditorDesc": "Yana ƙirƙirar yarjejeniyoyi, buƙatar takardu, duba abubuwan da aka tura, da gudanar da aikin bincike.",
+      "auditorDesc": "Yana kula da ayyukan bincike, buƙatu da shawarwarin bita.",
       "accountingTitle": "Ƙungiyar Lissafin Kuɗi",
-      "accountingDesc": "Tana shirya bayanan lissafi a duk tsawon shekara, amsa buƙatu, loda takardu, da bin diddigin jerin dubawa.",
+      "accountingDesc": "Tana shirya bayanai kuma tana amsawa da takardun da aka nema.",
       "oversightTitle": "Babban Mai Kula",
-      "oversightDesc": "Yana lura da ci gaban yarjejeniya, duba wa'adin bita, da tabbatar da cika dukkan dokoki.",
+      "oversightDesc": "Yana bibiyar ci gaba da ayyukan da suka rage.",
       "auditorCap1": "Ƙirƙiri da sarrafa ayyukan duba lissafi",
       "auditorCap2": "Aika buƙatun takardun da aka tsara",
       "auditorCap3": "Duba shaidu da yin rikodin cikakkun hukunce-hukunce",
@@ -1413,6 +1413,33 @@
       "availableForBenchmarking": "Akwai shi don kwatancen binciken shekara mai zuwa",
       "tamperEvident": "Cikakken Tarihin Lokaci Wanda Ba Za A Iya Canzawa Ba",
       "timestampsAccountability": "Cikakken lokaci da lissafin mai amfani"
+    },
+    "faq": {
+      "eyebrow": "Tambayoyin Da Ake Yawan Yi",
+      "title": "Amsoshi Bayyanannu Ga Ƙungiyoyin Bincike da Lissafin Kuɗi",
+      "subtitle": "Duk abin da kuke buƙatar sani game da shiga tsarin, shirye-shiryen binciken doka, da tsaro.",
+      "items": {
+        "q1": {
+          "question": "Ga wa aka gina FinAuditEase?",
+          "answer": "An gina FinAuditEase don kamfanonin binciken kuɗi (ciki har da ƙwararrun ICAN da ANAN), manajojin bincike, da ƙungiyoyin lissafin kuɗi na kamfanoni da ke buƙatar wurin aiki guda ɗaya mai tsari."
+        },
+        "q2": {
+          "question": "Ta yaya tsarin shirye-shiryen kafin bincike na watanni 6 da rufe wata ke aiki?",
+          "answer": "Ƙungiyoyin lissafin kuɗi suna kammala ayyukan mako-mako da na ƙarshen wata a cikin shekara tare da haɗa shaidu kafin wa'adin doka domin shirya takardun PBC kafin lokacin bincike."
+        },
+        "q3": {
+          "question": "Shin masu bincike da masu lissafin kuɗi za su iya aiki tare ba tare da haɗa izini ba?",
+          "answer": "Eh. Tsarin izini na matsayi yana raba ayyukan Mai Bincike, Manajan Bincike, Manajan Lissafi, da Ƙungiyar Lissafi domin kowa ya yi aikinsa yadda ya kamata."
+        },
+        "q4": {
+          "question": "Waɗanne harsunan Najeriya ne FinAuditEase ke goyon baya?",
+          "answer": "Dukkan dandalin yana goyon bayan Turanci, Yoruba, Igbo, Hausa, da Nigerian Pidgin tare da canza harshe nan take."
+        },
+        "q5": {
+          "question": "Ta yaya ake bin diddigin takardun da aka loda da ayyukan bincike?",
+          "answer": "Kowane lodawa, sabon salo, amincewa, ƙi, da tattaunawa ana adana shi a cikin tarihin bincike mai tsari tare da tabbatar da lambar tsaro."
+        }
+      }
     }
   },
   "devAuth": {

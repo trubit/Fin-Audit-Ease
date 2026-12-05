@@ -1,5 +1,5 @@
 import React from 'react'
-import { FileLock2, History, KeyRound, Lock, ShieldCheck, UserCheck } from 'lucide-react'
+import { History, KeyRound, UserCheck } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
 import './SecuritySection.css'
 
@@ -18,24 +18,6 @@ export const SecuritySection: React.FC = () => {
       title: t('landing.security.item2Title'),
       desc: t('landing.security.item2Desc'),
       icon: UserCheck,
-    },
-    {
-      id: 'hash-vault',
-      title: t('landing.security.item3Title'),
-      desc: t('landing.security.item3Desc'),
-      icon: FileLock2,
-    },
-    {
-      id: 'transit-encryption',
-      title: t('landing.security.item4Title'),
-      desc: t('landing.security.item4Desc'),
-      icon: Lock,
-    },
-    {
-      id: 'session-isolation',
-      title: t('landing.security.item5Title'),
-      desc: t('landing.security.item5Desc'),
-      icon: ShieldCheck,
     },
     {
       id: 'audit-trail',

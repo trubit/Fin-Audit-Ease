@@ -144,10 +144,7 @@ export const AuditManagerDashboardView: React.FC<AuditManagerDashboardViewProps>
             <span className="audit-manager-metric-lbl">{t('auditManager.acceptanceRate', 'Acceptance Rate')}</span>
           </div>
           <div className="audit-manager-metric-card">
-            <span
-              className="audit-manager-metric-val"
-              style={{ color: rejectedRequestsCount > 0 ? '#f87171' : '#ffffff' }}
-            >
+            <span className="audit-manager-metric-val" style={{ color: rejectedRequestsCount > 0 ? '#fca5a5' : '#ffffff' }}>
               {rejectedRequestsCount}
             </span>
             <span className="audit-manager-metric-lbl">{t('auditRequests.statusRejected', 'Rejected')}</span>
@@ -354,7 +351,7 @@ export const AuditManagerDashboardView: React.FC<AuditManagerDashboardViewProps>
               <tbody>
                 {managerReviewQueue.slice(0, 6).map((req) => (
                   <tr key={req.id}>
-                    <td style={{ fontWeight: 700, fontFamily: 'monospace' }}>{req.referenceCode}</td>
+                    <td style={{ fontWeight: 700, fontFamily: 'Manrope' }}>{req.referenceCode}</td>
                     <td>{localizeRecordText(t, 'auditRequests', req.id, req.title)}</td>
                     <td>{req.engagementId ? `Engagement #${req.engagementId.slice(0, 8)}` : 'Audit Engagement'}</td>
                     <td>

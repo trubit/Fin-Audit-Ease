@@ -174,8 +174,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ isAppView = false }) => {
               src="/images/sabi-africa-logo.png"
               alt="Sabi Africa Innovations Limited Logo"
               className="app-header-sabi-logo"
-              width="44"
-              height="44"
             />
             <div className="app-header-brand-text">
               <span className="app-header-title">FinAuditEase</span>
@@ -254,12 +252,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ isAppView = false }) => {
               >
                 {t('navigation.languages')}
               </a>
-              <Link
-                to="/documentation"
-                className={`app-header-nav-link ${location.pathname === '/documentation' || location.pathname === '/docs' ? 'active' : ''}`}
-              >
-                {t('navigation.documentation', 'Documentation')}
-              </Link>
               <span className="app-header-divider" aria-hidden="true" />
               <Link to="/login" className="app-header-nav-link">
                 {t('navigation.login')}
@@ -371,14 +363,6 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ isAppView = false }) => {
             >
               {t('navigation.languages')}
             </a>
-            <Link
-              to="/documentation"
-              className={`public-mobile-link ${location.pathname === '/documentation' || location.pathname === '/docs' ? 'active' : ''}`}
-              onClick={() => setPublicMenuOpen(false)}
-            >
-              {t('navigation.documentation', 'Documentation')}
-            </Link>
-
             <div className="public-mobile-divider" />
 
             <div className="public-mobile-actions">

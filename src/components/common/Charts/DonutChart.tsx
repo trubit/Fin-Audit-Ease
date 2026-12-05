@@ -95,7 +95,7 @@ export const DonutChart: React.FC<DonutChartProps> = ({
                 fontSize="22"
                 fontWeight="700"
                 fill="#0f172a"
-                fontFamily="Poppins, sans-serif"
+                fontFamily="Manrope, sans-serif"
               >
                 {total}
               </text>
@@ -106,7 +106,7 @@ export const DonutChart: React.FC<DonutChartProps> = ({
                 fontSize="11"
                 fontWeight="500"
                 fill="#64748b"
-                fontFamily="Poppins, sans-serif"
+                fontFamily="Manrope, sans-serif"
               >
                 {centerLabel}
               </text>

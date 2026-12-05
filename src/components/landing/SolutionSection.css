@@ -1,6 +1,6 @@
 .landing-solution-section {
   padding: 5rem 1.5rem 5.5rem 1.5rem;
-  background: radial-gradient(ellipse 70% 50% at 50% 0%, rgba(61, 190, 128, 0.08), transparent 70%), var(--warm-white, #fafaf7);
+  background: var(--bg-section-alt);
   border-bottom: 1px solid var(--brand-border, #e2e8e4);
   position: relative;
   overflow: hidden;

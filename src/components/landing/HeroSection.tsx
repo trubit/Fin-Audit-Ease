@@ -25,33 +25,30 @@ export const HeroSection: React.FC = () => {
   return (
     <section className="landing-hero-section" aria-labelledby="hero-heading">
       <div className="landing-hero-container">
-        {/* Main Editorial Headline */}
-        <h1 id="hero-heading" className="landing-hero-title">
-          {t('landing.hero.heading')}
-        </h1>
-
-        {/* Supporting Copy */}
-        <p className="landing-hero-subtitle">
-          {t('landing.hero.subtitle')}
-        </p>
-
-        {/* Action Pathways */}
-        <div className="landing-hero-ctas">
-          <Link to="/signup" className="landing-hero-btn-primary" id="hero-primary-cta">
-            <span>{t('landing.hero.primaryCta')}</span>
-            <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-
-          <a
-            href="#how-it-works"
-            onClick={handleScrollToHowItWorks}
-            className="landing-hero-btn-secondary"
-            id="hero-secondary-cta"
-          >
-            <span>{t('landing.hero.secondaryCta')}</span>
-            <ChevronDown size={16} aria-hidden="true" />
-          </a>
+        <div className="landing-hero-copy">
+          <h1 id="hero-heading" className="landing-hero-title">
+            {t('landing.hero.heading')}
+          </h1>
+          <p className="landing-hero-subtitle">
+            {t('landing.hero.subtitle')}
+          </p>
+          <div className="landing-hero-ctas">
+            <Link to="/signup" className="landing-hero-btn-primary" id="hero-primary-cta">
+              <span>{t('landing.hero.primaryCta')}</span>
+              <ArrowRight size={18} aria-hidden="true" />
+            </Link>
+            <a
+              href="#how-it-works"
+              onClick={handleScrollToHowItWorks}
+              className="landing-hero-btn-secondary"
+              id="hero-secondary-cta"
+            >
+              <span>{t('landing.hero.secondaryCta')}</span>
+              <ChevronDown size={16} aria-hidden="true" />
+            </a>
+          </div>
         </div>
+
       </div>
     </section>
   )

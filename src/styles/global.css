@@ -2,7 +2,8 @@
 @import './reset.css';
 @import './typography.css';
 
-/* FinAuditEase Official Font: Poppins Enforced Globally */
+
+/* FinAuditEase Official Font: Manrope Enforced Globally */
 *, *::before, *::after {
   font-family: inherit;
 }
@@ -16,7 +17,7 @@ button,
 select,
 textarea,
 optgroup {
-  font-family: var(--font-body, "Poppins", sans-serif);
+  font-family: var(--font-body, "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
 }
 
 /* Smooth in-page scrolling with sticky header clearance */
@@ -322,10 +323,15 @@ section[id] {
 .card {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
+  border-radius: var(--radius-xl);
   padding: var(--spacing-6);
-  box-shadow: var(--shadow-xs);
-  transition: box-shadow var(--transition-base), border-color var(--transition-base);
+  box-shadow: 0 1px 2px rgba(18, 48, 31, 0.035), 0 4px 14px rgba(18, 48, 31, 0.025);
+  transition: box-shadow var(--transition-base), border-color var(--transition-base), transform var(--transition-base);
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+  box-shadow: 0 8px 22px rgba(18, 48, 31, 0.075);
 }
 
 /* Modal & Dialog Subtle Appearance */
@@ -345,15 +351,37 @@ section[id] {
 }
 
 /* Input Foundation */
+.form-control {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-1);
+  width: 100%;
+  min-width: 0;
+}
+
+.form-control-label {
+  color: var(--color-slate-800);
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.form-control-hint {
+  color: var(--text-muted);
+  font-size: var(--font-size-xs);
+  line-height: 1.45;
+}
+
 .input {
   width: 100%;
+  min-height: 2.75rem;
   padding: 0.625rem 0.875rem;
   font-family: var(--font-body);
   font-size: var(--font-size-sm);
   color: var(--brand-black, #111827);
   background-color: var(--bg-surface);
-  border: 1.5px solid var(--brand-border, #e2e8e4);
-  border-radius: 10px;
+  border: 1px solid var(--brand-border, #dce6df);
+  border-radius: var(--radius-md);
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
 
@@ -440,10 +468,13 @@ section[id] {
 }
 
 .table th {
-  background-color: var(--color-slate-50);
+  background-color: var(--bg-table-head);
   padding: var(--spacing-3) var(--spacing-4);
   font-weight: 600;
-  color: var(--text-muted);
+  color: var(--color-slate-700);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
   border-bottom: 1px solid var(--border-subtle);
   white-space: nowrap;
 }
@@ -468,7 +499,64 @@ section[id] {
 }
 
 .table tr:hover td {
-  background-color: var(--color-slate-50);
+  background-color: var(--bg-table-hover);
+}
+
+/* Shared enterprise polish across both independently routed applications. */
+.page-container {
+  max-width: 88rem;
+  padding-top: clamp(1.25rem, 2.6vw, 2rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.page-container-title,
+.page-header-title {
+  color: var(--text-main);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.page-container-subtitle,
+.page-header-subtitle {
+  color: var(--text-muted);
+  line-height: 1.55;
+}
+
+.btn {
+  border-radius: var(--radius-md);
+  font-weight: 600;
+}
+
+.btn-primary {
+  background-color: var(--brand-green-800);
+  border-color: var(--brand-green-800);
+  box-shadow: 0 1px 2px rgba(13, 56, 38, 0.12);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-green-900);
+  border-color: var(--brand-green-900);
+  box-shadow: 0 4px 12px rgba(13, 56, 38, 0.18);
+}
+
+.btn-secondary {
+  border-color: var(--border-strong);
+}
+
+.app-header,
+.admin-header {
+  box-shadow: 0 1px 0 rgba(18, 48, 31, 0.04);
+}
+
+@media (max-width: 640px) {
+  .page-container {
+    padding-inline: 1rem;
+  }
+
+  .page-container-title,
+  .page-header-title {
+    letter-spacing: -0.025em;
+  }
 }
 
 /* ==========================================================================
@@ -563,3 +651,175 @@ section[id] {
   }
 }
 
+/* Shared surfaces for the public site and both application shells. */
+:root {
+  --surface-border: #d7e3da;
+  --surface-shadow: 0 2px 10px rgba(18, 48, 31, 0.045);
+  --surface-shadow-hover: 0 8px 24px rgba(18, 48, 31, 0.085);
+}
+
+.app-layout-main,
+.admin-layout-main {
+  background: var(--bg-app);
+}
+
+.app-sidebar,
+.admin-sidebar,
+.app-header,
+.admin-header {
+  background-color: var(--bg-surface);
+}
+
+.app-layout-main :is(
+  .card,
+  .dashboard-metric-card,
+  .dashboard-operation-card,
+  .dashboard-engagement-card,
+  .audit-request-item-card,
+  .review-item-card,
+  .engagement-item-card,
+  .asset-card,
+  .weekly-metric-card,
+  .notification-card,
+  .profile-card,
+  .audit-engagement-select-card,
+  .audit-engagement-header-card,
+  .comm-workspace-card,
+  .audit-manager-metric-card,
+  .audit-manager-card,
+  .acc-manager-metric-card,
+  .acc-manager-card,
+  .audit-timeline-card,
+  .review-section-card,
+  .review-notes-card,
+  .rec-card,
+  .version-history-card,
+  .checklist-meta-card,
+  .checklist-table-card
+),
+.admin-layout-main :is(
+  .card,
+  .admin-kpi-card,
+  .admin-metric-card,
+  .admin-controls-card,
+  .admin-table-card
+) {
+  min-width: 0;
+  background-color: var(--bg-card);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--surface-shadow);
+}
+
+.app-layout-main :is(
+  .dashboard-metric-card,
+  .dashboard-operation-card,
+  .dashboard-engagement-card,
+  .audit-request-item-card,
+  .review-item-card,
+  .engagement-item-card,
+  .asset-card,
+  .weekly-metric-card,
+  .notification-card,
+  .audit-manager-metric-card,
+  .acc-manager-metric-card,
+  .rec-card
+),
+.admin-layout-main :is(.admin-kpi-card, .admin-metric-card) {
+  padding: clamp(1.125rem, 2vw, 1.5rem);
+}
+
+.app-layout-main :is(
+  .dashboard-metric-card,
+  .dashboard-operation-card,
+  .dashboard-engagement-card,
+  .audit-request-item-card,
+  .review-item-card,
+  .engagement-item-card,
+  .asset-card,
+  .weekly-metric-card,
+  .notification-card,
+  .audit-manager-metric-card,
+  .acc-manager-metric-card,
+  .rec-card
+):hover,
+.admin-layout-main :is(.admin-kpi-card, .admin-metric-card):hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--surface-shadow-hover);
+}
+
+.app-layout-main :is(.dashboard-section, .weekly-page-root, .dashboard-root),
+.admin-layout-main :is(.admin-page, .admin-dashboard) {
+  min-width: 0;
+}
+
+.app-layout-main :is(.dashboard-section-header, .audit-request-card-header, .review-card-header),
+.admin-layout-main :is(.admin-page-header, .admin-kpi-header) {
+  gap: 0.875rem;
+}
+
+.app-layout-main :is(.dashboard-metric-number, .dashboard-engagement-card-title, .audit-request-card-title, .review-card-title, .engagement-card-title),
+.admin-layout-main :is(.admin-kpi-value, .admin-metric-value) {
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-layout-main :is(.table-container, .asset-table-wrapper),
+.admin-layout-main :is(.admin-table-card, .admin-table-wrapper) {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.app-layout-main :is(.table th, .asset-table th),
+.admin-layout-main .admin-table th {
+  background: var(--bg-table-head);
+}
+
+.app-layout-main :is(.table tr:hover td, .asset-table tr:hover td),
+.admin-layout-main .admin-table tr:hover td {
+  background: var(--bg-table-hover);
+}
+
+.admin-modal-card,
+[role="dialog"] .card {
+  background-color: var(--bg-modal);
+  border-color: var(--surface-border);
+}
+
+.landing-story-section,
+.landing-roles-section,
+.landing-faq-section {
+  background-color: var(--bg-section);
+}
+
+.landing-solution-section,
+.landing-lang-section,
+.landing-final-cta-section {
+  background: var(--bg-section-alt);
+}
+
+.landing-cap-section,
+.landing-sec-section {
+  background: var(--bg-section-accent);
+}
+
+.landing-story-section :is(.card, [class*="-card"]),
+.landing-solution-section :is(.card, [class*="-card"]),
+.landing-cap-section :is(.card, [class*="-card"]),
+.landing-roles-section :is(.card, [class*="-card"]),
+.landing-sec-section :is(.card, [class*="-card"]),
+.landing-faq-section .faq-item {
+  min-width: 0;
+  border-radius: var(--radius-xl);
+}
+
+@media (max-width: 640px) {
+  .app-layout-main :is(.dashboard-metrics-grid, .dashboard-operations-grid, .dashboard-engagements-grid, .engagements-grid, .review-cards-grid, .audit-requests-cards-grid),
+  .admin-layout-main :is(.admin-kpi-grid, .admin-metrics-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .landing-hero-section {
+    padding-inline: 1rem;
+  }
+}

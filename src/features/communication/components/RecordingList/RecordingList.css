@@ -182,7 +182,7 @@
 .rec-checksum-val {
   color: var(--color-brand-700);
   word-break: break-all;
-  font-family: monospace;
+  font-family: Manrope;
 }
 
 .rec-retention-info {

@@ -295,7 +295,7 @@ export const AdminReportsPage: React.FC = () => {
                 <tbody>
                   {requestsReport.map((r) => (
                     <tr key={r.id}>
-                      <td style={{ fontFamily: 'monospace', fontWeight: 600 }}>{r.reference}</td>
+                      <td style={{ fontFamily: 'Manrope', fontWeight: 600 }}>{r.reference}</td>
                       <td style={{ fontWeight: 600 }}>{r.title}</td>
                       <td>{r.category}</td>
                       <td>

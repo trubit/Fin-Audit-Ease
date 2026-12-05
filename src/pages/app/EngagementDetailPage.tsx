@@ -623,7 +623,7 @@ export const EngagementDetailPage: React.FC = () => {
                       <td
                         style={{
                           padding: 'var(--spacing-3) var(--spacing-4)',
-                          fontFamily: 'monospace',
+                          fontFamily: 'Manrope',
                           fontWeight: 600,
                         }}
                       >
@@ -940,7 +940,7 @@ export const EngagementDetailPage: React.FC = () => {
                       readOnly
                       value={inviteSuccessToken}
                       className="form-input"
-                      style={{ fontFamily: 'monospace', fontSize: 'var(--font-size-xs)' }}
+                      style={{ fontFamily: 'Manrope', fontSize: 'var(--font-size-xs)' }}
                     />
                     <button
                       type="button"

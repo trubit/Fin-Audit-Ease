@@ -1,7 +1,6 @@
 .landing-trail-dark-section {
   padding: 6.5rem 1.5rem;
-  background-color: var(--charcoal, #1c1c1c);
-  background-image: radial-gradient(ellipse 70% 50% at 50% 100%, rgba(61, 190, 128, 0.16), transparent 70%);
+  background-color: var(--brand-green-950);
   color: #f8fafc;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -43,7 +42,7 @@
 }
 
 .trail-dark-title {
-  font-family: var(--font-display, "Poppins", sans-serif);
+  font-family: var(--font-display, "Manrope", sans-serif);
   font-size: clamp(2.4rem, 4.5vw, 3.6rem);
   font-weight: 400;
   color: #ffffff;

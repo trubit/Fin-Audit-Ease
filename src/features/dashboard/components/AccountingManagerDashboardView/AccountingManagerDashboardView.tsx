@@ -212,7 +212,7 @@ export const AccountingManagerDashboardView: React.FC<AccountingManagerDashboard
       <div className="acc-manager-card">
         <div className="acc-manager-card-header">
           <h2 className="acc-manager-card-title">
-            <ShieldCheck size={18} color="#2563eb" aria-hidden="true" />
+            <ShieldCheck size={18} color="var(--brand-green-700)" aria-hidden="true" />
             <span>{t('accManager.taxRadarTitle', 'Statutory Tax & Regulatory Compliance Radar')}</span>
           </h2>
           <span style={{ fontSize: '0.8125rem', color: '#64748b' }}>
@@ -227,7 +227,7 @@ export const AccountingManagerDashboardView: React.FC<AccountingManagerDashboard
               <span className="acc-manager-tax-meta">{tax.rule}</span>
               <div className="acc-manager-tax-status">
                 <CheckCircle2 size={13} color="#059669" aria-hidden="true" />
-                <span style={{ color: '#047857' }}>{t('accManager.statutoryDue', { date: formatDate(tax.statutoryDate), defaultValue: `Statutory Due: ${formatDate(tax.statutoryDate)}` })}</span>
+                <span style={{ color: 'var(--color-success-700)' }}>{t('accManager.statutoryDue', { date: formatDate(tax.statutoryDate), defaultValue: `Statutory Due: ${formatDate(tax.statutoryDate)}` })}</span>
               </div>
             </div>
           ))}
@@ -336,8 +336,8 @@ export const AccountingManagerDashboardView: React.FC<AccountingManagerDashboard
                   key={req.id}
                   style={{
                     padding: '0.75rem',
-                    background: '#f8fafc',
-                    border: '1px solid #e2e8f0',
+                    background: 'var(--bg-surface-subtle)',
+                    border: '1px solid var(--border-subtle)',
                     borderRadius: '8px',
                     display: 'flex',
                     justifyContent: 'space-between',
@@ -352,7 +352,7 @@ export const AccountingManagerDashboardView: React.FC<AccountingManagerDashboard
                     <div style={{ fontSize: '0.75rem', color: '#64748b', marginTop: 2 }}>
                       {req.referenceCode} | {t('auditRequests.dueDate', 'Due')}: {formatDate(req.dueDate)}
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: req.assigneeName ? '#047857' : '#b45309', marginTop: 2 }}>
+                    <div style={{ fontSize: '0.75rem', color: req.assigneeName ? 'var(--color-success-700)' : 'var(--color-warning-700)', marginTop: 2 }}>
                       <UserCheck size={12} style={{ display: 'inline', marginRight: 3 }} aria-hidden="true" />
                       {t('auditRequests.assignee', 'Assignee')}: {req.assigneeName || t('accManager.unassignedNeedsAssignment', 'Unassigned: Needs Assignment')}
                     </div>

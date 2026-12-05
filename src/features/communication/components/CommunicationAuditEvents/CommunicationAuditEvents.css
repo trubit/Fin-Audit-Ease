@@ -124,7 +124,7 @@
 }
 
 .comm-audit-hash {
-  font-family: monospace;
+  font-family: Manrope;
   color: var(--text-muted);
 }
 
@@ -187,5 +187,5 @@
 
 .comm-audit-contract-spec code {
   color: var(--color-brand-700);
-  font-family: monospace;
+  font-family: Manrope;
 }

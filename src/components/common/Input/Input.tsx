@@ -14,15 +14,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
     const helperId = inputId && helperText ? `${inputId}-helper` : undefined
 
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-1)', width: '100%' }}>
+      <div className="form-control">
         {label && (
           <label
             htmlFor={inputId}
-            style={{
-              fontSize: 'var(--font-size-xs)',
-              fontWeight: 500,
-              color: 'var(--color-slate-700)',
-            }}
+            className="form-control-label"
           >
             {label}
             {props.required && <span style={{ color: 'var(--color-danger-600)', marginLeft: '2px' }}>*</span>}
@@ -37,7 +33,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(
           {...props}
         />
         {helperText && !error && (
-          <span id={helperId} style={{ fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)' }}>
+          <span id={helperId} className="form-control-hint">
             {helperText}
           </span>
         )}

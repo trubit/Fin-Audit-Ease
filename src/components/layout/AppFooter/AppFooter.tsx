@@ -38,8 +38,6 @@ export const AppFooter: React.FC = () => {
                 src="/images/sabi-africa-logo.png"
                 alt="Sabi Africa Innovations Limited Logo"
                 className="app-footer-sabi-logo"
-                width="140"
-                height="52"
               />
               <div className="app-footer-brand-text">
                 <span className="app-footer-brand-title">FinAuditEase</span>
@@ -99,11 +97,6 @@ export const AppFooter: React.FC = () => {
                 >
                   {t('navigation.languages')}
                 </a>
-              </li>
-              <li>
-                <Link to="/documentation" className="app-footer-link">
-                  {t('navigation.documentation', 'Documentation')}
-                </Link>
               </li>
               <li>
                 <Link to="/terms-and-conditions" className="app-footer-link">

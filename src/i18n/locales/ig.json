@@ -1069,33 +1069,33 @@
       "eyebrow": "Usoro Ọrụ Nnyocha",
       "heading": "Mgbe ahụ nnyocha na-amalite.",
       "lead": "Ugbu a, kama ịmalite ọzọ site na mbido, onye ọ bụla maara ebe ọrụ ahụ dị.",
-      "subtitle": "Usoro nnyocha na-aga n'ihu n'ụzọ doro anya, na-ejikọta ntinye aka, arịrịọ, ọrụ e kenyere, akwụkwọ, nyocha, mkpebi, na mmecha n'otu agbụ na-adịghị agbaji.",
+      "subtitle": "Malite ọrụ nyocha, rịọ ndekọ kwesịrị ekwesị, kesaa akwụkwọ, ma nyochaa azịza n’otu ebe.",
       "step1Title": "Ntinye Aka",
-      "step1Desc": "Onye na-enyocha na-emepe nnyocha, na-akọwa oke ọrụ na oge ọ ga-ewe.",
+      "step1Desc": "Hazie ọrụ nyocha na ndị so na ya.",
       "step2Title": "Arịrịọ",
-      "step2Desc": "Onye nyocha na-eziga arịrịọ akwụkwọ nwere ụbọchị mmecha na ụdị ya doro anya.",
+      "step2Desc": "Zigara ndị otu ndekọ ego arịrịọ nwere ụbọchị ngwụcha.",
       "step3Title": "Ọrụ E Kenyere",
       "step3Desc": "A na-ekenye arịrịọ ndị ahụ kpọmkwem nye ndị otu ndekọ ego na-ahụ maka ya.",
       "step4Title": "Akwụkwọ",
-      "step4Desc": "Ndị otu ndekọ ego na-ebugote akwụkwọ akaebe kpọmkwem n'arịrịọ ahụ.",
+      "step4Desc": "Jikọta akwụkwọ ọ bụla na arịrịọ ọ na-aza.",
       "step5Title": "Nyocha",
       "step5Desc": "Onye nyocha na-enyocha akaebe n'ime oghere nyocha pụrụ iche.",
       "step6Title": "Mkpebi",
-      "step6Desc": "Onye nyocha na-akwado akaebe ma ọ bụ jụ ya site n'inye ezi ihe kpatara ya n'akwụkwọ.",
+      "step6Desc": "Nyochaa ihe e zigara ma dekọọ mkpebi ma ọ bụ ihe kpatara mmezi.",
       "step7Title": "Mmecha",
       "step7Desc": "Nnyocha ahụ eruo mmecha ma debe akụkọ nnyocha na-enweghị mgbanwe ruo mgbe ebighị ebi.",
       "actorAuditor": "Onye Nyocha",
       "actorAccounting": "Onye Otu Ndekọ Ego",
       "actorBoth": "Onye Nyocha & Otu Ndekọ Ego",
       "actorAll": "Ndị Niile Metụtara",
-      "step1Output": "Usoro na Oke Ọrụ Ntinye Aka E Guzobere",
-      "step2Output": "Arịrịọ Ahaziri Ahazi nwere Ihe Mbụ & Oge Ngwụcha",
+      "step1Output": "Ahaziri ọrụ nyocha",
+      "step2Output": "Ezigaala arịrịọ",
       "step3Output": "Ọrụ Onye Otu Ndekọ Ego Akpọrọ Aha",
-      "step4Output": "Faịlụ Ihe Akaebe E Bulitere Maka Arịrịọ Akpọrọ Aha",
+      "step4Output": "Ekekọrịtala akwụkwọ",
       "step5Output": "Ihe Akaebe Enyochara n'Ebe Nyocha Pụrụ Iche",
-      "step6Output": "Ihe Akaebe Kwadoro ma ọ bụ Ịjụ nwere Ihe Kpatara Ya Pụtara Ìhè",
+      "step6Output": "Edekọọla mkpebi",
       "step7Output": "Ntinye Aka Emechara & Akụkọ Nyocha Na-adịgide Adịgide",
-      "stageMilestone": "Ihe Dị Mkpa na Nsonaazụ:",
+      "stageMilestone": "N’usoro a:",
       "stagePrefix": "Ọkwa",
       "stageBadge": "Ọkwa {{num}}",
       "trackAriaLabel": "Ọkwa Usoro Ọrụ Nnyocha",
@@ -1103,8 +1103,8 @@
     },
     "capabilities": {
       "eyebrow": "Njirimara Ikpo Okwu",
-      "heading": "E wuru ya maka ọkwa ọ bụla nke njem ahụ.",
-      "subtitle": "FinAuditEase na-achịkọta akụkụ niile nke usoro nnyocha n'ime mpaghara ise ejikọtara ọnụ, na-ewepụ akwụkwọ gbasasịrị agbasa na ozi email na-enweghị ngwụcha.",
+      "heading": "Site na nkwadebe ruo mkpebi doro anya.",
+      "subtitle": "Jikọta ọrụ kwa oge, akwụkwọ na nyocha.",
       "prepareTitle": "Kwadebe",
       "prepareSubtitle": "Nkwadebe Na-aga N'ihu",
       "prepareItem1": "Ndepụta nlele mmechi ngwụcha ọnwa",
@@ -1115,8 +1115,8 @@
       "organizeItem1": "Ọrụ nnyocha a kapịrị ọnụ",
       "organizeItem2": "Ịkanye mkpa na ngalaba n'arịrịọ gasị",
       "organizeItem3": "Oge ngwụcha na ndị otu ndekọ ego a họpụtara",
-      "respondTitle": "Zaghachi",
-      "respondSubtitle": "Ibugote Akwụkwọ",
+      "respondTitle": "Akwụkwọ",
+      "respondSubtitle": "Na arịrịọ ọ bụla",
       "respondItem1": "Ibugote akwụkwọ jikọrọ n'arịrịọ (ruo 25MB)",
       "respondItem2": "Nkọwa na-eso akwụkwọ e bugoro",
       "respondItem3": "Ibugoteghachi akwụkwọ mgbe a gbanwechara ya",
@@ -1130,14 +1130,14 @@
       "rememberItem1": "Ọkwa dị mkpa na ịdọ aka ná ntị oge ngwụcha",
       "rememberItem2": "Ndekọ ihe ndị mere n'oge nnyocha na-agbanweghị agbanwe",
       "rememberItem3": "Nchekwa nnyocha afọ dị iche iche na-adịgide adịgide",
-      "prepareTag": "Njikere Na-aga n'Ihu",
-      "prepareSummary": "Wepụ ọsọ ngwụcha afọ site n'idebe mmechi ọnwa ahaziri ahazi na ndepụta nyocha tupu oge eruo ọnwa 6 n'ihu.",
+      "prepareTag": "Nkwadebe",
+      "prepareSummary": "Soro ọrụ mmechi ọnwa na nkwadebe nyocha site na ndepụta ọrụ.",
       "organizeTag": "Ihe Doro Anya na Ntinye Aka",
       "organizeSummary": "Dozie ntinye aka nyocha n'otu ebe, kenye arịrịọ ozugbo nye ndị otu ndekọ ego a kapịrị ọnụ, ma soro oge ngwụcha siri ike.",
-      "respondTag": "Nfegharị Akwụkwọ Ozugbo",
-      "respondSummary": "Bulite ihe akaebe (ruo 25MB) jikọtara ya na arịrịọ nyocha ọ bụla nwere nkọwa doro anya na usoro nnyefe dị ọcha.",
-      "reviewTag": "Mkpebi Pụtara Ìhè",
-      "reviewSummary": "Ndị nyocha na-enyocha faịlụ ndị ezigara, dekọọ mkpebi nkwado, ma nye ihe kpatara ya ede ederede mgbe achọrọ ndegharị.",
+      "respondTag": "Nlekọta akwụkwọ",
+      "respondSummary": "Jikọta akwụkwọ nkwado na arịrịọ nyocha kwesịrị ekwesị ka azịza dị n’otu ebe.",
+      "reviewTag": "Nnyocha",
+      "reviewSummary": "Nyochaa akwụkwọ e zigara ma dekọọ nkwado ma ọ bụ ihe kpatara mmezi.",
       "rememberTag": "Usoro Nyocha & Mkpu",
       "rememberSummary": "Debe akụkọ ihe mere eme nyocha zuru ezu ka ọ dịrị mgbe niile. Nkwado, ịjụ, oge, na ọkwa anaghị agbanwe agbanwe."
     },
@@ -1229,7 +1229,7 @@
     "document": {
       "eyebrow": "Usoro Akwụkwọ Akaebe",
       "heading": "Akwụkwọ na-eso arịrịọ na-aga, ọ bụghị n'ime ọgbaaghara email.",
-      "subtitle": "Ndị otu ndekọ ego nwere ike itinye akwụkwọ a rịọrọ ozugbo n'akụkụ arịrịọ ọ bụla.",
+      "subtitle": "Jikọta faịlụ nkwado na arịrịọ nyocha ha na-aza ka azịza dị n’usoro.",
       "step1": "Arịrịọ Nnyocha",
       "step2": "Tinye Akwụkwọ",
       "step3": "Tinye Nkwupụta",
@@ -1239,7 +1239,7 @@
       "formatExcel": "Akwụkwọ Excel",
       "formatWord": "Akwụkwọ Word",
       "formatImages": "Foto na Nnyocha Ihu",
-      "vaultNote": "Nlele nha faịlụ ruo 25MB maka akwụkwọ ọ bụla"
+      "vaultNote": "Enwere ike itinye faịlụ akwadoro na arịrịọ."
     },
     "review": {
       "eyebrow": "Nyocha na Mkpebi",
@@ -1305,11 +1305,11 @@
     "security": {
       "eyebrow": "Nchekwa na Ntụkwasị Obi",
       "heading": "Nchekwa e wuru na nghọta, nzuzo, na njikwa.",
-      "subtitle": "Usoro nchekwa dị elu e wuru kpọmkwem dịka usoro ngwaahịa FinAuditEase siri dị.",
+      "subtitle": "A na-achịkwa ohere dịka ọrụ onye, yana nkwenye na ndekọ omume dị mkpa.",
       "item1Title": "Nkwenye Nchekwa Nzọụkwụ Abụọ",
-      "item1Desc": "Nkwenye nzọụkwụ nke abụọ a na-apụghị ịfefe maka ndị nyocha na ndị otu ndekọ ego niile.",
+      "item1Desc": "Nkwenye nke abụọ na-akwado ịbanye na akaụntụ.",
       "item2Title": "Nchịkwa Ntinye na Nkwekọrịta",
-      "item2Desc": "Usoro ikike siri ike na-ahụ na ndị otu na-abanye naanị na nkwekọrịta e kenyere ha.",
+      "item2Desc": "Ndị otu na-ahụ ọrụ nyocha e kenyere ha.",
       "item3Title": "Mmachibido Ịbanye n'Akwụkwọ",
       "item3Desc": "A na-echebe akwụkwọ akaebe niile dịka oke nkwekọrịta nke ọ bụla si dị.",
       "item4Title": "Nchekwa Akwụkwọ E Mechiri Emechi",
@@ -1317,18 +1317,18 @@
       "item5Title": "Izipu Ozi na Nchebe",
       "item5Desc": "Ụzọ nzikọrịta ozi e chebere nke ọma na-egbochi ozi ime ụlọ ọrụ ịpụta n'èzí.",
       "item6Title": "Ndekọ Nnyocha Na-adịgide Adịgide",
-      "item6Desc": "Ndekọ omume na mkpebi nyocha a na-echekwa maka nlele n'ọdịnihu."
+      "item6Desc": "A na-edekọ omume na mkpebi nyocha maka ntụaka n’ọdịnihu."
     },
     "roles": {
       "eyebrow": "Nkọwapụta Ọrụ",
       "heading": "Ọrụ doro anya maka onye ọ bụla na-ekere òkè.",
-      "subtitle": "FinAuditEase na-ekewa ọrụ nke ọma n'etiti ndị nyocha na ndị otu ndekọ ego.",
+      "subtitle": "Otu ebe ọrụ maka ndị nyocha, ndị otu ndekọ ego na ndị na-elekọta ọrụ.",
       "auditorTitle": "Onye Nyocha Ego",
-      "auditorDesc": "Na-emepụta nkwekọrịta, na-arịọ akwụkwọ, na-enyocha ihe e tinyere, ma na-elekọta usoro nnyocha.",
+      "auditorDesc": "Na-elekọta ọrụ nyocha, arịrịọ na mkpebi nyocha.",
       "accountingTitle": "Ndị Otu Ndekọ Ego",
-      "accountingDesc": "Na-akwadebe ndekọ n'afọ dum, na-azaghachi arịrịọ, na-etinye akwụkwọ, ma na-esochi ndepụta.",
+      "accountingDesc": "Na-akwadebe ndekọ ma na-aza arịrịọ site na akwụkwọ achọrọ.",
       "oversightTitle": "Ndị Nlekọta Ọrụ Ụlọ Ọrụ",
-      "oversightDesc": "Na-enyocha ọganihu nkwekọrịta, na-esochi oge nyocha, ma na-ahụ na emezuru iwu niile.",
+      "oversightDesc": "Na-eso ọganihu na ọrụ fọdụrụ n’ọrụ nyocha.",
       "auditorCap1": "Mepụta ma jikwaa ntinye aka nyocha",
       "auditorCap2": "Zipu arịrịọ akwụkwọ ahaziri ahazi",
       "auditorCap3": "Nyochaa ihe akaebe ma dekọọ mkpebi doro anya",
@@ -1413,6 +1413,33 @@
       "availableForBenchmarking": "Ọ dị maka ntụnyere nyocha nke afọ na-abịa",
       "tamperEvident": "Usoro Oge Na-enweghị Mgbanwe Nzuzo",
       "timestampsAccountability": "Oge zuru ezu na ikike onye ọrụ doro anya"
+    },
+    "faq": {
+      "eyebrow": "Ajụjụ Ndị A Na-ajụkarị",
+      "title": "Azịza Dị Mfe Maka Ndị Nyocha na Ndị Ndekọ Ego",
+      "subtitle": "Ihe niile ịchọrọ ịma gbasara ịbanye n'usoro, nkwadebe nyocha iwu, na nchekwa.",
+      "items": {
+        "q1": {
+          "question": "Ònye ka e wuru FinAuditEase maka ya?",
+          "answer": "E wuru FinAuditEase maka ụlọ ọrụ nyocha ego (gụnyere ndị ọkachamara ICAN na ANAN), ndị isi nlekọta nyocha, na ndị otu ndekọ ego ụlọ ọrụ chọrọ otu ebe ọrụ ahaziri ahazi."
+        },
+        "q2": {
+          "question": "Kedu ka usoro nkwadebe tupu nyocha ọnwa 6 na mmechi ọnwa si arụ ọrụ?",
+          "answer": "Ndị otu ndekọ ego na-emecha nchịkwa kwa izu na ndepụta mmechi ọnwa n'afọ niile ma tinye ihe akaebe tupu oge iwu eruo ka arịrịọ PBC wee dị njikere n'oge."
+        },
+        "q3": {
+          "question": "Ndị nyocha na ndị ndekọ ego nwere ike ịrụkọ ọrụ n'agwakọtaghị ikike ha?",
+          "answer": "Ee. Nchịkwa ikike dabere na ọrụ na-ekewa ikike Onye Nyocha, Onye Isi Nlekọta Nyocha, Onye Isi Ndekọ Ego, na Ndị Otu Ndekọ Ego nke ọma."
+        },
+        "q4": {
+          "question": "Kedu asụsụ Naịjirịa FinAuditEase na-akwado?",
+          "answer": "Ikpo okwu niile na-akwado Bekee, Yoruba, Igbo, Hausa, na Nigerian Pidgin na mgbanwe asụsụ ozugbo."
+        },
+        "q5": {
+          "question": "Kedu ka e si eso akwụkwọ e bulitere na omume nyocha?",
+          "answer": "A na-edekọ mbulite ọ bụla, mmelite ụdị, nnabata, ajụjụ, na nkwurịta okwu n'akụkọ nyocha usoro oge nwere nkwenye nchekwa."
+        }
+      }
     }
   },
   "devAuth": {

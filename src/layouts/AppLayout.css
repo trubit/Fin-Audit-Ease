@@ -1,0 +1,16 @@
+.app-layout-shell,
+.app-layout-body,
+.app-layout-main,
+.app-layout-content {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.app-layout-main {
+  background: var(--bg-app);
+}
+
+.app-layout-content {
+  width: 100%;
+  min-height: 100%;
+}

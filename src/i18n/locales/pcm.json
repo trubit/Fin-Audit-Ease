@@ -1069,33 +1069,33 @@
       "eyebrow": "Clear Process",
       "heading": "Na den di audit begin.",
       "lead": "And now, instead make una start from scratch again, everybody know where di work dey.",
-      "subtitle": "Di audit workflow dey move clear clear, e connect engagement, request, assignment, document, review, decision, and finish inside one chain wey no dey break.",
+      "subtitle": "Start audit work, ask for the correct records, share documents, and check the reply for one place.",
       "step1Title": "Create Audit Work",
-      "step1Desc": "Auditor go open di audit engagement, set di scope and di timeline.",
+      "step1Desc": "Set up the audit work and the people wey go join.",
       "step2Title": "Connect Accounting Team",
-      "step2Desc": "Auditor go send well-arranged document request with clear deadline and category.",
+      "step2Desc": "Send requests to accounting team with deadline.",
       "step3Title": "Send Audit Requests",
       "step3Desc": "Dem go assign each request straight to di accounting team member wey dey in charge.",
       "step4Title": "Submit Workpapers",
-      "step4Desc": "Accounting team member go upload di evidence document directly put under dat specific request.",
+      "step4Desc": "Put each document with the request wey e answer.",
       "step5Title": "Auditor Verification",
       "step5Desc": "Auditor go check di evidence inside dedicated review workspace.",
       "step6Title": "Permanent Archive",
-      "step6Desc": "Auditor go approve di evidence or reject am with clear reason wey dem write down.",
+      "step6Desc": "Check wetin dem submit and record decision or why dem need change am.",
       "step7Title": "Complete & Export",
       "step7Desc": "Di engagement don finish and everything lock inside permanent audit history forever.",
       "actorAuditor": "Auditor",
       "actorAccounting": "Accounting Team Member",
       "actorBoth": "Auditor & Accounting Team",
       "actorAll": "All Stakeholders",
-      "step1Output": "Engagement Scope & Terms Don Set",
-      "step2Output": "Structured Requests with Priority & Due Dates",
+      "step1Output": "Audit work don set",
+      "step2Output": "Requests don go",
       "step3Output": "Designated Accounting Team Member Responsibility",
-      "step4Output": "Evidentiary Files Uploaded Against Specific Request",
+      "step4Output": "Documents don share",
       "step5Output": "Evidence Inspected inside Review Workspace",
-      "step6Output": "Approved Evidence or Rejection with Clear Reason",
+      "step6Output": "Decision don record",
       "step7Output": "Finalized Engagement & Permanent Audit History",
-      "stageMilestone": "Stage Milestone & Output:",
+      "stageMilestone": "For this step:",
       "stagePrefix": "Stage",
       "stageBadge": "Stage {{num}}",
       "trackAriaLabel": "Connected Audit Workflow Stages",
@@ -1103,8 +1103,8 @@
     },
     "capabilities": {
       "eyebrow": "Wetin The Platform Fit Do",
-      "heading": "Built for every stage of your audit journey.",
-      "subtitle": "FinAuditEase pack every part of audit work join body into five solid areas, replacing scattered paper and endless email threads.",
+      "heading": "From preparation reach clear decision.",
+      "subtitle": "Keep regular work, documents and review together.",
       "prepareTitle": "Prepare All Year Round",
       "prepareSubtitle": "Steady Readiness",
       "prepareItem1": "Month-End closing checklist",
@@ -1115,8 +1115,8 @@
       "organizeItem1": "Dedicated audit engagements",
       "organizeItem2": "Request priority and category tagging",
       "organizeItem3": "Deadlines and assigned accounting team members",
-      "respondTitle": "Answer Audit Request Dem",
-      "respondSubtitle": "Send documènt schedule with quick verification.",
+      "respondTitle": "Documents",
+      "respondSubtitle": "With every request",
       "respondItem1": "Upload documents straight to the request (up to 25MB)",
       "respondItem2": "Add explanatory submission comments",
       "respondItem3": "Clean re-submission after correction",
@@ -1130,14 +1130,14 @@
       "rememberItem1": "Important status alerts and deadline reminders",
       "rememberItem2": "Permanent audit event trail wey no dey change",
       "rememberItem3": "Full multi-year engagement history",
-      "prepareTag": "Always Ready",
-      "prepareSummary": "Clear year-end rushing by maintaining structured monthly close and verified pre-audit checklist 6 months ahead.",
+      "prepareTag": "Preparation",
+      "prepareSummary": "Follow month-end and pre-audit work with checklists.",
       "organizeTag": "Clear Engagement Structure",
       "organizeSummary": "Keep all audit engagements in one place, assign requests direct to specific accountants, and track deadlines strictly.",
-      "respondTag": "Direct Document Flow",
-      "respondSummary": "Upload evidence (reach 25MB) directly linked to each audit request with helpful comments and smooth re-submission.",
-      "reviewTag": "Clear Decisions Weey Dey Open",
-      "reviewSummary": "Auditors go inspect submitted files, record approval, and give clear written reasons if document need revision.",
+      "respondTag": "Document management",
+      "respondSummary": "Attach supporting documents to the correct audit request so the reply dey together.",
+      "reviewTag": "Review",
+      "reviewSummary": "Check documents wey dem submit and record approval or clear reason to correct am.",
       "rememberTag": "Audit Trail & Alert System",
       "rememberSummary": "Keep the full audit history forever. Approvals, rejections, timestamps, and alerts no fit ever change."
     },
@@ -1229,7 +1229,7 @@
     "document": {
       "eyebrow": "Documènt Workflow",
       "heading": "Documènts dey move with the request, no be inside email maze.",
-      "subtitle": "Accounting team members fit upload the requested documènts directly against each specific request without confusion.",
+      "subtitle": "Attach supporting files to the audit request wey dem answer so the reply go stay organised.",
       "step1": "Audit Request",
       "step2": "Upload Documènts",
       "step3": "Add Optional Comment",
@@ -1239,7 +1239,7 @@
       "formatExcel": "Excel Spreadsheets",
       "formatWord": "Word Documènts",
       "formatImages": "Scans and Photos",
-      "vaultNote": "Instant browser-side validation up to 25MB per documènt"
+      "vaultNote": "You fit add supported files to request."
     },
     "review": {
       "eyebrow": "Review and Decision",
@@ -1305,11 +1305,11 @@
     "security": {
       "eyebrow": "Security and Trust",
       "heading": "Security built on top clarity, privacy, and control.",
-      "subtitle": "Solid architectural security controls built directly from the product foundation.",
+      "subtitle": "Access dey follow person role, with verification and record of important actions.",
       "item1Title": "Separate Company Data",
-      "item1Desc": "Compulsory second verification step to protect all auditor and accounting team access.",
+      "item1Desc": "Second verification step dey support account access.",
       "item2Title": "Documènt Wey No Dey Change",
-      "item2Desc": "Strict permission boundaries make sure members only see engagements wey dem assign to dem.",
+      "item2Desc": "Members dey see audit work wey dem assign give them.",
       "item3Title": "Documènt Access Restrictions",
       "item3Desc": "Audit workpapers and schedules dey strictly protected within each engagement boundary.",
       "item4Title": "Encrypted Documènt Handling",
@@ -1317,18 +1317,18 @@
       "item5Title": "Strict Role Permissions",
       "item5Desc": "Protected HTTPS connection and sanitized API error gates wey no dey leak backend secrets.",
       "item6Title": "Encrypted File Vault",
-      "item6Desc": "Recorded actions and review decisions saved permanently for future inspection."
+      "item6Desc": "Actions and review decisions dey recorded for later check."
     },
     "roles": {
       "eyebrow": "Workspace For Every Person",
       "heading": "Clear roles for everybody wey dey participate.",
-      "subtitle": "FinAuditEase separate responsibilities cleanly between outside auditors and company accounting teams.",
+      "subtitle": "One workspace for auditors, accounting teams and people wey dey oversee the work.",
       "auditorTitle": "Audit Firms",
-      "auditorDesc": "Create engagements, request documènts, review submissions, and manage the full audit workflow.",
+      "auditorDesc": "Dey manage audit work, requests and review decisions.",
       "accountingTitle": "Client Accounting Team Dem",
-      "accountingDesc": "Prepare records round the year, respond to audit requests, upload schedules, and track checklists.",
+      "accountingDesc": "Dey prepare records and reply with documents wey dem ask for.",
       "oversightTitle": "Executive & Committee Dem",
-      "oversightDesc": "Watch engagement progress across teams, review escalations, and ensure statutory compliance.",
+      "oversightDesc": "Dey follow progress and work wey remain for audit jobs.",
       "auditorCap1": "Create and manage audit engagements",
       "auditorCap2": "Send proper document requests",
       "auditorCap3": "Check evidence and record clean decisions",
@@ -1413,6 +1413,33 @@
       "availableForBenchmarking": "Available for next year audit benchmark",
       "tamperEvident": "Tamper-Evident Chronology",
       "timestampsAccountability": "Complete timestamp and user accountability"
+    },
+    "faq": {
+      "eyebrow": "Questions Wey People Dey Ask",
+      "title": "Clear Answers for Audit & Accounting Teams",
+      "subtitle": "Everything wey you need know about onboarding, statutory audit readiness, and security.",
+      "items": {
+        "q1": {
+          "question": "Who dem build FinAuditEase for?",
+          "answer": "Dem build FinAuditEase for practicing audit firms (like ICAN and ANAN professionals), audit managers, and company accounting teams wey need one organized workspace for statutory audit preparation."
+        },
+        "q2": {
+          "question": "How the 6-month Pre-Audit and Month-End workflow dey work?",
+          "answer": "Accounting teams dey finish weekly controls and month-end checklists throughout the year and attach evidence before statutory deadline so year-end PBC requests go ready early."
+        },
+        "q3": {
+          "question": "Auditors and company accounting teams fit work together without mixing permissions?",
+          "answer": "Yes. Role-based access control dey separate Auditor, Audit Manager, Accounting Manager, and Accounting Team permissions clearly."
+        },
+        "q4": {
+          "question": "Which Nigerian languages FinAuditEase dey support?",
+          "answer": "The whole platform dey support English, Yoruba, Igbo, Hausa, and Nigerian Pidgin with instant language switching wey dey save your choice."
+        },
+        "q5": {
+          "question": "How una dey track uploaded documents and audit actions?",
+          "answer": "Every upload, version update, approval, rejection, and chat message dey enter permanent chronological audit trail with checksum verification."
+        }
+      }
     }
   },
   "devAuth": {

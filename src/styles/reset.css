@@ -17,7 +17,7 @@ html {
   overflow-x: hidden;
   width: 100%;
   max-width: 100%;
-  font-family: "Poppins", sans-serif;
+  font-family: "Manrope", sans-serif;
 }
 
 body {
@@ -25,7 +25,7 @@ body {
   min-height: 100dvh;
   font-size: var(--font-size-base, 1.0625rem);
   line-height: 1.65;
-  font-family: var(--font-family-sans, "Poppins", sans-serif);
+  font-family: var(--font-family-sans, "Manrope", sans-serif);
   font-weight: 400;
   background-color: var(--bg-app);
   color: var(--text-main);

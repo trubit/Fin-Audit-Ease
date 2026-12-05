@@ -7,10 +7,11 @@ import { isDevAuthEnabled } from '@/features/dev-auth/utils/isDevAuthEnabled'
 import { DevMockBanner } from '@/mocks/components/DevMockBanner'
 import { isMockDataEnabled } from '@/mocks/mock-config'
 import { ErrorBoundary } from '@/components/feedback/ErrorBoundary/ErrorBoundary'
+import './AppLayout.css'
 
 export const AppLayout: React.FC = () => {
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
+    <div className="app-layout-shell" style={{ minHeight: '100vh', display: 'flex', flexDirection: 'column' }}>
       <AppHeader isAppView={true} />
       {isMockDataEnabled() && (
         <ErrorBoundary fallback={null}>
@@ -22,10 +23,11 @@ export const AppLayout: React.FC = () => {
           <DevRoleSwitcher />
         </ErrorBoundary>
       )}
-      <div style={{ display: 'flex', flex: 1, minHeight: 'calc(100vh - 4rem)' }}>
+      <div className="app-layout-body" style={{ display: 'flex', flex: 1, minHeight: 'calc(100vh - 4rem)' }}>
         <AppSidebar />
         <main
           id="main-content"
+          className="app-layout-main"
           style={{
             flex: 1,
             minWidth: 0,
@@ -35,7 +37,7 @@ export const AppLayout: React.FC = () => {
             flexDirection: 'column',
           }}
         >
-          <div style={{ flex: 1 }}>
+          <div className="app-layout-content" style={{ flex: 1 }}>
             <Outlet />
           </div>
         </main>

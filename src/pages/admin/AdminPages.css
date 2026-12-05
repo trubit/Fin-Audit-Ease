@@ -1,6 +1,6 @@
 /**
  * FinAuditEase Admin Platform Pages Shared Stylesheet
- * Official Typography Enforcement: Poppins ("Poppins", sans-serif)
+ * Official Typography Enforcement: Manrope ("Manrope", sans-serif)
  * Brand colors: Sabi Africa Emerald (#1a6b4a, #2d9b68, #e8f5ee), Charcoal (#1c1c1c), Slate (#4a4a4a)
  */
 
@@ -24,7 +24,7 @@
 .admin-select,
 .admin-filter-select,
 .admin-modal-card {
-  font-family: var(--font-body, "Poppins", sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
 }
 
 .admin-layout-shell h1,
@@ -36,7 +36,7 @@
 .admin-modal-title,
 .admin-metric-value,
 .admin-kpi-value {
-  font-family: var(--font-display, "Poppins", sans-serif);
+  font-family: var(--font-display, "Manrope", sans-serif);
 }
 
 .admin-page-header {
@@ -624,7 +624,7 @@
   font-weight: 500;
   color: var(--brand-charcoal, #1c1c1c);
   cursor: pointer;
-  font-family: var(--font-body, "Poppins", sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
 }
 
 .admin-select:focus {
@@ -677,6 +677,56 @@
   font-size: 12.5px;
   font-weight: 600;
   color: #334155;
-  font-family: var(--font-body, "Poppins", sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
+}
+
+/* Admin uses the same content rhythm and surface language as the main app. */
+.admin-page-header {
+  border-bottom: 1px solid var(--border-subtle);
+  padding-bottom: var(--spacing-4);
+}
+
+.admin-page-title,
+.admin-title {
+  color: var(--text-main);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+}
+
+.admin-page-description,
+.admin-subtitle {
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.admin-kpi-card,
+.admin-metric-card,
+.admin-table-card,
+.admin-modal-card {
+  border-color: var(--border-subtle);
+  border-radius: var(--radius-xl);
+  box-shadow: 0 1px 3px rgba(18, 48, 31, 0.045);
+}
+
+.admin-kpi-card:hover,
+.admin-metric-card:hover {
+  border-color: #c5d8cb;
+  box-shadow: 0 8px 22px rgba(18, 48, 31, 0.07);
+  transform: translateY(-1px);
+}
+
+.admin-table th {
+  background: #f5f8f5;
+  color: var(--color-slate-700);
+  font-size: var(--font-size-xs);
+  letter-spacing: 0.035em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 640px) {
+  .admin-page-header {
+    padding-bottom: var(--spacing-3);
+    margin-bottom: var(--spacing-4);
+  }
 }
 

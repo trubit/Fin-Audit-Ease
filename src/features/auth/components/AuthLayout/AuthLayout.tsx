@@ -1,6 +1,4 @@
 import React, { useEffect, type ReactNode } from 'react'
-import { Link } from 'react-router-dom'
-import { useTranslation } from 'react-i18next'
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher/LanguageSwitcher'
 import { BrandHierarchyLockup } from '@/components/common/BrandHierarchyLockup/BrandHierarchyLockup'
 import './AuthLayout.css'
@@ -20,8 +18,6 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
   footerLinks,
   maxWidth = 'sm',
 }) => {
-  const { t } = useTranslation()
-
   useEffect(() => {
     if (title) {
       document.title = `${title} | FinAuditEase`
@@ -30,33 +26,11 @@ export const AuthLayout: React.FC<AuthLayoutProps> = ({
 
   return (
     <div className="auth-page-wrapper">
-      {/* Top Navigation Bar: Official Brand Lockup & Clean Language Switcher */}
+      {/* Minimal Authentication Navbar: Language Switcher Only (No Logos, No Extra Links) */}
       <header className="auth-page-header" role="banner">
         <div className="auth-header-container">
-          {/* Left Brand Lockup */}
-          <Link
-            to="/"
-            className="auth-header-brand"
-            aria-label="FinAuditEase | Powered by Sabi Africa Innovations Limited"
-          >
-            <img
-              src="/images/sabi-africa-logo.png"
-              alt="Sabi Africa Innovations Limited Logo"
-              className="auth-header-sabi-logo"
-              width="44"
-              height="44"
-            />
-            <div className="auth-header-brand-text">
-              <span className="auth-header-title">FinAuditEase</span>
-              <span className="auth-header-subtitle">{t('common.poweredBySabi', 'Powered by Sabi Africa Innovations Limited')}</span>
-            </div>
-          </Link>
-
-          {/* Right: Language Selector */}
-          <div className="auth-header-nav-actions">
-            <div className="auth-header-lang-wrapper">
-              <LanguageSwitcher variant="header" />
-            </div>
+          <div className="auth-header-lang-wrapper">
+            <LanguageSwitcher variant="header" />
           </div>
         </div>
       </header>

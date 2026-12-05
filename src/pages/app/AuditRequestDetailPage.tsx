@@ -515,7 +515,7 @@ export const AuditRequestDetailPage: React.FC = () => {
               <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)', flexWrap: 'wrap' }}>
                 <span
                   style={{
-                    fontFamily: 'monospace',
+                    fontFamily: 'Manrope',
                     fontWeight: 700,
                     fontSize: 'var(--font-size-base)',
                     color: 'var(--color-primary-700)',

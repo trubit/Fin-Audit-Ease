@@ -1,4 +1,5 @@
 import React, { type HTMLAttributes, type ReactNode } from 'react'
+import './Card.css'
 
 export interface CardProps extends HTMLAttributes<HTMLDivElement> {
   readonly title?: string
@@ -17,19 +18,19 @@ export const Card: React.FC<CardProps> = ({
   ...props
 }) => {
   return (
-    <div className={`card ${className}`} {...props}>
+    <div className={`card common-card ${className}`} {...props}>
       {(title || subtitle || headerAction) && (
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 'var(--spacing-4)' }}>
-          <div>
-            {title && <h3 style={{ fontSize: 'var(--font-size-base)', fontWeight: 600, color: 'var(--color-slate-900)' }}>{title}</h3>}
-            {subtitle && <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)', marginTop: '2px' }}>{subtitle}</p>}
+        <div className="common-card-header">
+          <div className="common-card-heading">
+            {title && <h3 className="common-card-title">{title}</h3>}
+            {subtitle && <p className="common-card-subtitle">{subtitle}</p>}
           </div>
-          {headerAction && <div>{headerAction}</div>}
+          {headerAction && <div className="common-card-action">{headerAction}</div>}
         </div>
       )}
-      <div>{children}</div>
+      <div className="common-card-body">{children}</div>
       {footer && (
-        <div style={{ borderTop: '1px solid var(--border-subtle)', marginTop: 'var(--spacing-4)', paddingTop: 'var(--spacing-3)' }}>
+        <div className="common-card-footer">
           {footer}
         </div>
       )}

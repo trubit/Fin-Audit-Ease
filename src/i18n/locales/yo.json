@@ -1069,33 +1069,33 @@
       "eyebrow": "Ètò Iṣẹ́ Àyẹ̀wò",
       "heading": "Nígbà náà, àyẹ̀wò bẹ̀rẹ̀.",
       "lead": "Àti nísinsìnyí, dípò bẹ̀rẹ̀ láti ìbẹ̀rẹ̀ pátápátá, olúkúlùkù mọ ibi tí iṣẹ́ náà wà.",
-      "subtitle": "Ètò iṣẹ́ àyẹ̀wò ń lọ pẹ̀lú ìmọ́lẹ̀ kedere, ó so àwọn àyẹ̀wò, ìbéèrè, iṣẹ́ tí a pín, àwọn ìwé, àtúnyẹ̀wò, ìpinnu, àti ìparí pọ̀ nínú ẹ̀wọ̀n tí kò já.",
+      "subtitle": "Bẹrẹ iṣẹ ayẹwo, beere awọn igbasilẹ to yẹ, pin awọn iwe aṣẹ, ki o si ṣayẹwo idahun ni ibi kan.",
       "step1Title": "Àyẹ̀wò",
-      "step1Desc": "Olùṣàyẹ̀wò yóò gbé àwọn ìlànà àyẹ̀wò, àkókò iṣẹ́, àti àwọn olùkópa kalẹ̀.",
+      "step1Desc": "Ṣeto iṣẹ ayẹwo ati awọn olukopa rẹ.",
       "step2Title": "Ìbéèrè",
-      "step2Desc": "Olùṣàyẹ̀wò yóò fi àwọn ìbéèrè ìwé ránṣẹ́ pẹ̀lú àkókò ìparí tó dunjú àti ìpín sí ẹ̀ka.",
+      "step2Desc": "Fi awọn ibeere ranṣẹ si ẹgbẹ iṣiro pẹlu ọjọ ipari.",
       "step3Title": "Ìpín Iṣẹ́",
       "step3Desc": "A pín àwọn ìbéèrè taàràtà sí ọwọ́ àwọn ọmọ ẹgbẹ́ ìṣirò owó tó ń bójú tó e.",
       "step4Title": "Ìwé Àṣẹ",
-      "step4Desc": "Ẹgbẹ́ ìṣirò owó yóò gbé àwọn ìwé tí a bèèrè wọlé taàràtà sí abẹ́ ìbéèrè kọ̀ọ̀kan.",
+      "step4Desc": "Pin iwe aṣẹ kọọkan pẹlu ibeere ti o dahun.",
       "step5Title": "Àtúnyẹ̀wò",
       "step5Desc": "Olùṣàyẹ̀wò yóò wo àwọn ẹ̀rí nínú àyè àtúnyẹ̀wò pàtó.",
       "step6Title": "Ìpinnu",
-      "step6Desc": "Olùṣàyẹ̀wò yóò fọwọ́sí ẹ̀rí tàbí kọ̀ ọ́ pẹ̀lú àlàyé kíkọ kedere.",
+      "step6Desc": "Ṣayẹwo awọn ohun ti a fi ranṣẹ ki o kọ ipinnu tabi idi atunṣe.",
       "step7Title": "Ìparí",
       "step7Desc": "Gbogbo ohun tí a bèèrè ti pé, a sì ti tọ́jú gbogbo àkọsílẹ̀ àyẹ̀wò náà títí lọ.",
       "actorAuditor": "Oluyẹwo",
       "actorAccounting": "Ọmọ Ẹgbẹ Iṣiro",
       "actorBoth": "Oluyẹwo & Ẹgbẹ Iṣiro",
       "actorAll": "Gbogbo Awọn Olukopa",
-      "step1Output": "Aala Iṣẹ & Awọn Ilana Ayẹwo Ti Fidi Mulẹ",
-      "step2Output": "Awọn Ibeere ti a Ṣeto pẹlu Pataki & Ọjọ Ipari",
+      "step1Output": "A ti ṣeto iṣẹ ayẹwo",
+      "step2Output": "A ti fi awọn ibeere ranṣẹ",
       "step3Output": "Ojuse Ọmọ Ẹgbẹ Iṣiro Pataki",
-      "step4Output": "Awọn Faili Ẹri ti a Gbe Soke si Ibeere Pataki",
+      "step4Output": "A ti pin awọn iwe aṣẹ",
       "step5Output": "A Ṣayẹwo Ẹri ninu Aaye Atunyẹwo",
-      "step6Output": "Ẹri Ti a Fọwọsi tabi Ijusilẹ pẹlu Idi Pataki",
+      "step6Output": "A ti kọ ipinnu",
       "step7Output": "Iṣẹ Ayẹwo Ti Pari & Itan Ayẹwo Yẹ Ti Wa Ni Ipamọ",
-      "stageMilestone": "Aami Ipele & Àbájáde:",
+      "stageMilestone": "Ni igbesẹ yii:",
       "stagePrefix": "Ìpele",
       "stageBadge": "Ìpele {{num}}",
       "trackAriaLabel": "Àwọn Ìpele Ètò Iṣẹ́ Àyẹ̀wò",
@@ -1103,8 +1103,8 @@
     },
     "capabilities": {
       "eyebrow": "Àwọn Ohun Èlò Ìṣiṣẹ́",
-      "heading": "A kọ́ ọ fún gbogbo ìpele ìrìn-àjò náà.",
-      "subtitle": "FinAuditEase kó gbogbo ẹ̀ka iṣẹ́ àyẹ̀wò jọ sí àyè márùn-ún tí ó so mọ́ ara wọn, láti rọ́pò àwọn iwe káàkiri àti àwọn lẹ́tà orí ẹ̀rọ àìlópin.",
+      "heading": "Lati igbaradi de ipinnu to ye.",
+      "subtitle": "Ṣakoso iṣẹ igbagbogbo, awọn iwe aṣẹ ati atunyẹwo papọ.",
       "prepareTitle": "Múra Sílẹ̀",
       "prepareSubtitle": "Ìmúrasílẹ̀ Títí Lọ",
       "prepareItem1": "Àkójọ iṣẹ́ ìparí oṣù kọ̀ọ̀kan",
@@ -1115,8 +1115,8 @@
       "organizeItem1": "Àwọn àyẹ̀wò iṣẹ́ tí a yà sọ́tọ̀",
       "organizeItem2": "Fífi àmì ìwúlò àti ẹ̀ka sí àwọn ìbéèrè",
       "organizeItem3": "Àkókò ìparí àti àwọn olùbójútó nínú ẹgbẹ́ ìṣirò",
-      "respondTitle": "Dáhùn",
-      "respondSubtitle": "Fífi Ìwé Ránṣẹ́",
+      "respondTitle": "Awọn iwe aṣẹ",
+      "respondSubtitle": "Pẹlu ibeere kọọkan",
       "respondItem1": "Fífi ìwé ránṣẹ́ taara sí orí ìbéèrè (tó dé 25MB)",
       "respondItem2": "Àfikún àlàyé lórí ìwé tí a gbé wọlé",
       "respondItem3": "Fífi ìwé ránṣẹ́ padà lẹ́yìn àtúnṣe",
@@ -1130,14 +1130,14 @@
       "rememberItem1": "Àwọn ìfilọ̀ pàtàkì àti ìkìlọ̀ àkókò ìparí",
       "rememberItem2": "Àkọsílẹ̀ àwọn iṣẹ́ àyẹ̀wò tí a kò lè pa rẹ́",
       "rememberItem3": "Àkọsílẹ̀ àyẹ̀wò títí lọ fún ọ̀pọ̀lọpọ̀ ọdún",
-      "prepareTag": "Imurasilẹ Tesiwaju",
-      "prepareSummary": "Mu ijakadi opin ọdun kuro nipa mimu awọn mmechi oṣooṣu ti a ṣeto ati awọn atokọ iṣayẹwo ti a fọwọsi ni oṣu mẹfa ṣaaju.",
+      "prepareTag": "Igbaradi",
+      "prepareSummary": "Tẹle iṣẹ ipari oṣu ati igbaradi ayẹwo pẹlu awọn atokọ iṣẹ.",
       "organizeTag": "Ilana Iṣẹ to Daju",
       "organizeSummary": "Ṣe apejọ awọn iṣẹ ayẹwo, pin awọn ibeere taara si awọn ọmọ ẹgbẹ iṣiro pato, ki o tọpinpin awọn akoko ipari to muna.",
-      "respondTag": "Ṣiṣan Iwe Taara",
-      "respondSummary": "Gbe ẹri soke (to to 25MB) ti a so mọ ibeere ayẹwo kọọkan pẹlu awọn asọye ati ilana atunfilọ to mọ.",
-      "reviewTag": "Awọn Ipinnu Fihan Gbangba",
-      "reviewSummary": "Awọn oluyẹwo nṣe ayẹwo awọn faili ti a fi silẹ, ṣe igbasilẹ awọn ipinnu ifọwọsi, ati pese awọn idi ti a kọ silẹ nigbati o ba nilo atunṣe.",
+      "respondTag": "Isakoso iwe aṣẹ",
+      "respondSummary": "So awọn iwe aṣẹ atilẹyin mọ ibeere ayẹwo ti o yẹ ki idahun wa papọ.",
+      "reviewTag": "Atunyẹwo",
+      "reviewSummary": "Ṣayẹwo awọn iwe aṣẹ ti a fi ranṣẹ ki o kọ ifọwọsi tabi idi atunṣe to ye.",
       "rememberTag": "Ipa Ọna Ayẹwo & Awọn Ikilọ",
       "rememberSummary": "Ṣe itọju gbogbo itan ayẹwo lati wa nigbagbogbo. Awọn ifọwọsi, awọn ijusilẹ, akoko, ati awọn ifitonileti ko le yipada."
     },
@@ -1229,7 +1229,7 @@
     "document": {
       "eyebrow": "Ìṣètò Àwọn Ìwé Àṣẹ",
       "heading": "Àwọn ìwé ń lọ pẹ̀lú ìbéèrè, kì í ṣe nínú àpótí ímeèlì tó dàrú.",
-      "subtitle": "Àwọn ọmọ ẹgbẹ́ ìṣirò owó lè gbé àwọn ìwé tí a béèrè fún sùn gẹ́gẹ́ bí ìbéèrè kọ̀ọ̀kan ṣe wà.",
+      "subtitle": "So awọn faili atilẹyin mọ ibeere ayẹwo ti wọn dahun, ki idahun wa ni eto.",
       "step1": "Ìbéèrè Àyẹ̀wò",
       "step2": "Gbé Àwọn Ìwé Sùn",
       "step3": "Fi Àkíyèsí Kún Un",
@@ -1239,7 +1239,7 @@
       "formatExcel": "Àwọn Ìwé Excel",
       "formatWord": "Àwọn Ìwé Word",
       "formatImages": "Àwọn Àwòrán àti Ṣíṣàdàkọ",
-      "vaultNote": "Ìfìdájú lórí kọ̀mpútà oníbàárà títí dé 25MB fún ìwé kọ̀ọ̀kan"
+      "vaultNote": "A le fi awọn faili ti a ṣe atilẹyin kun ibeere."
     },
     "review": {
       "eyebrow": "Àtúnyẹ̀wò àti Ìpinnu",
@@ -1305,11 +1305,11 @@
     "security": {
       "eyebrow": "Ààbò àti Ìgbẹ́kẹ̀lé",
       "heading": "Ààbò tí a kọ́ lórí mímọ́, àdáni, àti ìṣàkóso.",
-      "subtitle": "Àwọn ètò ààbò kọ̀mpútà tí a kọ́ gẹ́gẹ́ bí ìlànà àbò ọjà FinAuditEase.",
+      "subtitle": "A n ṣakoso iraye si gẹgẹ bi ipa, pẹlu ijẹrisi ati igbasilẹ awọn iṣe pataki.",
       "item1Title": "Ìfìdájú Àwọn Ìpele Méjì",
-      "item1Desc": "Ìfìdájú ìpele kejì tí a kò gbọ́dọ̀ fo fún gbogbo olùṣàyẹ̀wò àti àwọn ọmọ ẹgbẹ́ ìṣirò owó.",
+      "item1Desc": "Ijẹrisi ipele keji ṣe atilẹyin iraye si akọọlẹ.",
       "item2Title": "Àbò Wíwọlé sí Àdéhùn",
-      "item2Desc": "Àwọn ààlà àṣẹ tó lágbára ń rí i dájú pé àwọn ọmọ ẹgbẹ́ nìkan ló lè rí àwọn àdéhùn tí a yàn fún wọn.",
+      "item2Desc": "Awọn ọmọ ẹgbẹ ri awọn iṣẹ ayẹwo ti a yàn fun wọn.",
       "item3Title": "Ìdènà Wíwọlé sí Ìwé Àṣẹ",
       "item3Desc": "Gbogbo àwọn ìwé àtìlẹyìn àti àtòjọ ìṣirò ni a ya sọ́tọ̀ gẹ́gẹ́ bí àdéhùn kọ̀ọ̀kan ṣe rí.",
       "item4Title": "Ìpamọ́ Ìwé Pẹ̀lú Ààbò Kíkún",
@@ -1317,18 +1317,18 @@
       "item5Title": "Fífiranṣẹ́ Lórí Ààbò",
       "item5Desc": "Àwọn ọ̀nà ìsọfúnni tí a fi àbò kíkún bo pẹ̀lú ìkọ̀kọ̀ àwọn àṣìṣe láti dábò bo ètò kọ̀mpútà.",
       "item6Title": "Àkọsílẹ̀ Àyẹ̀wò Títí Lọ",
-      "item6Desc": "Àkọsílẹ̀ àwọn ìgbésẹ̀ àti ìpinnu àtúnyẹ̀wò tí a fipamọ́ títí lọ fún àyẹ̀wò ọjọ́ iwájú."
+      "item6Desc": "A n kọ awọn iṣe ati ipinnu atunyẹwo fun itọkasi nigbamii."
     },
     "roles": {
       "eyebrow": "Ìyàsọ́tọ̀ Ipò",
       "heading": "Ipò tó ṣe kedere fún gbogbo olùkópa.",
-      "subtitle": "FinAuditEase pín àwọn ojúṣe lọ́nà tó tọ́ láàárín olùṣàyẹ̀wò àti ẹgbẹ́ ìṣirò owó.",
+      "subtitle": "Ibi iṣẹ kan fun awọn oluyẹwo, ẹgbẹ iṣiro ati awọn alakoso ti n tọpa iṣẹ naa.",
       "auditorTitle": "Olùṣàyẹ̀wò",
-      "auditorDesc": "Ó ń ṣẹ̀dá àdéhùn, ń béèrè fún àwọn ìwé, ń ṣàtúnyẹ̀wò àwọn ohun tí a fi ránṣẹ́, ó sì ń bójútó iṣẹ́ àyẹ̀wò.",
+      "auditorDesc": "N ṣakoso awọn iṣẹ ayẹwo, awọn ibeere ati awọn ipinnu atunyẹwo.",
       "accountingTitle": "Ẹgbẹ́ Ìṣirò Owó",
-      "accountingDesc": "Ó ń múra àwọn àkọsílẹ̀ sílẹ̀ jálẹ̀ ọdún, ń dáhùn sí àwọn ìbéèrè, ń gbé àwọn ìwé sùn, ó sì ń tọpinpin àwọn àtòjọ.",
+      "accountingDesc": "N pese awọn igbasilẹ ati awọn iwe aṣẹ ti a beere.",
       "oversightTitle": "Àwọn Alábòójútó Àgbà",
-      "oversightDesc": "Wọ́n ń tọpinpin ìlọsíwájú àdéhùn, ń bójútó àwọn ìpele àtúnyẹ̀wò, wọ́n sì ń rí i dájú pé gbogbo òfin ni a tẹ̀lé.",
+      "oversightDesc": "N tọpa ilọsiwaju ati iṣẹ ti o ku lori awọn iṣẹ ayẹwo.",
       "auditorCap1": "Ṣẹda ati ṣakoso awọn iṣẹ ayẹwo",
       "auditorCap2": "Fi awọn ibeere iwe aṣẹ to ṣeto ranṣẹ",
       "auditorCap3": "Ṣayẹwo ẹri ki o ṣe igbasilẹ awọn ipinnu to daju",
@@ -1413,6 +1413,33 @@
       "availableForBenchmarking": "Wiwọle fun afiwe ayẹwo ọdun ti o tẹle",
       "tamperEvident": "Itan Akoko ti Ko Ṣe Yipada",
       "timestampsAccountability": "Akoko pipe & iṣeduro olumulo to daju"
+    },
+    "faq": {
+      "eyebrow": "Àwọn Ìbéèrè Tí A Ń Béèrè Lóòrèkóòrè",
+      "title": "Ìdáhùn Tó Pójú Owó Fún Àwọn Ẹgbẹ́ Àyẹ̀wò àti Ìṣirò",
+      "subtitle": "Ohun gbogbo tí o nílò láti mọ̀ nípa ìforúkọsílẹ̀, ìlànà ìmúrasílẹ̀ àyẹ̀wò òfin, àti ààbò.",
+      "items": {
+        "q1": {
+          "question": "Ta ni a ṣe FinAuditEase fún?",
+          "answer": "A ṣe FinAuditEase fún àwọn ilé-iṣẹ́ àyẹ̀wò ìnáwó (pẹ̀lú àwọn amòye ICAN àti ANAN), àwọn olùṣàkóso àyẹ̀wò, àti àwọn ẹgbẹ́ ìṣirò owó ilé-iṣẹ́ tí wọ́n nílò ibi iṣẹ́ kan ṣoṣo tí ó pé."
+        },
+        "q2": {
+          "question": "Báwo ni ìlànà ìmúrasílẹ̀ ṣáájú àyẹ̀wò oṣù mẹ́fà àti ìparí oṣù ṣe ń ṣiṣẹ́?",
+          "answer": "Àwọn ẹgbẹ́ ìṣirò ń parí ìṣàkóso ọ̀sọ̀ọ̀sẹ̀ àti àtòjọ ìparí oṣù ní gbogbo ọdún pẹ̀lú fífi ẹ̀rí kún un kí ìbéèrè PBC lè ṣetán ṣáájú àsìkò àyẹ̀wò."
+        },
+        "q3": {
+          "question": "Ǹjẹ́ àwọn olùṣàyẹ̀wò àti ẹgbẹ́ ìṣirò lè ṣiṣẹ́ pọ̀ láì da àṣẹ wọn pọ̀?",
+          "answer": "Bẹ́ẹ̀ ni. Ìṣàkóso àṣẹ ìpínsísọ̀rí ya iṣẹ́ Olùṣàyẹ̀wò, Olùṣàkóso Àyẹ̀wò, Olùṣàkóso Ìṣirò, àti Ẹgbẹ́ Ìṣirò sọ́tọ̀ kedere."
+        },
+        "q4": {
+          "question": "Àwọn èdè Nàìjíríà wo ni FinAuditEase ń ṣe àtìlẹyìn fún?",
+          "answer": "Gbogbo ètò náà ń ṣe àtìlẹyìn fún Gẹ̀ẹ́sì, Yorùbá, Igbo, Hausa, àti Nigerian Pidgin pẹ̀lú yíyí èdè lẹ́sẹ̀kẹsẹ̀."
+        },
+        "q5": {
+          "question": "Báwo ni a ṣe ń tọ́pa àwọn ìwé tí a gbé sókè àti ìṣe àyẹ̀wò?",
+          "answer": "Gbogbo ìgbésókè, àtúnṣe ẹ̀dà, ìfọwọ́sí, ìkọ̀sílẹ̀, àti ìfọ̀rọ̀wérọ̀ ni a ń kọ sílẹ̀ sínú ìtàn àyẹ̀wò pẹ̀lú ìdánilójú ààbò."
+        }
+      }
     }
   },
   "devAuth": {

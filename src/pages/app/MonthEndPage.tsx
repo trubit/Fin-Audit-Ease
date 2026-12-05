@@ -315,19 +315,19 @@ export const MonthEndPage: React.FC = () => {
         <div
           style={{
             padding: 'var(--spacing-3) var(--spacing-4)',
-            backgroundColor: 'var(--color-blue-50, #eff6ff)',
-            border: '1px solid var(--color-blue-200, #bfdbfe)',
+            backgroundColor: 'var(--color-info-50)',
+            border: '1px solid rgba(2, 132, 199, 0.24)',
             borderRadius: 'var(--radius-md)',
             marginBottom: 'var(--spacing-6)',
             display: 'flex',
             alignItems: 'center',
             gap: 'var(--spacing-3)',
             fontSize: 'var(--font-size-xs)',
-            color: 'var(--color-blue-900, #1e3a8a)',
+            color: 'var(--color-info-700)',
           }}
           role="note"
         >
-          <BellRing size={16} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--color-blue-600)' }} />
+          <BellRing size={16} aria-hidden="true" style={{ flexShrink: 0, color: 'var(--color-info-600)' }} />
           <span>
             {t(
               'checklists.remindersNotice',

@@ -1,7 +1,6 @@
 .landing-how-dark-section {
   padding: 6.5rem 1.5rem;
-  background-color: #0b1320;
-  background-image: radial-gradient(ellipse 80% 50% at 50% -10%, rgba(34, 153, 94, 0.18), transparent 70%);
+  background-color: var(--bg-workflow);
   color: #f8fafc;
   border-top: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -43,7 +42,7 @@
 }
 
 .landing-dark-title {
-  font-family: var(--font-display, "Poppins", sans-serif);
+  font-family: var(--font-display, "Manrope", sans-serif);
   font-size: clamp(2.4rem, 4.5vw, 3.6rem);
   font-weight: 400;
   color: #ffffff;
@@ -88,7 +87,7 @@
 
 .how-steps-scroll {
   display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 0.75rem;
   position: relative;
   z-index: 2;

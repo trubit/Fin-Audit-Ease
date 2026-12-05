@@ -2,11 +2,8 @@ import React, { useState } from 'react'
 import { Link } from 'react-router-dom'
 import {
   CalendarCheck,
-  FolderKanban,
   UploadCloud,
   FileCheck2,
-  History,
-  Check,
   ArrowRight
 } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
@@ -23,27 +20,8 @@ export const CapabilitiesSection: React.FC = () => {
       subtitle: t('landing.capabilities.prepareSubtitle'),
       icon: CalendarCheck,
       color: 'green',
-      items: [
-        t('landing.capabilities.prepareItem1'),
-        t('landing.capabilities.prepareItem2'),
-        t('landing.capabilities.prepareItem3'),
-      ],
       tag: t('landing.capabilities.prepareTag', 'Continuous Readiness'),
       summary: t('landing.capabilities.prepareSummary', 'Eliminate end-of-year rush by maintaining structured monthly closes and verified pre-audit checklists 6 months ahead.'),
-    },
-    {
-      id: 'organize',
-      title: t('landing.capabilities.organizeTitle'),
-      subtitle: t('landing.capabilities.organizeSubtitle'),
-      icon: FolderKanban,
-      color: 'dark',
-      items: [
-        t('landing.capabilities.organizeItem1'),
-        t('landing.capabilities.organizeItem2'),
-        t('landing.capabilities.organizeItem3'),
-      ],
-      tag: t('landing.capabilities.organizeTag', 'Engagement Clarity'),
-      summary: t('landing.capabilities.organizeSummary', 'Centralize audit engagements, assign requests directly to specific accounting team members, and track strict deadlines.'),
     },
     {
       id: 'respond',
@@ -51,11 +29,6 @@ export const CapabilitiesSection: React.FC = () => {
       subtitle: t('landing.capabilities.respondSubtitle'),
       icon: UploadCloud,
       color: 'green',
-      items: [
-        t('landing.capabilities.respondItem1'),
-        t('landing.capabilities.respondItem2'),
-        t('landing.capabilities.respondItem3'),
-      ],
       tag: t('landing.capabilities.respondTag', 'Direct Document Flow'),
       summary: t('landing.capabilities.respondSummary', 'Upload evidence (up to 25MB) directly anchored to each audit request with clarifying comments and clean re-submission loops.'),
     },
@@ -65,27 +38,8 @@ export const CapabilitiesSection: React.FC = () => {
       subtitle: t('landing.capabilities.reviewSubtitle'),
       icon: FileCheck2,
       color: 'dark',
-      items: [
-        t('landing.capabilities.reviewItem1'),
-        t('landing.capabilities.reviewItem2'),
-        t('landing.capabilities.reviewItem3'),
-      ],
       tag: t('landing.capabilities.reviewTag', 'Transparent Decisions'),
       summary: t('landing.capabilities.reviewSummary', 'Auditors inspect submitted files, record approval decisions, and provide explicit written reasons when documentation needs revision.'),
-    },
-    {
-      id: 'remember',
-      title: t('landing.capabilities.rememberTitle'),
-      subtitle: t('landing.capabilities.rememberSubtitle'),
-      icon: History,
-      color: 'green',
-      items: [
-        t('landing.capabilities.rememberItem1'),
-        t('landing.capabilities.rememberItem2'),
-        t('landing.capabilities.rememberItem3'),
-      ],
-      tag: t('landing.capabilities.rememberTag', 'Audit Trail & Alerts'),
-      summary: t('landing.capabilities.rememberSummary', 'Keep the complete audit history accessible forever. Approvals, rejections, timestamps, and notifications remain unalterable.'),
     },
   ]
 
@@ -105,7 +59,7 @@ export const CapabilitiesSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 5 Thematic Clusters Grid */}
+        {/* Three concise capability cards with a focused detail panel. */}
         <div className="cap-clusters-grid" role="tablist" aria-label="Product Capabilities">
           {clusters.map((cluster, idx) => {
             const Icon = cluster.icon
@@ -132,14 +86,6 @@ export const CapabilitiesSection: React.FC = () => {
                 <h3 className="cluster-title">{cluster.title}</h3>
                 <span className="cluster-subtitle">{cluster.subtitle}</span>
 
-                <ul className="cluster-bullets">
-                  {cluster.items.map((item, itemIdx) => (
-                    <li key={itemIdx}>
-                      <Check size={14} className="cluster-bullet-check" aria-hidden="true" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
               </button>
             )
           })}

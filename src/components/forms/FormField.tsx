@@ -21,15 +21,11 @@ export const FormField: React.FC<FormFieldProps> = ({
   const errorId = htmlFor ? `${htmlFor}-error` : undefined
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-1)', width: '100%' }}>
+    <div className="form-control">
       {label && (
         <label
           htmlFor={htmlFor}
-          style={{
-            fontSize: 'var(--font-size-xs)',
-            fontWeight: 500,
-            color: 'var(--color-slate-700)',
-          }}
+          className="form-control-label"
         >
           {label}
           {required && <span style={{ color: 'var(--color-danger-600)', marginLeft: '2px' }}>*</span>}
@@ -37,7 +33,7 @@ export const FormField: React.FC<FormFieldProps> = ({
       )}
       {children}
       {helperText && !error && (
-        <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)' }}>
+        <span className="form-control-hint">
           {helperText}
         </span>
       )}

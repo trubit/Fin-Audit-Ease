@@ -9,12 +9,12 @@
   --green-mid: #2d9b68;       /* Vibrant emerald for hover, borders & active highlights */
   --green-light: #e8f5ee;     /* Soft mint background for pills, badges, and card accents */
   --green-accent: #3dbe80;    /* Bright neon-mint indicator dots and glow gradients */
-  --warm-white: #fafaf7;      /* Clean editorial background */
-  --cream: #f5f0e8;           /* Warm elevated container/card background */
-  --charcoal: #1c1c1c;        /* High-contrast headings and dark sections */
-  --slate: #4a4a4a;           /* Crisp, readable body copy */
-  --muted: #8a8a8a;           /* Secondary metadata and captions */
-  --border: #e2e8e4;          /* Soft border color for cards and tables */
+  --warm-white: #f6f8f6;      /* Calm canvas with a subtle brand tint */
+  --cream: #eef4f0;           /* Soft elevated container/card background */
+  --charcoal: #17231d;        /* High-contrast headings and dark sections */
+  --slate: #46564d;           /* Crisp, readable body copy */
+  --muted: #64756b;           /* Secondary metadata and captions */
+  --border: #dce6df;          /* Soft border color for cards and tables */
 
   /* Sabi Africa Brand Palette Mappings */
   --brand-green-950: #0d3826;
@@ -30,16 +30,16 @@
   --brand-green-50:  #e8f5ee; /* --green-light */
   --brand-black:     #111827;
   --brand-charcoal:  #1c1c1c;
-  --brand-gray-light: #fafaf7;
-  --brand-border:    #e2e8e4;
-  --brand-border-light: #eef2ef;
+  --brand-gray-light: #f6f8f6;
+  --brand-border:    #dce6df;
+  --brand-border-light: #edf2ee;
   --brand-white:     #ffffff;
 
-  /* Sabi Signature Atmospheric Shadows & Glows */
-  --hero-glow: radial-gradient(ellipse 70% 60% at 50% 0%, rgba(61, 190, 128, 0.14), transparent 70%);
-  --cta-green-glow: radial-gradient(circle at center, rgba(61, 190, 128, 0.28), transparent 70%);
-  --button-green-shadow: 0 4px 20px rgba(26, 107, 74, 0.28);
-  --button-green-hover-shadow: 0 8px 30px rgba(45, 155, 104, 0.38);
+  /* Crisp Enterprise Elevation (No Neon Glows) */
+  --hero-glow: none;
+  --cta-green-glow: none;
+  --button-green-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  --button-green-hover-shadow: 0 4px 12px rgba(10, 71, 38, 0.16);
 
   /* Brand & Primary Palette (Harmonized Sabi Africa Emerald System) */
   --color-primary-950: #0d3826;
@@ -55,25 +55,25 @@
   --color-primary-50:  #e8f5ee; /* --green-light */
 
   /* Dark Section & Storytelling Tokens (Focus, Security & Authority) */
-  --dark-surface: #111827;
-  --dark-surface-elevated: #1f2937;
+  --dark-surface: #103b29;
+  --dark-surface-elevated: #1b4b36;
   --dark-border: rgba(255, 255, 255, 0.12);
   --dark-text-main: #f9fafb;
-  --dark-text-muted: #9ca3af;
-  --dark-text-subtle: #6b7280;
+  --dark-text-muted: #c4d4c9;
+  --dark-text-subtle: #a4b9aa;
 
   /* Neutral Slate Palette (High legibility, zero glare) */
-  --color-slate-950: #020617;
-  --color-slate-900: #0F172A;
-  --color-slate-800: #1E293B;
-  --color-slate-700: #334155;
-  --color-slate-600: #475569;
-  --color-slate-500: #64748B;
+  --color-slate-950: #111a15;
+  --color-slate-900: #17231d;
+  --color-slate-800: #28382f;
+  --color-slate-700: #374a3f;
+  --color-slate-600: #465a4d;
+  --color-slate-500: #607568;
   --color-slate-400: #94A3B8;
   --color-slate-300: #CBD5E1;
-  --color-slate-200: #E2E8F0;
-  --color-slate-100: #F1F5F9;
-  --color-slate-50:  #F8FAFC;
+  --color-slate-200: #dce6df;
+  --color-slate-100: #edf2ee;
+  --color-slate-50:  #f6f8f6;
   --color-white:     #FFFFFF;
 
   /* Semantic State Colors */
@@ -105,25 +105,26 @@
   --color-info-100: #E0F2FE;
   --color-info-50:  #F0F9FF;
 
-  /* Official Global Typography (Poppins Mandatory Implementation) */
-  --font-serif: "Poppins", sans-serif;
-  --font-display: "Poppins", sans-serif;
-  --font-heading: "Poppins", sans-serif;
-  --font-body: "Poppins", sans-serif;
-  --font-family-display: "Poppins", sans-serif;
-  --font-family-sans: "Poppins", sans-serif;
-  --font-family-serif: "Poppins", sans-serif;
-  --font-family-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
+  /* Official Global Typography (Manrope Mandatory Implementation) */
+  --font-serif: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-serif: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-mono: "Manrope", sans-serif;
+  --font-mono: "Manrope", sans-serif;
 
   /* Font Scale — Enhanced Legibility for Clients & Users */
-  --font-size-xs: 0.8125rem;    /* 13px (was 12px) */
-  --font-size-sm: 0.9375rem;   /* 15px (was 14px) */
-  --font-size-base: 1.0625rem; /* 17px (was 16px) */
-  --font-size-lg: 1.2rem;      /* 19.2px (was 18px) */
-  --font-size-xl: 1.35rem;     /* 21.6px (was 20px) */
-  --font-size-2xl: 1.65rem;    /* 26.4px (was 24px) */
-  --font-size-3xl: 2.1rem;     /* 33.6px (was 30px) */
-  --font-size-4xl: 2.6rem;     /* 41.6px (was 36px) */
+  --font-size-xs: 0.8125rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+  --font-size-4xl: 2.75rem;
 
   /* Line Heights */
   --line-height-tight: 1.15;
@@ -158,20 +159,29 @@
   --shadow-xl: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
 
   /* Surface & Component Semantic Aliases */
-  --bg-app: var(--warm-white, #fafaf7);
-  --bg-surface: var(--color-white);
-  --bg-surface-raised: var(--color-white);
-  --bg-surface-subtle: var(--cream, #f5f0e8);
+  --bg-app: #f4f7f5;
+  --bg-hero: #fbfaf8;
+  --bg-section: #ffffff;
+  --bg-section-alt: #f8f9f6;
+  --bg-section-accent: #eaf3ed;
+  --bg-workflow: #0b1320;
+  --bg-card: #ffffff;
+  --bg-table-head: #edf3ef;
+  --bg-table-hover: #f5f9f6;
+  --bg-modal: #ffffff;
+  --bg-surface: var(--bg-card);
+  --bg-surface-raised: var(--bg-card);
+  --bg-surface-subtle: var(--bg-section-alt);
   --bg-header: var(--green-deep, #1a6b4a);
   --bg-sidebar: var(--charcoal, #1c1c1c);
 
-  --text-main: var(--charcoal, #1c1c1c);
-  --text-muted: var(--slate, #4a4a4a);
-  --text-subtle: var(--muted, #8a8a8a);
+  --text-main: var(--charcoal, #17231d);
+  --text-muted: var(--slate, #46564d);
+  --text-subtle: var(--muted, #64756b);
   --text-inverse: var(--color-white);
 
-  --border-subtle: var(--color-slate-200);
-  --border-strong: var(--color-slate-300);
+  --border-subtle: var(--border, #dce6df);
+  --border-strong: #c6d4ca;
   --border-focus: var(--green-deep, #1a6b4a);
 
   /* Focus Indicator (WCAG 2.1 AAA Compliant - Sabi Africa Emerald) */

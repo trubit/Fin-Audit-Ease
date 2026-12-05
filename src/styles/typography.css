@@ -1,6 +1,6 @@
 /**
  * FinAuditEase Typography System
- * Official Global Font Family: Poppins ("Poppins", sans-serif)
+ * Official Global Font Family: Manrope ("Manrope", sans-serif)
  * Mandatory typography across all routes, user roles, headers, dialogs, forms, and tables.
  */
 
@@ -9,7 +9,7 @@ h1,
 h2,
 .font-display,
 .display-title {
-  font-family: var(--font-display, "Poppins", sans-serif);
+  font-family: var(--font-display, "Manrope", sans-serif);
   color: var(--text-main);
   line-height: var(--line-height-tight);
 }
@@ -32,7 +32,7 @@ h4,
 h5,
 h6,
 .font-body {
-  font-family: var(--font-heading, "Poppins", sans-serif);
+  font-family: var(--font-heading, "Manrope", sans-serif);
   line-height: var(--line-height-normal);
   color: var(--text-main);
   letter-spacing: -0.01em;
@@ -60,11 +60,11 @@ h6 {
   font-weight: 600;
 }
 
-/* Body & Paragraph Text (Poppins) */
+/* Body & Paragraph Text (Manrope) */
 body,
 p {
-  font-family: var(--font-body, "Poppins", sans-serif);
-  font-size: var(--font-size-base, 1.0625rem);
+  font-family: var(--font-body, "Manrope", sans-serif);
+  font-size: var(--font-size-base, 1rem);
   color: var(--text-muted);
   font-weight: 400;
   line-height: var(--line-height-relaxed);
@@ -89,13 +89,13 @@ b {
 
 /* Monospace & Data Tokens */
 .font-mono {
-  font-family: var(--font-family-mono, ui-monospace, monospace);
+  font-family: var(--font-family-mono);
 }
 
 /* Financial & Numeric Data Alignment */
 .financial-value,
 .numeric-data {
-  font-family: var(--font-body, "Poppins", sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.01em;
 }
@@ -142,7 +142,7 @@ b {
 }
 
 .landing-section-title {
-  font-family: var(--font-display, "Poppins", sans-serif);
+  font-family: var(--font-display, "Manrope", sans-serif);
   font-weight: 700;
   font-size: clamp(2.1rem, 4vw, 3rem);
   color: var(--brand-black, #111827);
@@ -152,7 +152,7 @@ b {
 }
 
 .landing-section-subtitle {
-  font-family: var(--font-body, "Poppins", sans-serif);
+  font-family: var(--font-body, "Manrope", sans-serif);
   font-size: clamp(1.05rem, 1.6vw, 1.18rem);
   line-height: 1.7;
   color: var(--color-slate-600, #475569);

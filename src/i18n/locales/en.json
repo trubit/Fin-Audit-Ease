@@ -1069,33 +1069,33 @@
       "eyebrow": "Audit Workflow",
       "heading": "Then the audit begins.",
       "lead": "And now, instead of starting from scratch, everyone knows where the work belongs.",
-      "subtitle": "The audit workflow moves with clarity, connecting engagements, requests, assignments, documents, reviews, decisions, and completion in one unbroken chain.",
+      "subtitle": "Start an engagement, request the right records, share documents, and review the response in one place.",
       "step1Title": "Engagement",
-      "step1Desc": "Auditor creates the engagement, defining scope, timeline, and participants.",
+      "step1Desc": "Set up an audit engagement and its participants.",
       "step2Title": "Request",
-      "step2Desc": "Auditor issues structured document requests with priorities and due dates.",
+      "step2Desc": "Send requests to the accounting team with due dates.",
       "step3Title": "Assignment",
       "step3Desc": "Requests are assigned directly to designated accounting team members.",
       "step4Title": "Document",
-      "step4Desc": "Accounting team uploads evidentiary schedules directly against each specific request.",
+      "step4Desc": "Share each document with the request it answers.",
       "step5Title": "Review",
       "step5Desc": "Auditor inspects submitted evidence within the dedicated review workspace.",
       "step6Title": "Decision",
-      "step6Desc": "Auditor approves evidence or rejects it with an explicit written reason.",
+      "step6Desc": "Review submissions and record a decision or a reason for revision.",
       "step7Title": "Complete",
       "step7Desc": "Engagement satisfies all statutory milestones and locks into permanent audit history.",
       "actorAuditor": "Auditor",
       "actorAccounting": "Accounting Team Member",
       "actorBoth": "Auditor & Accounting Team",
       "actorAll": "All Stakeholders",
-      "step1Output": "Engagement Scope & Terms Established",
-      "step2Output": "Structured Requests with Priorities & Due Dates",
+      "step1Output": "Engagement set up",
+      "step2Output": "Requests sent",
       "step3Output": "Dedicated Accounting Team Member Responsibility",
-      "step4Output": "Evidentiary Files Uploaded Against Specific Request",
+      "step4Output": "Documents shared",
       "step5Output": "Evidence Inspected in Review Workspace",
-      "step6Output": "Approved Evidence or Rejection with Explicit Reason",
+      "step6Output": "Decision recorded",
       "step7Output": "Finalized Engagement & Permanent Audit History",
-      "stageMilestone": "Stage Milestone & Output:",
+      "stageMilestone": "At this step:",
       "stagePrefix": "Stage",
       "stageBadge": "Stage {{num}}",
       "trackAriaLabel": "Connected Audit Workflow Stages",
@@ -1103,8 +1103,8 @@
     },
     "capabilities": {
       "eyebrow": "Platform Capabilities",
-      "heading": "Built for every stage of the journey.",
-      "subtitle": "FinAuditEase brings every part of the audit process together into five connected areas, replacing scattered spreadsheets and endless email chains.",
+      "heading": "From preparation to a clear decision.",
+      "subtitle": "Keep recurring work, documents and review moving together.",
       "prepareTitle": "Prepare",
       "prepareSubtitle": "Continuous Readiness",
       "prepareItem1": "Month-End closing checklist",
@@ -1115,8 +1115,8 @@
       "organizeItem1": "Dedicated audit engagements",
       "organizeItem2": "Request priority and category tagging",
       "organizeItem3": "Deadlines and assigned accounting team members",
-      "respondTitle": "Respond",
-      "respondSubtitle": "Direct Document Flow",
+      "respondTitle": "Documents",
+      "respondSubtitle": "With every request",
       "respondItem1": "Request-anchored document uploads (up to 25MB)",
       "respondItem2": "Explanatory submission comments",
       "respondItem3": "Clean re-submission after rejection",
@@ -1130,14 +1130,14 @@
       "rememberItem1": "Critical status and deadline notifications",
       "rememberItem2": "Chronological audit event trail",
       "rememberItem3": "Permanent multi-year engagement history",
-      "prepareTag": "Continuous Readiness",
-      "prepareSummary": "Eliminate end-of-year rush by maintaining structured monthly closes and verified pre-audit checklists 6 months ahead.",
+      "prepareTag": "Preparation",
+      "prepareSummary": "Stay on top of month-end and pre-audit work with checklists.",
       "organizeTag": "Engagement Clarity",
       "organizeSummary": "Centralize audit engagements, assign requests directly to specific accounting team members, and track strict deadlines.",
-      "respondTag": "Direct Document Flow",
-      "respondSummary": "Upload evidence (up to 25MB) directly anchored to each audit request with clarifying comments and clean re-submission loops.",
-      "reviewTag": "Transparent Decisions",
-      "reviewSummary": "Auditors inspect submitted files, record approval decisions, and provide explicit written reasons when documentation needs revision.",
+      "respondTag": "Document management",
+      "respondSummary": "Attach supporting documents to the relevant audit request and keep the response together.",
+      "reviewTag": "Review",
+      "reviewSummary": "Review submitted documents and record approvals or clear reasons for revision.",
       "rememberTag": "Audit Trail & Alerts",
       "rememberSummary": "Keep the complete audit history accessible forever. Approvals, rejections, timestamps, and notifications remain unalterable."
     },
@@ -1229,7 +1229,7 @@
     "document": {
       "eyebrow": "Document Workflow",
       "heading": "Documents move with the request, not through a maze of emails.",
-      "subtitle": "Accounting team members can upload the requested documents against the relevant request.",
+      "subtitle": "Attach supporting files to the audit request they answer, so the response stays organised.",
       "step1": "Audit Request",
       "step2": "Upload Documents",
       "step3": "Add Optional Comment",
@@ -1239,7 +1239,7 @@
       "formatExcel": "Excel Workbooks",
       "formatWord": "Word Documents",
       "formatImages": "Scans & Images",
-      "vaultNote": "Client-side validation up to 25MB per document"
+      "vaultNote": "Supported files can be added to a request."
     },
     "review": {
       "eyebrow": "Review & Decision",
@@ -1305,11 +1305,11 @@
     "security": {
       "eyebrow": "Security & Trust",
       "heading": "Security built on clarity and control.",
-      "subtitle": "Architectural security controls built strictly from the product foundation.",
+      "subtitle": "Access is controlled by role, with verification and a record of key actions.",
       "item1Title": "Two-Factor Authentication",
-      "item1Desc": "Second-factor verification for all auditor and accounting team access.",
+      "item1Desc": "Second-factor verification supports account access.",
       "item2Title": "Controlled Engagement Access",
-      "item2Desc": "Strict authorization boundaries ensuring members only access their assigned engagements.",
+      "item2Desc": "Members see the engagements they are assigned to.",
       "item3Title": "Document Access Restrictions",
       "item3Desc": "Evidentiary workpapers and schedules are isolated by engagement boundary.",
       "item4Title": "Encrypted Document Handling",
@@ -1317,18 +1317,18 @@
       "item5Title": "Secure Transmission",
       "item5Desc": "Encrypted HTTPS transport and sanitized API error boundaries across all endpoints.",
       "item6Title": "Permanent Audit History",
-      "item6Desc": "Logged actions and review decisions retained for historical review."
+      "item6Desc": "Actions and review decisions are recorded for later reference."
     },
     "roles": {
       "eyebrow": "Role Clarity",
       "heading": "Clear roles for every participant",
-      "subtitle": "FinAuditEase separates responsibilities cleanly between external auditors and client accounting teams.",
+      "subtitle": "A shared workspace for auditors, accounting teams and those overseeing the work.",
       "auditorTitle": "Auditor",
-      "auditorDesc": "Creates engagements, requests documents, reviews submissions and manages the audit workflow.",
+      "auditorDesc": "Manages engagements, requests and review decisions.",
       "accountingTitle": "Accounting Team",
-      "accountingDesc": "Prepares records, responds to requests, uploads documents and tracks preparation.",
+      "accountingDesc": "Prepares records and responds with the requested documents.",
       "oversightTitle": "Senior Oversight",
-      "oversightDesc": "Monitors engagement progress, tracks review milestones, and ensures statutory compliance.",
+      "oversightDesc": "Follows progress and outstanding work across engagements.",
       "auditorCap1": "Create and manage audit engagements",
       "auditorCap2": "Dispatch structured document requests",
       "auditorCap3": "Review evidence and record clear decisions",
@@ -1413,6 +1413,33 @@
       "availableForBenchmarking": "Available for subsequent year audit benchmarking",
       "tamperEvident": "Tamper-Evident Chronology",
       "timestampsAccountability": "Complete timestamps & user accountability"
+    },
+    "faq": {
+      "eyebrow": "Frequently Asked Questions",
+      "title": "Clear Answers for Audit & Accounting Teams",
+      "subtitle": "Everything you need to know about onboarding, statutory readiness workflows, and security.",
+      "items": {
+        "q1": {
+          "question": "Who is FinAuditEase built for?",
+          "answer": "FinAuditEase is built for practicing audit firms (including ICAN and ANAN professionals), audit engagement managers, and corporate accounting teams who need one structured workspace for statutory audit preparation and evidence review."
+        },
+        "q2": {
+          "question": "How does the 6-month Pre-Audit and Month-End workflow work?",
+          "answer": "Accounting teams complete weekly financial controls and monthly close checklists throughout the year, attaching supporting schedules before the statutory deadline so year-end PBC requests are ready well ahead of fieldwork."
+        },
+        "q3": {
+          "question": "Can auditors and corporate accounting teams collaborate without mixing permissions?",
+          "answer": "Yes. Role-based access control separates Auditor, Audit Manager, Accounting Manager, and Accounting Team permissions, ensuring external auditors review and approve evidence while accounting teams prepare and submit schedules."
+        },
+        "q4": {
+          "question": "Which Nigerian languages does FinAuditEase support?",
+          "answer": "The entire platform supports English, Yoruba, Igbo, Hausa, and Nigerian Pidgin with instant language switching and persistent user preferences."
+        },
+        "q5": {
+          "question": "How are uploaded documents and audit actions tracked?",
+          "answer": "Every upload, version update, approval, rejection, and communication event is recorded in a chronological audit trail with checksum verification and clear attribution."
+        }
+      }
     }
   },
   "devAuth": {

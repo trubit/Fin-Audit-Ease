@@ -15,7 +15,7 @@
   flex-direction: column;
   gap: var(--spacing-4, 16px);
   min-width: 0;
-  font-family: var(--font-body, 'Poppins', sans-serif);
+  font-family: var(--font-body, 'Manrope', sans-serif);
 }
 
 .dashboard-chart-header {
@@ -27,7 +27,7 @@
 
 .dashboard-chart-title {
   margin: 0;
-  font-family: var(--font-display, 'Poppins', sans-serif);
+  font-family: var(--font-display, 'Manrope', sans-serif);
   font-size: var(--font-size-base, 1rem);
   font-weight: 700;
   color: var(--color-slate-900, #0f172a);

@@ -262,7 +262,7 @@ export const AdminSecurityPage: React.FC = () => {
 
                       <td>
                         <div>
-                          <span style={{ fontSize: '12px', fontFamily: 'monospace', color: 'var(--brand-charcoal)', fontWeight: 600 }}>
+                          <span style={{ fontSize: '12px', fontFamily: 'Manrope', color: 'var(--brand-charcoal)', fontWeight: 600 }}>
                             {evt.ipAddress || '102.89.44.12'}
                           </span>
                           <span style={{ fontSize: '11px', color: 'var(--muted)', display: 'block' }}>
