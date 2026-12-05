@@ -1,6 +1,7 @@
 import React from 'react'
 import { Globe, Check } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
+import { splitLandingHeading } from './splitLandingHeading'
 import { LANGUAGE_OPTIONS } from '@/i18n'
 import type { SupportedLocale } from '@/config/app.config'
 import './LanguagesSection.css'
@@ -51,7 +52,7 @@ export const LanguagesSection: React.FC = () => {
             <span>{t('landing.multilingual.eyebrow')}</span>
           </div>
           <h2 id="languages-heading" className="landing-section-title">
-            {t('landing.multilingual.heading')}
+            {splitLandingHeading(t('landing.multilingual.heading'), 'Work in the language that works for you.', 'for you.')}
           </h2>
           <p className="landing-section-subtitle">
             {t('landing.multilingual.subtitle')}

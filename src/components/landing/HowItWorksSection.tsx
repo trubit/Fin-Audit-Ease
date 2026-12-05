@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import {
   Briefcase,
   FileQuestion,
@@ -13,6 +13,43 @@ import './HowItWorksSection.css'
 export const HowItWorksSection: React.FC = () => {
   const { t } = useLanguage()
   const [activeStep, setActiveStep] = useState(0)
+  const [autoEnabled, setAutoEnabled] = useState(false)
+  const [manualOverride, setManualOverride] = useState(false)
+  const sectionRef = useRef<HTMLElement>(null)
+
+  useEffect(() => {
+    const section = sectionRef.current
+    if (!section) return
+
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    let inViewport = false
+    const sync = () => setAutoEnabled(inViewport && !document.hidden && !motion.matches)
+    const observer = new IntersectionObserver(([entry]) => {
+      inViewport = entry.isIntersecting
+      if (!inViewport) setManualOverride(false)
+      sync()
+    }, { threshold: 0.2 })
+
+    observer.observe(section)
+    document.addEventListener('visibilitychange', sync)
+    motion.addEventListener('change', sync)
+    return () => {
+      observer.disconnect()
+      document.removeEventListener('visibilitychange', sync)
+      motion.removeEventListener('change', sync)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (!autoEnabled || manualOverride) return
+    const timer = window.setInterval(() => setActiveStep((step) => (step + 1) % 4), 4800)
+    return () => window.clearInterval(timer)
+  }, [autoEnabled, manualOverride])
+
+  const selectStep = (index: number) => {
+    setManualOverride(true)
+    setActiveStep(index)
+  }
 
   const steps = [
     {
@@ -50,7 +87,7 @@ export const HowItWorksSection: React.FC = () => {
   ]
 
   return (
-    <section id="how-it-works" className="landing-how-dark-section" aria-labelledby="how-it-works-heading">
+    <section ref={sectionRef} id="how-it-works" className="landing-how-dark-section" aria-labelledby="how-it-works-heading">
       <div className="landing-how-dark-container">
         {/* Dark Story Transition Eyebrow & Statement */}
         <div className="landing-dark-header reveal-on-scroll">
@@ -67,7 +104,7 @@ export const HowItWorksSection: React.FC = () => {
         </div>
 
         {/* 7-Step Continuous Connected Workflow Line */}
-        <div className="how-connected-track-wrapper reveal-on-scroll reveal-delay-1" role="region" aria-label={t('landing.howItWorks.trackAriaLabel', 'Connected Audit Workflow Stages')}>
+        <div className="how-connected-track-wrapper reveal-on-scroll reveal-delay-1" role="region" aria-label={t('landing.howItWorks.trackAriaLabel', 'Connected Audit Workflow Stages')} style={{ '--workflow-progress': `${(activeStep / (steps.length - 1)) * 100}%` } as React.CSSProperties}>
           <div className="how-track-line" aria-hidden="true" />
 
           <div className="how-steps-scroll" role="list">
@@ -80,11 +117,12 @@ export const HowItWorksSection: React.FC = () => {
                   key={step.num}
                   role="listitem"
                   className={`how-track-node ${isSelected ? 'active' : ''}`}
-                  onClick={() => setActiveStep(idx)}
+                  style={{ '--stage-index': idx } as React.CSSProperties}
+                  onClick={() => selectStep(idx)}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter' || e.key === ' ') {
                       e.preventDefault()
-                      setActiveStep(idx)
+                      selectStep(idx)
                     }
                   }}
                   tabIndex={0}
@@ -105,7 +143,7 @@ export const HowItWorksSection: React.FC = () => {
         </div>
 
         {/* Active Stage Deep-Dive Card */}
-        <div className="how-dark-detail-card reveal-on-scroll reveal-delay-2" aria-live="polite">
+        <div className="how-dark-detail-card reveal-on-scroll reveal-delay-2" aria-live={autoEnabled && !manualOverride ? 'off' : 'polite'}>
           <div className="dark-card-left">
             <div className="dark-card-tag-row">
               <span className="dark-card-step-badge">
@@ -127,7 +165,7 @@ export const HowItWorksSection: React.FC = () => {
               <button
                 type="button"
                 className="dark-next-step-btn"
-                onClick={() => setActiveStep((prev) => prev + 1)}
+                onClick={() => selectStep(activeStep + 1)}
               >
                 <span>{t('landing.nextStage', 'Next Stage')}</span>
                 <ArrowRight size={14} />

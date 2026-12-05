@@ -113,7 +113,7 @@
 }
 
 .signup-tab-badge {
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -141,7 +141,8 @@
 }
 
 .signup-tab-desc {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
   color: var(--color-slate-600, #475569);
   line-height: 1.4;
   margin: 0;
@@ -197,7 +198,7 @@
 }
 
 .signup-panel-title {
-  font-size: 0.8125rem;
+  font-size: 0.875rem;
   font-weight: 700;
   color: var(--color-slate-700, #334155);
   text-transform: uppercase;
@@ -310,7 +311,7 @@
 }
 
 .prep-step-content p {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   color: var(--color-slate-600, #475569);
   margin: 0;
   line-height: 1.4;
@@ -336,7 +337,7 @@
   }
 
   .signup-tab-desc {
-    font-size: 0.7rem;
+    font-size: 0.875rem;
   }
 
   .signup-invitation-scope-card {

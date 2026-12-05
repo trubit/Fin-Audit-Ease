@@ -1,6 +1,7 @@
 import React from 'react'
 import { History, KeyRound, UserCheck } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
+import { splitLandingHeading } from './splitLandingHeading'
 import './SecuritySection.css'
 
 export const SecuritySection: React.FC = () => {
@@ -36,7 +37,7 @@ export const SecuritySection: React.FC = () => {
             <span>{t('landing.security.eyebrow')}</span>
           </div>
           <h2 id="security-heading" className="landing-section-title">
-            {t('landing.security.heading')}
+            {splitLandingHeading(t('landing.security.heading'), 'Security built on clarity and control.', 'and control.')}
           </h2>
           <p className="landing-section-subtitle">
             {t('landing.security.subtitle')}

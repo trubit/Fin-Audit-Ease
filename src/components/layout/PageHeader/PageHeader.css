@@ -85,6 +85,12 @@
     align-items: stretch;
   }
 
+  .page-header-titles {
+    flex: 0 1 auto;
+    min-width: 0;
+    width: 100%;
+  }
+
   .page-header-title {
     font-size: var(--font-size-xl);
   }

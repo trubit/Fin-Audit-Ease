@@ -98,7 +98,15 @@
   color: var(--brand-green-700, #146c43);
   font-weight: 600;
   letter-spacing: 0.01em;
-  white-space: nowrap;
+  white-space: normal;
+}
+
+@media (max-width: 640px) {
+  .admin-auth-header-container { padding-inline: 1rem; gap: .5rem; }
+  .admin-auth-header-brand { min-width: 0; }
+  .admin-auth-header-brand-text { min-width: 0; }
+  .admin-auth-header-subtitle { font-size: .6rem; line-height: 1.25; }
+  .admin-auth-header-actions { flex-shrink: 0; }
 }
 
 /* Right: Language Selector Container */

@@ -1,0 +1,330 @@
+/* Shared visual system for the public site and the two independent platforms. */
+:root {
+  --surface-border: var(--border-card);
+  --surface-shadow: var(--shadow-card);
+  --surface-shadow-hover: var(--shadow-card-hover);
+}
+
+.app-layout-main,
+.admin-layout-main {
+  background: var(--bg-app);
+}
+
+.app-layout-main :is(.page-container, .dashboard-root, .weekly-page-root),
+.admin-layout-main :is(.admin-page, .admin-dashboard) {
+  min-width: 0;
+}
+
+.app-layout-main :is(.card, .dashboard-metric-card, .dashboard-operation-card, .dashboard-engagement-card,
+  .audit-request-item-card, .review-item-card, .engagement-item-card, .asset-card, .weekly-metric-card,
+  .notification-card, .profile-card, .audit-engagement-select-card, .audit-engagement-header-card,
+  .comm-workspace-card, .audit-manager-metric-card, .audit-manager-card, .acc-manager-metric-card,
+  .acc-manager-card, .audit-timeline-card, .review-section-card, .review-notes-card, .rec-card,
+  .version-history-card, .checklist-meta-card, .checklist-table-card),
+.admin-layout-main :is(.card, .admin-kpi-card, .admin-metric-card, .admin-controls-card, .admin-table-card) {
+  background: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.app-layout-main :is(.dashboard-metric-card, .dashboard-operation-card, .dashboard-engagement-card,
+  .audit-request-item-card, .review-item-card, .engagement-item-card, .asset-card, .weekly-metric-card,
+  .notification-card, .audit-manager-metric-card, .acc-manager-metric-card, .rec-card),
+.admin-layout-main :is(.admin-kpi-card, .admin-metric-card) {
+  padding: clamp(1.25rem, 2vw, 1.75rem);
+}
+
+.app-layout-main :is(.dashboard-metric-card, .dashboard-operation-card, .dashboard-engagement-card,
+  .audit-request-item-card, .review-item-card, .engagement-item-card, .asset-card, .weekly-metric-card,
+  .notification-card, .audit-manager-metric-card, .acc-manager-metric-card, .rec-card):hover,
+.admin-layout-main :is(.admin-kpi-card, .admin-metric-card):hover {
+  border-color: var(--brand-green-200);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.app-layout-main .notification-card.unread {
+  background: var(--brand-green-50);
+  border-color: var(--brand-green-200);
+  border-left: 4px solid var(--green-deep);
+}
+
+.app-layout-main .notification-card.read { border-left: 4px solid transparent; }
+.app-layout-main .engagement-item-card.is-completed { background: var(--warm-white); }
+
+.app-layout-main :is(.dashboard-chart-card, .empty-state-card) {
+  background: #fff;
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.app-layout-main .empty-state-icon {
+  background: var(--brand-green-50);
+  color: var(--green-deep);
+  border-radius: 12px;
+}
+
+.app-layout-main .empty-state-title { color: var(--brand-green-950); }
+.app-layout-main .attention-card { border-radius: 12px; box-shadow: var(--shadow-card); }
+.app-layout-main .attention-card:hover { box-shadow: var(--shadow-card-hover); }
+
+.app-layout-main :is(.page-container-title, .page-header-title, .dashboard-section-title,
+  .audit-manager-card-title, .acc-manager-card-title),
+.admin-layout-main :is(.admin-page-title, .admin-title, .admin-kpi-value, .admin-metric-value) {
+  color: var(--brand-green-950);
+  letter-spacing: -0.025em;
+}
+
+.app-layout-main :is(.dashboard-section-header, .page-container-header, .page-header-root),
+.admin-layout-main .admin-page-header {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.app-layout-main :is(.table-container, .asset-table-wrapper, .audit-manager-table-wrapper),
+.admin-layout-main :is(.admin-table-card, .admin-table-wrapper) {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.app-layout-main :is(.table th, .asset-table th, .audit-manager-table th),
+.admin-layout-main .admin-table th {
+  background: var(--bg-table-head);
+  color: var(--color-slate-700);
+}
+
+.app-layout-main :is(.table td, .asset-table td, .audit-manager-table td),
+.admin-layout-main .admin-table td {
+  border-bottom-color: var(--border-subtle);
+}
+
+.app-sidebar,
+.admin-sidebar,
+.app-header,
+.admin-header {
+  background: #fff;
+  border-color: var(--border-subtle);
+}
+
+.app-sidebar-role-card,
+.admin-sidebar-role-card {
+  box-shadow: none;
+  border-color: var(--brand-green-200);
+}
+
+body:has(.landing-page) .app-header {
+  background: rgba(255, 255, 255, .96);
+  border-bottom-color: var(--border-card);
+  box-shadow: 0 2px 14px rgba(13, 56, 38, .04);
+}
+
+body:has(.landing-page) .app-header-nav-links .btn-primary { border-radius: 9px; }
+body:has(.landing-page) .app-header-nav-link { color: var(--color-slate-700); }
+body:has(.landing-page) .app-footer { background: var(--bg-feature-dark); }
+
+.app-layout-main :is(.input, input:not([type='checkbox']):not([type='radio']), select, textarea),
+.admin-layout-main :is(input:not([type='checkbox']):not([type='radio']), select, textarea),
+.auth-page-wrapper :is(input:not([type='checkbox']):not([type='radio']), select, textarea),
+.admin-login-page-wrapper :is(input:not([type='checkbox']):not([type='radio']), select, textarea) {
+  border-radius: 9px;
+  font-family: var(--font-body);
+}
+
+.app-layout-main :is(input, select, textarea):focus-visible,
+.admin-layout-main :is(input, select, textarea):focus-visible,
+.auth-page-wrapper :is(input, select, textarea):focus-visible,
+.admin-login-page-wrapper :is(input, select, textarea):focus-visible {
+  outline: 2px solid var(--green-mid);
+  outline-offset: 2px;
+}
+
+.admin-layout-main :is(.admin-modal-card, .admin-table-card),
+.app-layout-main :is(.table-container, .checklist-table-card, .comm-workspace-card) {
+  background: #fff;
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+
+/* Landing page: editorial hierarchy with Manrope controls and supporting copy. */
+.landing-page .landing-hero-section {
+  background: radial-gradient(circle at 50% -10%, rgba(114, 212, 165, .29), transparent 50%), var(--bg-hero);
+  padding: clamp(3.5rem, 5vw, 5rem) 1.5rem clamp(3.5rem, 5vw, 5rem);
+}
+
+.landing-page .landing-hero-container {
+  max-width: 78rem;
+}
+
+.landing-page .landing-hero-copy {
+  max-width: 74rem;
+}
+
+.landing-page .landing-hero-title {
+  max-width: 18ch;
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  font-size: clamp(3.5rem, 6.2vw, 5.75rem);
+  line-height: .98;
+  letter-spacing: -.045em;
+  color: var(--brand-green-950);
+  text-wrap: balance;
+}
+
+.landing-page .landing-hero-subtitle {
+  max-width: 43rem;
+  color: var(--color-slate-700);
+  font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+  line-height: 1.7;
+}
+
+.landing-page .landing-hero-ctas { gap: .75rem; }
+.landing-page :is(.landing-hero-btn-primary, .landing-hero-btn-secondary) {
+  min-height: 3.5rem;
+  border-radius: 10px;
+  padding: .85rem 1.55rem;
+  font-weight: 700;
+}
+.landing-page .landing-hero-btn-primary { box-shadow: 0 6px 18px rgba(13, 56, 38, .14); }
+.landing-page .landing-hero-btn-secondary { background: rgba(255, 255, 255, .75); }
+
+.landing-page :is(.landing-section-title, .landing-dark-title, .landing-faq-title,
+  .final-cta-title, .climax-phrase) {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  letter-spacing: -.03em;
+  line-height: 1.08;
+}
+
+.landing-page .landing-section-title { color: var(--brand-green-950); }
+.landing-page :is(.landing-section-subtitle, .landing-dark-subtitle, .landing-faq-subtitle) {
+  line-height: 1.68;
+  margin-inline: auto;
+}
+
+.landing-page :is(.landing-story-section, .landing-roles-section, .landing-faq-section) {
+  background: #fff;
+}
+.landing-page :is(.landing-solution-section, .landing-lang-section) {
+  background: var(--bg-section-alt);
+}
+.landing-page .landing-cap-section { background: var(--bg-section-accent); }
+.landing-page .landing-sec-section {
+  background: var(--bg-feature-dark);
+  border-color: transparent;
+}
+.landing-page .landing-sec-section :is(.landing-section-title, .landing-section-subtitle) { color: #fff; }
+.landing-page .landing-sec-section .landing-section-subtitle { color: var(--color-slate-300); }
+.landing-page .landing-sec-section .landing-section-pill {
+  background: rgba(61, 190, 128, .16);
+  border-color: rgba(114, 212, 165, .25);
+  color: var(--brand-green-200);
+}
+.landing-page .landing-sec-card {
+  background: #14243a;
+  border-color: rgba(168, 232, 200, .16);
+  box-shadow: none;
+}
+.landing-page .landing-sec-card:hover { border-color: var(--brand-green-300); }
+.landing-page .sec-card-title { color: #fff; }
+.landing-page .sec-card-desc { color: var(--color-slate-300); }
+.landing-page .sec-card-icon-wrap {
+  background: rgba(61, 190, 128, .14);
+  border-color: rgba(168, 232, 200, .2);
+  color: var(--brand-green-200);
+}
+.landing-page .landing-final-cta-section { background: var(--bg-section-accent); }
+
+.landing-page :is(.landing-timeline-card, .cap-cluster-card, .landing-role-card,
+  .landing-lang-card, .hero-slider, .faq-item) {
+  border-color: var(--border-card);
+  border-radius: 14px;
+  box-shadow: var(--shadow-card);
+}
+.landing-page :is(.landing-timeline-card, .cap-cluster-card, .landing-role-card,
+  .landing-lang-card, .faq-item):hover { box-shadow: var(--shadow-card-hover); }
+.landing-page .landing-problem-timeline-wrap { background: transparent; border: 0; padding: 0; }
+.landing-page .hero-slider { box-shadow: 0 18px 48px rgba(13, 56, 38, .1); }
+.landing-page .hero-slider-title { font-family: var(--font-editorial); font-size: clamp(2rem, 3.1vw, 3rem); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .landing-page .landing-hero-copy { animation: premium-enter 620ms cubic-bezier(.22, 1, .36, 1) both; }
+  .landing-page .landing-hero-workspace { animation: premium-enter 720ms cubic-bezier(.22, 1, .36, 1) 100ms both; }
+  .auth-page-wrapper .auth-card-container,
+  .admin-login-page-wrapper .admin-login-card-container { animation: premium-enter 520ms cubic-bezier(.22, 1, .36, 1) both; }
+}
+
+@keyframes premium-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Shared authentication treatment; form logic and redirects stay in their pages. */
+.auth-page-wrapper { background: radial-gradient(circle at 50% 2%, rgba(114, 212, 165, .2), transparent 38%), var(--bg-auth); }
+.auth-page-wrapper .auth-page-header { background: rgba(255, 255, 255, .94); }
+.auth-page-wrapper .auth-card-container,
+.admin-login-page-wrapper .admin-login-card-container {
+  background: #fff;
+  border: 1px solid var(--border-card);
+  border-radius: 16px;
+  box-shadow: 0 18px 54px rgba(13, 56, 38, .1);
+}
+.auth-page-wrapper .auth-card-title { color: var(--brand-green-950); }
+.auth-page-wrapper .auth-card-subtitle { color: var(--color-slate-700); }
+.auth-page-wrapper .auth-card-subtitle { font-weight: 500; }
+.auth-page-wrapper .auth-card-footer { border-top-color: var(--border-subtle); }
+.auth-page-wrapper :is(.signup-tab-btn, .signup-tab-panel) { border-radius: 12px; }
+.auth-page-wrapper :is(.input, .password-input-field) {
+  min-height: 2.875rem;
+  font-size: 1rem;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
+}
+.auth-page-wrapper :is(.input, .password-input-field):hover:not(:disabled) { border-color: var(--brand-green-300); }
+.auth-page-wrapper .signup-tab-btn { transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast); }
+.admin-login-page-wrapper { background: radial-gradient(circle at 50% 0%, rgba(114, 212, 165, .18), transparent 42%), var(--bg-auth); }
+
+/* Documentation is a reading surface, separate from operational typography. */
+.docs-page { background: var(--bg-document); }
+.docs-page .docs-hero { background: var(--bg-section-accent); }
+.docs-page :is(.docs-hero-title, .landing-section-title, .docs-footer-cta-inner h2) {
+  font-family: var(--font-editorial);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.025em;
+  color: var(--brand-green-950);
+}
+.docs-page :is(.docs-hero-subtitle, .landing-section-subtitle) {
+  font-family: var(--font-editorial);
+  font-size: clamp(1.125rem, 1.5vw, 1.3rem);
+  line-height: 1.65;
+  max-width: 46rem;
+}
+.docs-page :is(.docs-quick-nav, .docs-quick-link, button, label) { font-family: var(--font-body); }
+.docs-page .docs-quick-link { border-radius: 8px; }
+.docs-page :is(.landing-section-subtitle, .docs-hero-subtitle) { color: var(--color-slate-700); }
+.docs-page :is(.landing-section-pill, .docs-quick-link) { font-weight: 700; }
+.docs-page :is(.timeline-card-desc, .cluster-subtitle, .cap-detail-desc, .role-card-desc,
+  .sec-card-desc, .prep-card-desc, .request-card-desc, .review-card-desc) {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+  .landing-page .landing-hero-title { font-size: clamp(3rem, 10vw, 5.25rem); }
+  .landing-page .landing-hero-section { padding: 3.5rem 1rem 3rem; }
+  .app-layout-main :is(.dashboard-metrics-grid, .dashboard-operations-grid, .dashboard-engagements-grid,
+    .engagements-grid, .review-cards-grid, .audit-requests-cards-grid),
+  .admin-layout-main :is(.admin-kpi-grid, .admin-metrics-grid) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .app-layout-main :is(.page-container-actions, .page-header-actions) { max-width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-page :is(.landing-timeline-card, .cap-cluster-card, .landing-role-card,
+    .landing-lang-card, .faq-item) { transition: none; }
+}

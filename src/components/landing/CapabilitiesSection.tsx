@@ -7,6 +7,7 @@ import {
   ArrowRight
 } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
+import { splitLandingHeading } from './splitLandingHeading'
 import './CapabilitiesSection.css'
 
 export const CapabilitiesSection: React.FC = () => {
@@ -52,7 +53,7 @@ export const CapabilitiesSection: React.FC = () => {
             <span>{t('landing.capabilities.eyebrow')}</span>
           </div>
           <h2 id="capabilities-heading" className="landing-section-title">
-            {t('landing.capabilities.heading')}
+            {splitLandingHeading(t('landing.capabilities.heading'), 'From preparation to a clear decision.', 'decision.')}
           </h2>
           <p className="landing-section-subtitle">
             {t('landing.capabilities.subtitle')}

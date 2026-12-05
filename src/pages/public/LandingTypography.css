@@ -5,7 +5,7 @@
 }
 
 .landing-page :is(h1, h2, h3, h4) {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   text-wrap: balance;
 }
 
@@ -14,11 +14,12 @@
 }
 
 .landing-page .landing-hero-title {
-  max-width: 15ch;
-  font-size: clamp(2.75rem, 5.9vw, 5rem);
+  max-width: 18ch;
+  font-family: var(--font-editorial);
+  font-size: clamp(3.5rem, 6.2vw, 5.75rem);
   font-weight: 700;
-  line-height: 1.09;
-  letter-spacing: -0.048em;
+  line-height: .98;
+  letter-spacing: -.045em;
   margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
 }
 
@@ -41,11 +42,26 @@
   margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
 }
 
+.landing-page :is(.landing-solution-section, .landing-cap-section, .landing-lang-section, .landing-sec-section) .landing-section-header {
+  max-width: 68rem;
+}
+
+.landing-page :is(.landing-solution-section, .landing-cap-section, .landing-lang-section, .landing-sec-section) .landing-section-subtitle {
+  margin-inline: auto;
+}
+
+@media (max-width: 999px) {
+  .landing-title-break {
+    display: none;
+  }
+}
+
 .landing-page :is(.landing-section-title, .landing-dark-title, .landing-faq-title) {
-  font-size: clamp(2rem, 3.6vw, 3.25rem);
+  font-family: var(--font-editorial);
+  font-size: clamp(2.35rem, 4vw, 3.8rem);
   font-weight: 700;
-  line-height: 1.16;
-  letter-spacing: -0.037em;
+  line-height: 1.08;
+  letter-spacing: -.03em;
 }
 
 .landing-page :is(.landing-section-subtitle, .landing-dark-subtitle, .landing-faq-subtitle) {
@@ -56,7 +72,7 @@
 }
 
 .landing-page :is(.landing-section-pill, .landing-dark-pill, .landing-faq-eyebrow) {
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-weight: 700;
   letter-spacing: 0.075em;
 }
@@ -69,8 +85,8 @@
 }
 
 .landing-page :is(.timeline-card-desc, .cluster-subtitle, .cap-detail-desc, .role-card-desc, .sec-card-desc) {
-  font-size: 0.9375rem;
-  font-weight: 400;
+  font-size: 1rem;
+  font-weight: 500;
   line-height: 1.65;
 }
 
@@ -110,15 +126,16 @@
 }
 
 .landing-page .faq-answer-text {
-  font-size: 0.9375rem;
+  font-size: 1rem;
   line-height: 1.7;
 }
 
 .landing-page :is(.climax-phrase, .final-cta-title) {
-  font-size: clamp(2rem, 4vw, 3.375rem);
-  font-weight: 600;
-  line-height: 1.2;
-  letter-spacing: -0.035em;
+  font-family: var(--font-editorial);
+  font-size: clamp(2.35rem, 4.4vw, 4rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.03em;
 }
 
 .landing-page .final-cta-subtitle {

@@ -3,6 +3,14 @@
   background-color: var(--bg-app, #fafaf7);
 }
 
+/* Reading headers and timeline rows stay still; existing visual cards reveal on view. */
+.docs-page :is(.landing-section-header, .landing-trail-dark-header, .trail-event-row).reveal-on-scroll {
+  opacity: 1;
+  transform: none;
+  transition: none;
+  will-change: auto;
+}
+
 .docs-hero {
   background: linear-gradient(180deg, var(--green-light, #e8f5ee) 0%, var(--warm-white, #fafaf7) 100%);
   border-bottom: 1px solid var(--border, #e2e8e4);
@@ -83,10 +91,15 @@
   background-color: #ffffff;
   border: 1px solid var(--border, #e2e8e4);
   color: var(--charcoal, #1c1c1c);
-  font-size: var(--font-size-xs, 0.8125rem);
+  font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
-  transition: all var(--transition-fast);
+  transition: color var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.docs-quick-link:focus-visible {
+  outline: 2px solid var(--green-deep);
+  outline-offset: 3px;
 }
 
 .docs-quick-link:hover {
@@ -139,8 +152,13 @@
   }
 
   .docs-quick-link {
-    font-size: 0.78rem;
-    padding: 0.45rem 0.75rem;
+    font-size: 0.875rem;
+    padding: 0.625rem 0.8rem;
   }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-quick-link { transition: none; }
+  .docs-quick-link:hover { transform: none; }
 }
 

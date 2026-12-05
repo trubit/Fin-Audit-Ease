@@ -9,7 +9,6 @@ import {
   RequestSection,
   DocumentSection,
   ReviewSection,
-  AuditTrailSection,
 } from '@/components/landing'
 import './DocumentationPage.css'
 
@@ -29,7 +28,7 @@ export const DocumentationPage: React.FC = () => {
     if (el) {
       const headerOffset = 128
       const top = el.getBoundingClientRect().top + window.pageYOffset - headerOffset
-      window.scrollTo({ top, behavior: 'smooth' })
+      window.scrollTo({ top, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' })
     }
   }
 
@@ -76,9 +75,6 @@ export const DocumentationPage: React.FC = () => {
             <a href="#doc-review" onClick={(e) => handleJump(e, 'doc-review')} className="docs-quick-link">
               {t('landing.review.eyebrow', 'Review & Decisions')}
             </a>
-            <a href="#doc-audit-trail" onClick={(e) => handleJump(e, 'doc-audit-trail')} className="docs-quick-link">
-              {t('landing.auditTrail.eyebrow', 'Audit Trail')}
-            </a>
           </nav>
         </div>
       </section>
@@ -101,10 +97,6 @@ export const DocumentationPage: React.FC = () => {
 
       <div id="doc-review">
         <ReviewSection />
-      </div>
-
-      <div id="doc-audit-trail">
-        <AuditTrailSection />
       </div>
 
       <section className="docs-footer-cta" aria-label="Get started with FinAuditEase">

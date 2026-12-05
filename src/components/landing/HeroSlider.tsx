@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef, useCallback } from 'react'
+import React, { useState, useRef, useCallback } from 'react'
 import {
   ChevronLeft,
   ChevronRight,
@@ -65,7 +65,6 @@ const SLIDES: SlideData[] = [
 export const HeroSlider: React.FC = () => {
   const { t } = useLanguage()
   const [currentSlide, setCurrentSlide] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
   const touchStartX = useRef<number | null>(null)
   const sliderRef = useRef<HTMLDivElement>(null)
 
@@ -82,17 +81,6 @@ export const HeroSlider: React.FC = () => {
   const goToSlide = useCallback((index: number) => {
     setCurrentSlide(index)
   }, [])
-
-  // Auto-advance every 5.5 seconds unless paused or reduced motion is preferred
-  useEffect(() => {
-    if (isPaused) return
-
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) return
-
-    const interval = setInterval(nextSlide, 5500)
-    return () => clearInterval(interval)
-  }, [isPaused, nextSlide])
 
   // Keyboard navigation when slider container is focused
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -136,10 +124,6 @@ export const HeroSlider: React.FC = () => {
       aria-label="FinAuditEase Core Story Slides"
       tabIndex={0}
       onKeyDown={handleKeyDown}
-      onMouseEnter={() => setIsPaused(true)}
-      onMouseLeave={() => setIsPaused(false)}
-      onFocus={() => setIsPaused(true)}
-      onBlur={() => setIsPaused(false)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >

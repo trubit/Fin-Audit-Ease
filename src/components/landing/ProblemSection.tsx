@@ -5,6 +5,9 @@ import './ProblemSection.css'
 
 export const ProblemSection: React.FC = () => {
   const { t } = useLanguage()
+  const heading = t('landing.storyProblem.heading')
+  const englishHeading = 'The audit does not start when the auditor arrives.'
+  const finalPhrase = 'auditor arrives.'
 
   const timelineSteps = [
     {
@@ -42,7 +45,9 @@ export const ProblemSection: React.FC = () => {
             <span>{t('landing.storyProblem.eyebrow')}</span>
           </div>
           <h2 id="story-problem-heading" className="landing-section-title">
-            {t('landing.storyProblem.heading')}
+            {heading === englishHeading ? (
+              <>{heading.slice(0, -finalPhrase.length)}<br className="landing-problem-heading-break" />{heading.slice(-finalPhrase.length)}</>
+            ) : heading}
           </h2>
           <p className="landing-section-subtitle">
             {t('landing.storyProblem.subtitle')}

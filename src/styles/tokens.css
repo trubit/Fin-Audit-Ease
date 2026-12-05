@@ -105,14 +105,15 @@
   --color-info-100: #E0F2FE;
   --color-info-50:  #F0F9FF;
 
-  /* Official Global Typography (Manrope Mandatory Implementation) */
-  --font-serif: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Editorial serif is reserved for public storytelling and documentation. */
+  --font-serif: "Times New Roman", Times, serif;
+  --font-editorial: "Times New Roman", Times, serif;
   --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-family-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-family-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-family-serif: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-family-serif: "Times New Roman", Times, serif;
   --font-family-mono: "Manrope", sans-serif;
   --font-mono: "Manrope", sans-serif;
 
@@ -160,11 +161,17 @@
 
   /* Surface & Component Semantic Aliases */
   --bg-app: #f4f7f5;
-  --bg-hero: #fbfaf8;
+  --bg-hero: #e8f5ee;
   --bg-section: #ffffff;
-  --bg-section-alt: #f8f9f6;
-  --bg-section-accent: #eaf3ed;
+  --bg-section-alt: #f6f8f6;
+  --bg-section-accent: #eef4f0;
   --bg-workflow: #0b1320;
+  --bg-feature-dark: #0b1320;
+  --bg-auth: #f1f7f3;
+  --bg-document: #fbfcfa;
+  --border-card: #dce6df;
+  --shadow-card: 0 8px 28px rgba(13, 56, 38, 0.06);
+  --shadow-card-hover: 0 16px 36px rgba(13, 56, 38, 0.1);
   --bg-card: #ffffff;
   --bg-table-head: #edf3ef;
   --bg-table-hover: #f5f9f6;
