@@ -13,13 +13,17 @@ export function useScrollReveal() {
   const currentLang = i18n.language
 
   useEffect(() => {
-    // If user prefers reduced motion, make everything visible immediately
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (prefersReducedMotion) {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const revealAll = () => {
       document.querySelectorAll('.reveal-on-scroll').forEach((el) => {
         el.classList.add('is-visible')
       })
-      return
+    }
+
+    motion.addEventListener('change', revealAll)
+    if (motion.matches || typeof IntersectionObserver === 'undefined') {
+      revealAll()
+      return () => motion.removeEventListener('change', revealAll)
     }
 
     const observer = new IntersectionObserver(
@@ -34,7 +38,7 @@ export function useScrollReveal() {
       },
       {
         rootMargin: '0px 0px -40px 0px',
-        threshold: 0.1,
+        threshold: 0.01,
       }
     )
 
@@ -57,6 +61,7 @@ export function useScrollReveal() {
     return () => {
       cancelAnimationFrame(timer)
       observer.disconnect()
+      motion.removeEventListener('change', revealAll)
     }
   }, [currentLang])
 }

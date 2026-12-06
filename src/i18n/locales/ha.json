@@ -1046,6 +1046,10 @@
       "pill": "WURIN AIKIN BINCIKEN KUƊI MAI TSARO"
     },
     "slider": {
+      "carouselLabel": "Hotunan FinAuditEase",
+      "slideNavigation": "Zaɓi hoto",
+      "pauseSlide": "Dakatar da juyawar hoto",
+      "resumeSlide": "Ci gaba da juyawar hoto",
       "slide1Tag": "Shiri Mai Ci Gaba",
       "slide1Title": "Yi shiri kafin a fara binciken kuɗi.",
       "slide1Desc": "Tsara binciken mako-mako, rufe asusun ƙarshen wata, da shirye-shiryen bincike a duk shekara.",

@@ -1046,6 +1046,10 @@
       "pill": "SECURE AUDIT WORKSPACE"
     },
     "slider": {
+      "carouselLabel": "FinAuditEase platform slides",
+      "slideNavigation": "Choose slide",
+      "pauseSlide": "Pause slide movement",
+      "resumeSlide": "Continue slide movement",
       "slide1Tag": "Steady Preparation",
       "slide1Title": "Prepare well before audit even begin.",
       "slide1Desc": "Arrange weekly checkpoints, month-end closing, and pre-audit preparation all through the year.",

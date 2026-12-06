@@ -519,6 +519,9 @@
 
 /* Reduced motion preference */
 @media (prefers-reduced-motion: reduce) {
+  .hero-slider-rotation-btn {
+    display: none;
+  }
   .hero-visual-card {
     animation: none;
   }
@@ -546,6 +549,11 @@
 }
 
 @media (max-width: 560px) {
+  .hero-slider-controls {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
   .hero-slider-content {
     padding: 2rem 1.25rem;
   }

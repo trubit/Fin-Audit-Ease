@@ -1046,6 +1046,10 @@
       "pill": "GBỌ̀NGÀN ÀYẸ̀WÒ OWÓ TÓ LÁBÒ"
     },
     "slider": {
+      "carouselLabel": "Àwọn àkọsílẹ̀ FinAuditEase",
+      "slideNavigation": "Yan àkọsílẹ̀",
+      "pauseSlide": "Dá ìyípo àkọsílẹ̀ dúró",
+      "resumeSlide": "Tẹ̀síwájú ìyípo àkọsílẹ̀",
       "slide1Tag": "Ìmúrasílẹ̀ Láìdúró",
       "slide1Title": "Múra sílẹ̀ kí àyẹ̀wò tó dé.",
       "slide1Desc": "Tò àwọn àyẹ̀wò ọ̀sọ̀ọ̀sẹ̀, ìparí oṣù, àti ìmúrasílẹ̀ ṣáájú àyẹ̀wò jálẹ̀ ọdún.",

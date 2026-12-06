@@ -1046,6 +1046,10 @@
       "pill": "EBE ỌRỤ NNYOCHA EGO NWEREREN CHEKWA"
     },
     "slider": {
+      "carouselLabel": "Ngosipụta FinAuditEase",
+      "slideNavigation": "Họrọ slide",
+      "pauseSlide": "Kwụsị ntụgharị slide",
+      "resumeSlide": "Malitegharịa ntụgharị slide",
       "slide1Tag": "Nkwadebe Na-aga N'ihu",
       "slide1Title": "Kwadebe tupu nnyocha amalite.",
       "slide1Desc": "Hazi nlele kwa izu, mmechi ngwụcha ọnwa, na nkwadebe nnyocha n'ime afọ dum.",

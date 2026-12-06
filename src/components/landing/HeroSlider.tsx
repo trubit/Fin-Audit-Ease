@@ -1,4 +1,4 @@
-import React, { useState, useRef, useCallback } from 'react'
+import React, { useState, useRef, useCallback, useEffect } from 'react'
 import {
   ChevronLeft,
   ChevronRight,
@@ -12,6 +12,8 @@ import {
   ShieldCheck,
   Clock,
   UserCheck,
+  Pause,
+  Play,
 } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
 import './HeroSlider.css'
@@ -65,6 +67,12 @@ const SLIDES: SlideData[] = [
 export const HeroSlider: React.FC = () => {
   const { t } = useLanguage()
   const [currentSlide, setCurrentSlide] = useState(0)
+  const [inView, setInView] = useState(false)
+  const [tabVisible, setTabVisible] = useState(() => !document.hidden)
+  const [reducedMotion, setReducedMotion] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const [hoverPaused, setHoverPaused] = useState(false)
+  const [focusStopped, setFocusStopped] = useState(false)
+  const [userPaused, setUserPaused] = useState(false)
   const touchStartX = useRef<number | null>(null)
   const sliderRef = useRef<HTMLDivElement>(null)
 
@@ -81,6 +89,60 @@ export const HeroSlider: React.FC = () => {
   const goToSlide = useCallback((index: number) => {
     setCurrentSlide(index)
   }, [])
+
+  useEffect(() => {
+    const slider = sliderRef.current
+    if (!slider) return
+
+    if (typeof IntersectionObserver === 'undefined') {
+      const checkView = () => {
+        const rect = slider.getBoundingClientRect()
+        setInView(rect.bottom > 0 && rect.top < window.innerHeight)
+      }
+      checkView()
+      window.addEventListener('scroll', checkView, { passive: true })
+      window.addEventListener('resize', checkView)
+      return () => {
+        window.removeEventListener('scroll', checkView)
+        window.removeEventListener('resize', checkView)
+      }
+    }
+
+    const observer = new IntersectionObserver(([entry]) => {
+      setInView(entry.isIntersecting)
+    }, { threshold: 0.1 })
+    observer.observe(slider)
+    return () => observer.disconnect()
+  }, [])
+
+  useEffect(() => {
+    const motion = window.matchMedia('(prefers-reduced-motion: reduce)')
+    const updateMotion = () => setReducedMotion(motion.matches)
+    const updateVisibility = () => setTabVisible(!document.hidden)
+    motion.addEventListener('change', updateMotion)
+    document.addEventListener('visibilitychange', updateVisibility)
+    return () => {
+      motion.removeEventListener('change', updateMotion)
+      document.removeEventListener('visibilitychange', updateVisibility)
+    }
+  }, [])
+
+  const autoRotating = inView && tabVisible && !reducedMotion && !hoverPaused && !focusStopped && !userPaused
+
+  useEffect(() => {
+    if (!autoRotating) return
+    const timer = window.setInterval(nextSlide, 5500)
+    return () => window.clearInterval(timer)
+  }, [autoRotating, nextSlide])
+
+  const toggleRotation = () => {
+    if (userPaused || focusStopped) {
+      setUserPaused(false)
+      setFocusStopped(false)
+    } else {
+      setUserPaused(true)
+    }
+  }
 
   // Keyboard navigation when slider container is focused
   const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -121,15 +183,18 @@ export const HeroSlider: React.FC = () => {
       className="hero-slider"
       role="region"
       aria-roledescription="carousel"
-      aria-label="FinAuditEase Core Story Slides"
+      aria-label={t('landing.slider.carouselLabel')}
       tabIndex={0}
       onKeyDown={handleKeyDown}
+      onMouseEnter={() => setHoverPaused(true)}
+      onMouseLeave={() => setHoverPaused(false)}
+      onFocusCapture={() => setFocusStopped(true)}
       onTouchStart={handleTouchStart}
       onTouchEnd={handleTouchEnd}
     >
       <div className="hero-slider-inner">
         {/* Left Side: Editorial Story Typography */}
-        <div className="hero-slider-content" aria-live="polite">
+        <div className="hero-slider-content" aria-live={autoRotating ? 'off' : 'polite'}>
           <div className="hero-slider-badge">
             <span>{t(activeSlide.tagKey)}</span>
           </div>
@@ -141,6 +206,14 @@ export const HeroSlider: React.FC = () => {
           {/* Slide Navigation Controls */}
           <div className="hero-slider-controls">
             <div className="hero-slider-arrows">
+              <button
+                type="button"
+                className="hero-slider-btn hero-slider-rotation-btn"
+                onClick={toggleRotation}
+                aria-label={userPaused || focusStopped ? t('landing.slider.resumeSlide') : t('landing.slider.pauseSlide')}
+              >
+                {userPaused || focusStopped ? <Play size={18} aria-hidden="true" /> : <Pause size={18} aria-hidden="true" />}
+              </button>
               <button
                 type="button"
                 className="hero-slider-btn prev"
@@ -160,7 +233,7 @@ export const HeroSlider: React.FC = () => {
             </div>
 
             {/* Pagination Indicators */}
-            <div className="hero-slider-indicators" role="tablist" aria-label="Slider navigation dots">
+            <div className="hero-slider-indicators" role="tablist" aria-label={t('landing.slider.slideNavigation')}>
               {SLIDES.map((slide, idx) => (
                 <button
                   key={slide.id}
@@ -171,7 +244,6 @@ export const HeroSlider: React.FC = () => {
                   aria-selected={idx === currentSlide}
                   aria-label={t('landing.slider.goToSlide', { number: idx + 1 })}
                 >
-                  <span className="sr-only">Slide {idx + 1}</span>
                 </button>
               ))}
             </div>
