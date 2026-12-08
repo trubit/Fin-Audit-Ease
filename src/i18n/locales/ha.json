@@ -1031,7 +1031,20 @@
     }
   },
   "landing": {
+    "overview": {
+      "multilingual": "Zaɓi Turanci, Yarbanci, Inyamuranci, Hausa ko Pidgin na Najeriya don wurin aikinka.",
+      "eyebrow": "Bayani a taƙaice",
+      "heading": "Yadda FinAuditEase ke taimaka muku wajen binciken kuɗi",
+      "storyProblem": "Jerin ayyukan ƙarshen wata, daidaita asusu da tattara takardun shaida suna buƙatar kulawa tun kafin a fara binciken kuɗi.",
+      "solution": "Ma’aikatan asusu da masu binciken kuɗi suna aiki a wuri ɗaya daga shiri har zuwa amincewa ta ƙarshe.",
+      "howItWorks": "Bi buƙata daga lokacin da aka ɗora wa mutum aikinta har zuwa karɓar shaida, nazari da rubuta shawara.",
+      "capabilities": "Tsara jerin ayyuka, raba buƙatu ga ma’aikata sannan a haɗa kowace takarda da aikin da take tallafawa.",
+      "security": "Abin da kowa zai iya gani ya danganta da matsayinsa da binciken da aka ba shi. Ana rubuta muhimman ayyuka da sakamakon nazari.",
+      "explore": "Kara karantawa",
+      "back": "Koma ga taƙaitaccen bayani"
+    },
     "hero": {
+      "photoAlt": "Abokan aiki biyu suna amfani da kalkuleta don duba lambobin da ke cikin rahoton da aka buga.",
       "eyebrow": "Tsarin binciken kuɗi, daga shiri har zuwa kammalawa",
       "heading": "Binciken kuɗi bai kamata ya fara da hargitsi ba.",
       "subtitle": "FinAuditEase yana taimaka wa ƙungiyoyin lissafin kuɗi yin shiri a duk tsawon shekara kuma yana ba masu bincike da ƙungiyoyin lissafin kuɗi wuri ɗaya da aka tsara don gudanar da buƙatu, takardu, bita, da cikakken tarihin bincike.",
@@ -1293,6 +1306,7 @@
       "event7Meta": "Tarihin Aiki Zai Ci gaba da Kasancewa Har Abada"
     },
     "multilingual": {
+      "selectLanguage": "Zaɓi {{language}}",
       "eyebrow": "Goyan Bayan Harsuna Daban-daban",
       "heading": "Yi aiki a cikin harshen da ya fi dacewa da kai.",
       "subtitle": "FinAuditEase yana goyan bayan English, Èdè Yorùbá, Asụsụ Igbo, Harshen Hausa, da Nigerian Pidgin a kan dukkan shafuka.",
@@ -1326,7 +1340,7 @@
     "roles": {
       "eyebrow": "Fayyace Matsayin Aiki",
       "heading": "Matsayin aiki mai bayyana ga kowane mai ruwa da tsaki.",
-      "subtitle": "Wurin aiki guda ga masu bincike, ƙungiyar lissafi da masu sa ido.",
+      "subtitle": "Wuri ɗaya ga masu binciken kuɗi, ƙungiyoyin lissafi da manajoji.",
       "auditorTitle": "Mai Binciken Kuɗi",
       "auditorDesc": "Yana kula da ayyukan bincike, buƙatu da shawarwarin bita.",
       "accountingTitle": "Ƙungiyar Lissafin Kuɗi",
@@ -1361,7 +1375,7 @@
       "authHeading": "Hanyoyin Shiga Asusu",
       "securityHeading": "Amincewa da Tsaro",
       "rights": "Dukkan haƙƙoƙi an kiyaye su. Sabi Africa Innovations Limited.",
-      "privacyNotice": "Babu adana bayanan sirri ba tare da rufin asiri ba a cikin burauza. Kariyar rashin aiki na aiki."
+      "privacyNotice": "Kula da izini bisa matsayi, keɓance ayyukan bincike, da rajistar ayyuka ta tsari suna kare bayanan binciken kuɗi daga farko har ƙarshe."
     },
     "continuousRunway": "Hanyar Shirye-shiryen Ci gaba",
     "weeklyToPreAudit": "Daga Mako zuwa Shirin Bincike",
@@ -2403,6 +2417,13 @@
     "review": "Bincika"
   },
   "charts": {
+    "source": "Bayanan jadawali",
+    "sample": "Bayanan misali",
+    "workspace": "Bayanan wurin aiki",
+    "requestPriority": "Buƙatu bisa fifiko",
+    "recentEvents": "Abubuwa goma na baya-bayan nan a bincike bisa matsayi",
+    "draft": "Daftari",
+    "otherRoles": "Sauran matsayi",
     "auditRequestsTitle": "Tsarin Bukatun Bincike",
     "auditRequestsSubtitle": "Matsayin bukatun bincike a cikin ayyukan yanzu",
     "accountingRequestsSubtitle": "Bukatun PBC da aka ba ku da matsayin dubawa",

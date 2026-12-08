@@ -42,7 +42,7 @@
 }
 
 .trail-dark-title {
-  font-family: var(--font-display, "Manrope", sans-serif);
+  font-family: var(--font-display);
   font-size: clamp(2.4rem, 4.5vw, 3.6rem);
   font-weight: 400;
   color: #ffffff;

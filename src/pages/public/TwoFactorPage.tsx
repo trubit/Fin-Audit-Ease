@@ -174,7 +174,7 @@ export const TwoFactorPage: React.FC = () => {
                 letterSpacing: '0.35em',
                 fontSize: 'var(--font-size-2xl)',
                 fontWeight: 600,
-                fontFamily: 'Manrope',
+                fontFamily: 'var(--font-body)',
                 padding: 'var(--spacing-3) var(--spacing-4)',
               }}
               {...register('code')}

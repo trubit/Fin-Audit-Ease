@@ -43,21 +43,14 @@ export const RolesSection: React.FC = () => {
           </p>
         </div>
 
-        {/* 3 Core Roles Grid */}
-        <div className="landing-roles-grid">
-          {roles.map((role, idx) => {
+        <div className="landing-roles-grid reveal-on-scroll">
+          {roles.map((role) => {
             const RoleIcon = role.icon
             return (
-              <div key={role.id} className={`landing-role-card reveal-on-scroll reveal-delay-${idx + 1}`}>
-                <div className="role-card-header">
-                  <div className="role-icon-box" aria-hidden="true">
-                    <RoleIcon size={22} />
-                  </div>
-                  <h3 className="role-card-title">{role.title}</h3>
-                </div>
-
+              <div key={role.id} className="role-panel" data-role={role.id}>
+                <RoleIcon className="role-panel-icon" size={22} strokeWidth={1.7} aria-hidden="true" />
+                <h3 className="role-card-title">{role.title}</h3>
                 <p className="role-card-desc">{role.desc}</p>
-
               </div>
             )
           })}

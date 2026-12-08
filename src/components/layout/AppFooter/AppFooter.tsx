@@ -1,5 +1,5 @@
-import React, { useCallback } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import React from 'react'
+import { Link } from 'react-router-dom'
 import { Lock } from 'lucide-react'
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher/LanguageSwitcher'
 import { useLanguage } from '@/hooks/useLanguage'
@@ -9,23 +9,6 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 export const AppFooter: React.FC = () => {
   const { t } = useLanguage()
-  const location = useLocation()
-  const navigate = useNavigate()
-
-  const handleScrollToSection = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
-      e.preventDefault()
-      if (location.pathname === '/') {
-        const element = document.getElementById(sectionId)
-        if (element) {
-          element.scrollIntoView({ behavior: 'smooth' })
-        }
-      } else {
-        navigate(`/#${sectionId}`)
-      }
-    },
-    [location.pathname, navigate]
-  )
 
   return (
     <footer className="app-footer" role="contentinfo">
@@ -44,9 +27,6 @@ export const AppFooter: React.FC = () => {
                 <span className="app-footer-brand-powered">{t('common.poweredBySabi', 'Powered by Sabi Africa Innovations Limited')}</span>
               </div>
             </Link>
-            <p className="app-footer-desc">
-              {t('landing.footer.description')}
-            </p>
           </div>
 
           {/* Navigation Column */}
@@ -54,80 +34,48 @@ export const AppFooter: React.FC = () => {
             <h4 className="app-footer-col-title">{t('landing.footer.navigationHeading')}</h4>
             <ul className="app-footer-links">
               <li>
-                <a
-                  href="#how-it-works"
+                <Link
+                  to="/explore/how-it-works"
                   className="app-footer-link"
-                  onClick={(e) => handleScrollToSection(e, 'how-it-works')}
                 >
                   {t('navigation.howItWorks')}
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#capabilities"
+                <Link
+                  to="/explore/capabilities"
                   className="app-footer-link"
-                  onClick={(e) => handleScrollToSection(e, 'capabilities')}
                 >
                   {t('navigation.features')}
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#roles"
+                <Link
+                  to="/#roles"
                   className="app-footer-link"
-                  onClick={(e) => handleScrollToSection(e, 'roles')}
                 >
                   {t('navigation.roles')}
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#security"
+                <Link
+                  to="/explore/security"
                   className="app-footer-link"
-                  onClick={(e) => handleScrollToSection(e, 'security')}
                 >
                   {t('navigation.security')}
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#languages"
+                <Link
+                  to="/explore/languages"
                   className="app-footer-link"
-                  onClick={(e) => handleScrollToSection(e, 'languages')}
                 >
                   {t('navigation.languages')}
-                </a>
+                </Link>
               </li>
               <li>
                 <Link to="/terms-and-conditions" className="app-footer-link">
                   {t('legal.termsAndConditions', 'Terms and Conditions')}
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Account Access Column */}
-          <div className="app-footer-col">
-            <h4 className="app-footer-col-title">{t('landing.footer.authHeading')}</h4>
-            <ul className="app-footer-links">
-              <li>
-                <Link to="/login" className="app-footer-link">
-                  {t('navigation.login')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/signup" className="app-footer-link">
-                  {t('navigation.signup')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/forgot-password" className="app-footer-link">
-                  {t('authentication.forgotPasswordTitle')}
-                </Link>
-              </li>
-              <li>
-                <Link to="/accept-invitation" className="app-footer-link">
-                  {t('authentication.acceptInvitationTitle')}
                 </Link>
               </li>
             </ul>
@@ -142,7 +90,7 @@ export const AppFooter: React.FC = () => {
                 <span style={{ fontWeight: 600 }}>{t('landing.privacyByDesign', 'Privacy by Design')}</span>
               </div>
               <p style={{ margin: 0 }}>
-                {t('landing.footer.privacyNotice', 'Zero unencrypted credential storage in browser local storage. Inactivity protection active.')}
+                {t('landing.footer.privacyNotice')}
               </p>
             </div>
             <div style={{ marginTop: 'var(--spacing-3)' }}>

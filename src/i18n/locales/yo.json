@@ -1031,7 +1031,20 @@
     }
   },
   "landing": {
+    "overview": {
+      "multilingual": "Yan Gẹ̀ẹ́sì, Yorùbá, Ígbò, Hausa tàbí Píjìn Nàìjíríà fún ibi iṣẹ́ rẹ.",
+      "eyebrow": "Àkótán nípa pèpéle",
+      "heading": "Bí FinAuditEase ṣe ń ràn yín lọ́wọ́ nínú àyẹ̀wò ìṣúná",
+      "storyProblem": "Àwọn àtòjọ iṣẹ́ òpin oṣù, ìṣàyẹ̀wò ìbámu àkọọ́lẹ̀ àti àwọn ẹ̀rí nílò àbójútó ṣáájú àyẹ̀wò ìṣúná.",
+      "solution": "Àwọn ẹgbẹ́ ìṣirò àti àwọn olùṣàyẹ̀wò ń ṣiṣẹ́ ní ibì kan láti ìmúrasílẹ̀ dé ìfọwọ́sí.",
+      "howItWorks": "Tẹ̀ lé ìbéèrè láti ìgbà tí a bá fi iṣẹ́ lé ẹnì kan lọ́wọ́ títí di ìgbà tí a bá yẹ ẹ̀rí wò, tí a sì kọ ìpinnu sílẹ̀.",
+      "capabilities": "Ṣètò àwọn àtòjọ iṣẹ́, yan ẹni tí yóò dáhùn ìbéèrè, kí o sì so ìwé kọ̀ọ̀kan mọ́ iṣẹ́ tó jẹ́ tirẹ̀.",
+      "security": "Ohun tí ẹni kọ̀ọ̀kan lè rí sinmi lórí ipò àti iṣẹ́ àyẹ̀wò rẹ̀. A ń kọ àwọn ìgbésẹ̀ pàtàkì àti ìpinnu sílẹ̀.",
+      "explore": "Ka síwájú",
+      "back": "Padà sí àkótán"
+    },
     "hero": {
+      "photoAlt": "Àwọn alábàáṣiṣẹ́ méjì ń lo ẹ̀rọ ìṣirò láti ṣàyẹ̀wò àwọn nọ́mbà lórí ìròyìn tí a tẹ̀ jáde.",
       "eyebrow": "Ètò àyẹ̀wò ìṣirò, láti ìmúrasílẹ̀ títí dé ìparí",
       "heading": "Àyẹ̀wò ìṣirò kò gbọ́dọ̀ bẹ̀rẹ̀ pẹ̀lú gbòngbòn.",
       "subtitle": "FinAuditEase ń ran àwọn ẹgbẹ́ ìṣirò owó lọ́wọ́ láti múra sílẹ̀ jálẹ̀ ọdún, ó sì ń pèsè àyè kan ṣoṣo tí a to lẹ́sẹẹsẹ fún àwọn olùṣàyẹ̀wò àti àwọn ẹgbẹ́ ìṣirò láti bójútó àwọn ìbéèrè, àwọn ìwé àṣẹ, àtúnyẹ̀wò, àti gbogbo ìtàn àyẹ̀wò.",
@@ -1293,6 +1306,7 @@
       "event7Meta": "Akọsilẹ Itan Wa Ni Wiwọle Titilae"
     },
     "multilingual": {
+      "selectLanguage": "Yan {{language}}",
       "eyebrow": "Àtìlẹyìn Oríṣiríṣi Èdè",
       "heading": "Ṣiṣẹ́ ní èdè tí ó rọrùn fún ọ.",
       "subtitle": "FinAuditEase ń ṣe àtìlẹyìn kíkún fún English, Èdè Yorùbá, Asụsụ Igbo, Harshen Hausa, àti Nigerian Pidgin lórí gbogbo ojú-ewé.",
@@ -1326,7 +1340,7 @@
     "roles": {
       "eyebrow": "Ìyàsọ́tọ̀ Ipò",
       "heading": "Ipò tó ṣe kedere fún gbogbo olùkópa.",
-      "subtitle": "Ibi iṣẹ kan fun awọn oluyẹwo, ẹgbẹ iṣiro ati awọn alakoso ti n tọpa iṣẹ naa.",
+      "subtitle": "Ibi iṣẹ́ kan fún àwọn olùṣàyẹ̀wò, àwọn ẹgbẹ́ ìṣirò àti àwọn alákóso.",
       "auditorTitle": "Olùṣàyẹ̀wò",
       "auditorDesc": "N ṣakoso awọn iṣẹ ayẹwo, awọn ibeere ati awọn ipinnu atunyẹwo.",
       "accountingTitle": "Ẹgbẹ́ Ìṣirò Owó",
@@ -1361,7 +1375,7 @@
       "authHeading": "Àyè Wíwọlé",
       "securityHeading": "Ààbò àti Ìgbẹ́kẹ̀lé",
       "rights": "Gbogbo ẹ̀tọ́ ni a daábò bò. Sabi Africa Innovations Limited.",
-      "privacyNotice": "Ko si ibi ipamọ koodu aṣiri laisi aabo ninu aṣawakiri. Aabo ailagbara n ṣiṣẹ lọwọ."
+      "privacyNotice": "Ìṣàkóso àṣẹ tó dá lórí ipò, ìyàsọ́tọ̀ iṣẹ́ àyẹ̀wò, àti àkọsílẹ̀ ìṣẹ̀lẹ̀ lẹ́sẹẹsẹ ń dáàbò bo àwọn àkọsílẹ̀ àyẹ̀wò láti ìbẹ̀rẹ̀ dé òpin."
     },
     "continuousRunway": "Ọ̀nà Ìmúrasílẹ̀ fún Ìgbà Gbogbo",
     "weeklyToPreAudit": "Ọ̀sọ̀ọ̀sẹ̀ dé Ìmúrasílẹ̀ Àyẹ̀wò",
@@ -2403,6 +2417,13 @@
     "review": "Ṣe Àtúnyẹ̀wò"
   },
   "charts": {
+    "source": "Dátà àwòrán ìṣirò",
+    "sample": "Dátà àpẹẹrẹ",
+    "workspace": "Dátà ibi iṣẹ́",
+    "requestPriority": "Àwọn ìbéèrè gẹ́gẹ́ bí ìjẹ́kánjú wọn",
+    "recentEvents": "Àwọn ìṣẹ̀lẹ̀ àyẹ̀wò mẹ́wàá tó ṣẹ̀ṣẹ̀ wáyé, gẹ́gẹ́ bí ipa",
+    "draft": "Àkọ́kọ́",
+    "otherRoles": "Àwọn ipa míì",
     "auditRequestsTitle": "Ìlànà Ìbéèrè Àyẹ̀wò",
     "auditRequestsSubtitle": "Ìpín ipò lọ́wọ́lọ́wọ́ káàkiri àwọn iṣẹ́ àyẹ̀wò",
     "accountingRequestsSubtitle": "Àwọn ìfiránṣẹ́ PBC rẹ àti ipò àyẹ̀wò",

@@ -4,7 +4,7 @@
   height: 100%;
   background-color: var(--bg-surface, #ffffff);
   border-right: 1px solid var(--border-subtle, #e2e8e4);
-  font-family: var(--font-body, "Manrope", sans-serif);
+  font-family: var(--font-body);
 }
 
 .conv-list-header {

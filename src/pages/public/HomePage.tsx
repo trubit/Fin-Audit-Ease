@@ -1,16 +1,12 @@
 import React, { useEffect } from 'react'
-import { useLocation } from 'react-router-dom'
+import { Navigate, useLocation } from 'react-router-dom'
 import { useLanguage } from '@/hooks/useLanguage'
 import { useScrollReveal } from '@/hooks/useScrollReveal'
+import { LandingOverview } from '@/components/landing/LandingOverview'
+import { landingTopics, topicPath } from '@/components/landing/landingTopics'
 import './LandingTypography.css'
 import {
   HeroSection,
-  ProblemSection,
-  SolutionSection,
-  HowItWorksSection,
-  CapabilitiesSection,
-  LanguagesSection,
-  SecuritySection,
   RolesSection,
   FaqSection,
   FinalCtaSection,
@@ -21,7 +17,7 @@ export const HomePage: React.FC = () => {
   const location = useLocation()
 
   // Initialize smooth scroll reveal observer
-  useScrollReveal()
+  useScrollReveal(location.hash)
 
   // Keep SEO and document metadata synchronized with the active locale.
   useEffect(() => {
@@ -35,57 +31,31 @@ export const HomePage: React.FC = () => {
 
   // Handle smooth scroll when navigating directly with a hash or clicking in-page anchors
   useEffect(() => {
-    const hash = location.hash || window.location.hash
-    if (hash) {
-      const sectionId = hash.replace('#', '')
-      const element = document.getElementById(sectionId)
-      if (element) {
-        // Small delay to ensure DOM and layout calculation are ready
-        const timer = setTimeout(() => {
-          const headerHeight = 72
-          const elementPosition = element.getBoundingClientRect().top
-          const offsetPosition = elementPosition + window.pageYOffset - headerHeight
+    const target = document.getElementById(location.hash.slice(1))
+    if (!target) return
+    const heading = (target.matches('section') && target.querySelector('h2')) || target
+    const scrollTarget = target.closest('[data-topic]') || heading
+    const frame = requestAnimationFrame(() => {
+      const headerBottom = document.querySelector('.app-header')?.getBoundingClientRect().bottom ?? 0
+      heading.tabIndex = -1
+      heading.focus({ preventScroll: true })
+      window.scrollTo({
+        top: window.scrollY + scrollTarget.getBoundingClientRect().top - Math.max(headerBottom, 0) - 16,
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      })
+    })
+    return () => cancelAnimationFrame(frame)
+  }, [location.hash, location.key])
 
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
-          })
-        }, 80)
-        return () => clearTimeout(timer)
-      }
-    }
-  }, [location.hash])
+  const legacyTopic = landingTopics.find(({ id }) => location.hash === '#' + id)
+  if (legacyTopic) return <Navigate replace to={topicPath(legacyTopic.id)} />
 
   return (
     <main id="main-content" className="landing-page" tabIndex={-1} style={{ outline: 'none' }}>
-      {/* 1. Hero Section: Editorial Headline, CTAs, and Institutional Trust Bar */}
       <HeroSection />
-
-      {/* 2. Story Section: The Problem - Why Preparation Fails Without Structure */}
-      <ProblemSection />
-
-      {/* 3. The Solution: Interactive Platform Walkthrough & Verification Console */}
-      <SolutionSection />
-
-      {/* 4. How It Works Section: concise audit workflow (Stable ID: how-it-works) */}
-      <HowItWorksSection />
-
-      {/* 5. Capabilities Section: three focused cards and documentation link (Stable ID: capabilities) */}
-      <CapabilitiesSection />
-
-      {/* 6. Role Clarity Section: Auditor, Accounting Team, and Senior Oversight (Stable ID: roles) */}
+      <LandingOverview />
       <RolesSection />
-
-      {/* 7. Multilingual Section: 5 Nigerian Languages Visual Selector (Stable ID: languages) */}
-      <LanguagesSection />
-
-      {/* 8. Security and Trust Section: Architectural Safeguards by Design (Stable ID: security) */}
-      <SecuritySection />
-
-      {/* 9. Frequently Asked Questions Accordion (Stable ID: faq) */}
       <FaqSection />
-
-      {/* 10. Final Call-to-Action Section: Summary and Action Pathways */}
       <FinalCtaSection />
     </main>
   )

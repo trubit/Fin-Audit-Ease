@@ -1,26 +1,20 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, ChevronDown, ClipboardCheck, FileText, FolderOpen } from 'lucide-react'
+import { ArrowRight, ChevronRight, ClipboardCheck, FileText, FolderOpen } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
+// Photo by Artem Podrez, Pexels License: https://www.pexels.com/photo/6779341/
+import reviewPhotoSmall from '@/assets/images/audit-report-review-600.webp'
+import reviewPhotoLarge from '@/assets/images/audit-report-review-1200.webp'
 import './HeroSection.css'
+
+const stages = [
+  { label: 'landing.hero.flowPrep', detail: 'landing.slider.slide1Tag', Icon: ClipboardCheck },
+  { label: 'landing.hero.flowRequest', detail: 'landing.slider.slide2Tag', Icon: FileText },
+  { label: 'landing.hero.flowReview', detail: 'landing.slider.slide4Tag', Icon: FolderOpen },
+] as const
 
 export const HeroSection: React.FC = () => {
   const { t } = useLanguage()
-
-  const handleScrollToHowItWorks = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    e.preventDefault()
-    const element = document.getElementById('how-it-works')
-    if (element) {
-      const headerHeight = 72
-      const elementPosition = element.getBoundingClientRect().top
-      const offsetPosition = elementPosition + window.pageYOffset - headerHeight
-      window.scrollTo({
-        top: offsetPosition,
-        behavior: 'smooth'
-      })
-      window.history.pushState(null, '', '#how-it-works')
-    }
-  }
 
   return (
     <section className="landing-hero-section" aria-labelledby="hero-heading">
@@ -38,43 +32,40 @@ export const HeroSection: React.FC = () => {
               <span>{t('landing.hero.primaryCta')}</span>
               <ArrowRight size={18} aria-hidden="true" />
             </Link>
-            <a
-              href="#how-it-works"
-              onClick={handleScrollToHowItWorks}
+            <Link
+              to="/explore/how-it-works"
               className="landing-hero-btn-secondary"
               id="hero-secondary-cta"
             >
               <span>{t('landing.hero.secondaryCta')}</span>
-              <ChevronDown size={16} aria-hidden="true" />
-            </a>
+              <ChevronRight size={16} aria-hidden="true" />
+            </Link>
           </div>
         </div>
-        <div className="landing-hero-workspace" aria-hidden="true">
-          <div className="landing-workspace-top">
-            <span className="landing-workspace-brand">FinAuditEase</span>
-            <span className="landing-workspace-top-mark"><span /><span /><span /></span>
-          </div>
-          <div className="landing-workspace-grid">
-            <div className="landing-workspace-stage">
-              <span className="landing-workspace-icon"><ClipboardCheck size={26} /></span>
-              <span className="landing-workspace-label">{t('landing.hero.flowPrep')}</span>
-              <span className="landing-workspace-detail">{t('landing.slider.slide1Tag')}</span>
-              <span className="landing-workspace-rule"><i /></span>
-            </div>
-            <div className="landing-workspace-stage">
-              <span className="landing-workspace-icon"><FileText size={26} /></span>
-              <span className="landing-workspace-label">{t('landing.hero.flowRequest')}</span>
-              <span className="landing-workspace-detail">{t('landing.slider.slide2Tag')}</span>
-              <span className="landing-workspace-rule"><i /></span>
-            </div>
-            <div className="landing-workspace-stage">
-              <span className="landing-workspace-icon"><FolderOpen size={26} /></span>
-              <span className="landing-workspace-label">{t('landing.hero.flowReview')}</span>
-              <span className="landing-workspace-detail">{t('landing.slider.slide4Tag')}</span>
-              <span className="landing-workspace-rule"><i /></span>
-            </div>
-          </div>
-        </div>
+        <figure className="landing-hero-photo">
+          <img
+            src={reviewPhotoSmall}
+            srcSet={`${reviewPhotoSmall} 600w, ${reviewPhotoLarge} 1200w`}
+            sizes="(max-width: 50rem) min(32rem, 92vw), (max-width: 78rem) 36vw, 28rem"
+            width={600}
+            height={648}
+            loading="eager"
+            fetchPriority="high"
+            alt={t('landing.hero.photoAlt')}
+          />
+          <figcaption>FinAuditEase</figcaption>
+        </figure>
+        <ul className="landing-hero-stages" role="list">
+          {stages.map(({ label, detail, Icon }) => (
+            <li key={label} className="landing-hero-stage">
+              <Icon size={26} strokeWidth={1.7} aria-hidden="true" />
+              <div>
+                <strong>{t(label)}</strong>
+                <small>{t(detail)}</small>
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )

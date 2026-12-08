@@ -1,5 +1,5 @@
-import React, { useState, useEffect, useCallback } from 'react'
-import { Link, useLocation, useNavigate } from 'react-router-dom'
+import React, { useState, useEffect } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { Menu, X, ArrowRight, LogOut, PanelLeftClose, PanelLeftOpen } from 'lucide-react'
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher/LanguageSwitcher'
 import { useUIStore } from '@/store/uiStore'
@@ -10,6 +10,14 @@ import { NotificationBell } from '@/features/notifications/components/Notificati
 import { SignOutConfirmModal } from '@/components/feedback/SignOutConfirmModal/SignOutConfirmModal'
 import './AppHeader.css'
 
+const publicNavItems = [
+  { hash: '#summary-how-it-works', label: 'navigation.howItWorks' },
+  { hash: '#summary-capabilities', label: 'navigation.features' },
+  { hash: '#roles', label: 'navigation.roles' },
+  { hash: '#summary-security', label: 'navigation.security' },
+  { hash: '#summary-languages', label: 'navigation.languages' },
+] as const
+
 export interface AppHeaderProps {
   readonly isAppView?: boolean
 }
@@ -17,7 +25,6 @@ export interface AppHeaderProps {
 export const AppHeader: React.FC<AppHeaderProps> = ({ isAppView = false }) => {
   const { t } = useLanguage()
   const location = useLocation()
-  const navigate = useNavigate()
   const { mobileNavOpen, toggleMobileNav, sidebarOpen, toggleSidebar } = useUIStore()
   const { logout, user, isAuthenticated } = useAuth()
 
@@ -59,61 +66,21 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ isAppView = false }) => {
     }
   }, [publicMenuOpen])
 
-  const [activeSection, setActiveSection] = useState<string>('')
+  const [rolesVisible, setRolesVisible] = useState(false)
 
-  // Observe active section on landing page for navigation highlight
   useEffect(() => {
     if (isAppView || location.pathname !== '/') return
-
-    const sectionIds = ['how-it-works', 'capabilities', 'roles', 'security', 'languages']
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id)
-          }
-        })
-      },
-      {
-        rootMargin: '-72px 0px -40% 0px',
-        threshold: 0.15,
-      }
-    )
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
+    const roles = document.getElementById('roles')
+    if (!roles) return
+    const observer = new IntersectionObserver(([entry]) => setRolesVisible(entry.isIntersecting), {
+      rootMargin: '-72px 0px -40% 0px',
+      threshold: 0.15,
     })
-
+    observer.observe(roles)
     return () => observer.disconnect()
   }, [isAppView, location.pathname])
 
-  // Scroll to section smoothly or navigate to homepage with hash
-  const handleScrollToSection = useCallback(
-    (e: React.MouseEvent<HTMLAnchorElement>, sectionId: string) => {
-      e.preventDefault()
-      setPublicMenuOpen(false)
-
-      if (location.pathname === '/') {
-        const element = document.getElementById(sectionId)
-        if (element) {
-          const headerHeight = 72
-          const elementPosition = element.getBoundingClientRect().top
-          const offsetPosition = elementPosition + window.pageYOffset - headerHeight
-
-          window.scrollTo({
-            top: offsetPosition,
-            behavior: 'smooth',
-          })
-          window.history.pushState(null, '', `#${sectionId}`)
-          setActiveSection(sectionId)
-        }
-      } else {
-        navigate(`/#${sectionId}`)
-      }
-    },
-    [location.pathname, navigate]
-  )
+  const activeHash = location.pathname === '/' ? location.hash || (rolesVisible ? '#roles' : '') : ''
 
   const userInitials = user?.fullName
     ? user.fullName
@@ -126,7 +93,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ isAppView = false }) => {
     : 'U'
 
   return (
-    <header className="app-header" role="banner">
+    <header className={isAppView ? 'app-header' : 'app-header app-header-public'} role="banner">
       <a href="#main-content" className="app-header-skip-link">
         {t('common.skipToContent')}
       </a>
@@ -217,41 +184,16 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ isAppView = false }) => {
             </div>
           ) : (
             <nav aria-label="Public Platform Navigation" className="app-header-nav-links">
-              <a
-                href="#how-it-works"
-                className={`app-header-nav-link ${activeSection === 'how-it-works' ? 'active' : ''}`}
-                onClick={(e) => handleScrollToSection(e, 'how-it-works')}
-              >
-                {t('navigation.howItWorks')}
-              </a>
-              <a
-                href="#capabilities"
-                className={`app-header-nav-link ${activeSection === 'capabilities' ? 'active' : ''}`}
-                onClick={(e) => handleScrollToSection(e, 'capabilities')}
-              >
-                {t('navigation.features')}
-              </a>
-              <a
-                href="#roles"
-                className={`app-header-nav-link ${activeSection === 'roles' ? 'active' : ''}`}
-                onClick={(e) => handleScrollToSection(e, 'roles')}
-              >
-                {t('navigation.roles')}
-              </a>
-              <a
-                href="#security"
-                className={`app-header-nav-link ${activeSection === 'security' ? 'active' : ''}`}
-                onClick={(e) => handleScrollToSection(e, 'security')}
-              >
-                {t('navigation.security')}
-              </a>
-              <a
-                href="#languages"
-                className={`app-header-nav-link ${activeSection === 'languages' ? 'active' : ''}`}
-                onClick={(e) => handleScrollToSection(e, 'languages')}
-              >
-                {t('navigation.languages')}
-              </a>
+              {publicNavItems.map(({ hash, label }) => (
+                <Link
+                  key={hash}
+                  to={'/' + hash}
+                  className={`app-header-nav-link ${activeHash === hash ? 'active' : ''}`}
+                  aria-current={activeHash === hash ? 'location' : undefined}
+                >
+                  {t(label)}
+                </Link>
+              ))}
               <span className="app-header-divider" aria-hidden="true" />
               <Link to="/login" className="app-header-nav-link">
                 {t('navigation.login')}
@@ -299,6 +241,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ isAppView = false }) => {
         <div
           id="public-mobile-drawer"
           className={`public-mobile-drawer ${publicMenuOpen ? 'open' : ''}`}
+          inert={!publicMenuOpen}
           role="dialog"
           aria-modal="true"
           aria-label="Mobile Navigation Menu"
@@ -328,41 +271,17 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ isAppView = false }) => {
           </div>
 
           <nav className="public-mobile-nav" aria-label="Mobile Navigation Links">
-            <a
-              href="#how-it-works"
-              className={`public-mobile-link ${activeSection === 'how-it-works' ? 'active' : ''}`}
-              onClick={(e) => handleScrollToSection(e, 'how-it-works')}
-            >
-              {t('navigation.howItWorks')}
-            </a>
-            <a
-              href="#capabilities"
-              className={`public-mobile-link ${activeSection === 'capabilities' ? 'active' : ''}`}
-              onClick={(e) => handleScrollToSection(e, 'capabilities')}
-            >
-              {t('navigation.features')}
-            </a>
-            <a
-              href="#roles"
-              className={`public-mobile-link ${activeSection === 'roles' ? 'active' : ''}`}
-              onClick={(e) => handleScrollToSection(e, 'roles')}
-            >
-              {t('navigation.roles')}
-            </a>
-            <a
-              href="#security"
-              className={`public-mobile-link ${activeSection === 'security' ? 'active' : ''}`}
-              onClick={(e) => handleScrollToSection(e, 'security')}
-            >
-              {t('navigation.security')}
-            </a>
-            <a
-              href="#languages"
-              className={`public-mobile-link ${activeSection === 'languages' ? 'active' : ''}`}
-              onClick={(e) => handleScrollToSection(e, 'languages')}
-            >
-              {t('navigation.languages')}
-            </a>
+            {publicNavItems.map(({ hash, label }) => (
+              <Link
+                key={hash}
+                to={'/' + hash}
+                className={`public-mobile-link ${activeHash === hash ? 'active' : ''}`}
+                aria-current={activeHash === hash ? 'location' : undefined}
+                onClick={() => setPublicMenuOpen(false)}
+              >
+                {t(label)}
+              </Link>
+            ))}
             <div className="public-mobile-divider" />
 
             <div className="public-mobile-actions">

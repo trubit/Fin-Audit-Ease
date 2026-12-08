@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { Navigate, type RouteObject } from 'react-router-dom'
 import { RootLayout } from '@/layouts/RootLayout'
 import { PublicLayout } from '@/layouts/PublicLayout'
+import { landingTopics, topicPath } from '@/components/landing/landingTopics'
 import { AppLayout } from '@/layouts/AppLayout'
 import { ProtectedRoute } from './ProtectedRoute'
 import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
@@ -22,6 +23,7 @@ const RouteSuspenseFallback = () => (
 
 // Public Pages (Lazy Loaded)
 const HomePage = lazy(() => import('@/pages/public/HomePage').then((m) => ({ default: m.HomePage })))
+const LandingTopicPage = lazy(() => import('@/pages/public/LandingTopicPage').then((m) => ({ default: m.LandingTopicPage })))
 const LoginPage = lazy(() => import('@/pages/public/LoginPage').then((m) => ({ default: m.LoginPage })))
 const SignupPage = lazy(() => import('@/pages/public/SignupPage').then((m) => ({ default: m.SignupPage })))
 const ForgotPasswordPage = lazy(() =>
@@ -129,6 +131,14 @@ export const appRoutes: RouteObject[] = [
               </Suspense>
             ),
           },
+          ...landingTopics.map((topic) => ({
+            path: topicPath(topic.id),
+            element: (
+              <Suspense fallback={<RouteSuspenseFallback />}>
+                <LandingTopicPage topic={topic} />
+              </Suspense>
+            ),
+          })),
           {
             path: '/unauthorized',
             element: (

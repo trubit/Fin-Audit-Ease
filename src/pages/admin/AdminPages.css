@@ -1,6 +1,6 @@
 /**
  * FinAuditEase Admin Platform Pages Shared Stylesheet
- * Official Typography Enforcement: Manrope ("Manrope", sans-serif)
+ * Official Typography Enforcement: Bricolage Grotesque
  * Brand colors: Sabi Africa Emerald (#1a6b4a, #2d9b68, #e8f5ee), Charcoal (#1c1c1c), Slate (#4a4a4a)
  */
 
@@ -24,7 +24,7 @@
 .admin-select,
 .admin-filter-select,
 .admin-modal-card {
-  font-family: var(--font-body, "Manrope", sans-serif);
+  font-family: var(--font-body);
 }
 
 .admin-layout-shell h1,
@@ -36,7 +36,7 @@
 .admin-modal-title,
 .admin-metric-value,
 .admin-kpi-value {
-  font-family: var(--font-display, "Manrope", sans-serif);
+  font-family: var(--font-display);
 }
 
 .admin-page-header {
@@ -624,7 +624,7 @@
   font-weight: 500;
   color: var(--brand-charcoal, #1c1c1c);
   cursor: pointer;
-  font-family: var(--font-body, "Manrope", sans-serif);
+  font-family: var(--font-body);
 }
 
 .admin-select:focus {
@@ -677,7 +677,7 @@
   font-size: 12.5px;
   font-weight: 600;
   color: #334155;
-  font-family: var(--font-body, "Manrope", sans-serif);
+  font-family: var(--font-body);
 }
 
 /* Admin uses the same content rhythm and surface language as the main app. */

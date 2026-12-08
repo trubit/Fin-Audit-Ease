@@ -44,7 +44,7 @@
 }
 
 .review-ref-code {
-  font-family: var(--font-mono, Manrope);
+  font-family: var(--font-mono);
   font-size: var(--font-size-xs);
   font-weight: 600;
   color: var(--color-primary-700);

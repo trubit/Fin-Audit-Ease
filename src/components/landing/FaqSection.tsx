@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
+import { Plus, Minus } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
 import './FaqSection.css'
 
@@ -7,7 +7,7 @@ const FAQ_KEYS = ['q1', 'q2', 'q3', 'q4', 'q5'] as const
 
 export const FaqSection: React.FC = () => {
   const { t } = useLanguage()
-  const [openIndex, setOpenIndex] = useState<number | null>(0)
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
 
   const handleToggle = (idx: number) => {
     setOpenIndex((prev) => (prev === idx ? null : idx))
@@ -42,11 +42,13 @@ export const FaqSection: React.FC = () => {
                     onClick={() => handleToggle(idx)}
                   >
                     <span className="faq-question-text">{t(`landing.faq.items.${key}.question`)}</span>
-                    <ChevronDown
-                      size={18}
-                      className={`faq-chevron ${isOpen ? 'is-open' : ''}`}
-                      aria-hidden="true"
-                    />
+                    <span className={`faq-icon-circle ${isOpen ? 'is-open' : ''}`} aria-hidden="true">
+                      {isOpen ? (
+                        <Minus size={16} strokeWidth={2} />
+                      ) : (
+                        <Plus size={16} strokeWidth={2} />
+                      )}
+                    </span>
                   </button>
                 </h3>
                 {isOpen && (

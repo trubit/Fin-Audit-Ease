@@ -1031,7 +1031,20 @@
     }
   },
   "landing": {
+    "overview": {
+      "multilingual": "Choose English, Yoruba, Igbo, Hausa or Nigerian Pidgin for your workspace.",
+      "eyebrow": "Platform overview",
+      "heading": "How FinAuditEase supports your audit",
+      "storyProblem": "Month-end checklists, reconciliations and supporting records need attention long before fieldwork begins.",
+      "solution": "Accounting teams and auditors share one workspace from preparation through sign-off.",
+      "howItWorks": "Follow a request from assignment to evidence, review and a recorded decision.",
+      "capabilities": "Organise checklists, assign requests and keep each document with the work it supports.",
+      "security": "Access depends on each person’s role and engagement. Key actions and review decisions are recorded.",
+      "explore": "Explore more",
+      "back": "Back to summaries"
+    },
     "hero": {
+      "photoAlt": "Two colleagues check figures on a printed report using a calculator.",
       "eyebrow": "Audit workflow, organized from preparation to completion",
       "heading": "An audit should not begin with a scramble.",
       "subtitle": "FinAuditEase helps accounting teams prepare throughout the year and gives auditors and accounting teams one organized place to manage requests, documents, reviews and the complete audit history.",
@@ -1293,6 +1306,7 @@
       "event7Meta": "Historical Record Remains Available Forever"
     },
     "multilingual": {
+      "selectLanguage": "Select {{language}}",
       "eyebrow": "Multilingual Support",
       "heading": "Work in the language that works for you.",
       "subtitle": "FinAuditEase supports English, Èdè Yorùbá, Asụsụ Igbo, Harshen Hausa, and Nigerian Pidgin across all screens.",
@@ -1326,7 +1340,7 @@
     "roles": {
       "eyebrow": "Role Clarity",
       "heading": "Clear roles for every participant",
-      "subtitle": "A shared workspace for auditors, accounting teams and those overseeing the work.",
+      "subtitle": "One workspace for auditors, accounting teams and managers.",
       "auditorTitle": "Auditor",
       "auditorDesc": "Manages engagements, requests and review decisions.",
       "accountingTitle": "Accounting Team",
@@ -1361,7 +1375,7 @@
       "authHeading": "Account Access",
       "securityHeading": "Trust & Compliance",
       "rights": "All rights reserved. Sabi Africa Innovations Limited.",
-      "privacyNotice": "Zero unencrypted credential storage in browser local storage. Inactivity protection active."
+      "privacyNotice": "Role-based access control, engagement isolation, and chronological audit logging protect statutory records end to end."
     },
     "continuousRunway": "Continuous Preparation Runway",
     "weeklyToPreAudit": "Weekly to Pre-Audit",
@@ -2403,6 +2417,13 @@
     "review": "Review"
   },
   "charts": {
+    "source": "Chart data",
+    "sample": "Sample data",
+    "workspace": "Workspace data",
+    "requestPriority": "Requests by priority",
+    "recentEvents": "Latest 10 audit events by role",
+    "draft": "Draft",
+    "otherRoles": "Other roles",
     "auditRequestsTitle": "Audit Request Pipeline",
     "auditRequestsSubtitle": "Live status distribution across active engagements",
     "accountingRequestsSubtitle": "Your assigned PBC submissions and review statuses",

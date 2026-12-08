@@ -95,9 +95,9 @@ export const HowItWorksSection: React.FC = () => {
             <Sparkles size={13} className="pill-sparkle" />
             <span>{t('landing.howItWorks.eyebrow')}</span>
           </div>
-          <h2 id="how-it-works-heading" className="landing-dark-title">
+          <h1 tabIndex={-1} id="how-it-works-heading" className="landing-dark-title">
             {t('landing.howItWorks.heading')}
-          </h2>
+          </h1>
           <p className="landing-dark-subtitle">
             {t('landing.howItWorks.subtitle')}
           </p>

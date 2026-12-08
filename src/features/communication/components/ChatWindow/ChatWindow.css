@@ -4,7 +4,7 @@
   height: 100%;
   background-color: var(--bg-surface, #ffffff);
   position: relative;
-  font-family: var(--font-body, "Manrope", sans-serif);
+  font-family: var(--font-body);
 }
 
 .chat-window-empty {
@@ -624,7 +624,7 @@
 .chat-contract-box code {
   word-break: break-all;
   color: var(--green-deep, #1a6b4a);
-  font-family: var(--font-family-mono, Manrope);
+  font-family: var(--font-family-mono);
 }
 
 /* Error & Attachment Notices */

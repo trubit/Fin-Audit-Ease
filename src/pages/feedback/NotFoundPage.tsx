@@ -37,7 +37,7 @@ export const NotFoundPage: React.FC = () => {
           <FileQuestion size={36} />
         </div>
 
-        <h1 style={{ fontSize: 'var(--font-size-3xl)', color: 'var(--color-slate-900)', marginBottom: 'var(--spacing-2)' }}>
+        <h1 style={{ color: 'var(--color-slate-900)', marginBottom: 'var(--spacing-2)' }}>
           404: {t('errors.notFound')}
         </h1>
 

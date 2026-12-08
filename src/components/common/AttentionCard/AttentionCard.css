@@ -110,7 +110,8 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-3);
-  font-size: 0.6875rem;
+  font-size: var(--font-size-caption);
+  font-weight: 500;
   color: var(--text-subtle);
   margin-top: var(--spacing-1);
   flex-wrap: wrap;

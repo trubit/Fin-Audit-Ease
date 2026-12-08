@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next'
  * Automatically respects prefers-reduced-motion and re-synchronizes when the active
  * application language changes.
  */
-export function useScrollReveal() {
+export function useScrollReveal(contentKey = '') {
   const { i18n } = useTranslation()
   const currentLang = i18n.language
 
@@ -63,6 +63,6 @@ export function useScrollReveal() {
       observer.disconnect()
       motion.removeEventListener('change', revealAll)
     }
-  }, [currentLang])
+  }, [currentLang, contentKey])
 }
 

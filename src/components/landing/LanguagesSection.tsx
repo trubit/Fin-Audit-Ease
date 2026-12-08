@@ -51,16 +51,16 @@ export const LanguagesSection: React.FC = () => {
           <div className="landing-section-pill">
             <span>{t('landing.multilingual.eyebrow')}</span>
           </div>
-          <h2 id="languages-heading" className="landing-section-title">
+          <h1 id="languages-heading" tabIndex={-1} className="landing-section-title">
             {splitLandingHeading(t('landing.multilingual.heading'), 'Work in the language that works for you.', 'for you.')}
-          </h2>
+          </h1>
           <p className="landing-section-subtitle">
             {t('landing.multilingual.subtitle')}
           </p>
         </div>
 
         {/* Visual Language Selector Showcase */}
-        <div className="landing-lang-grid reveal-on-scroll reveal-delay-1" role="group" aria-label="Visual Language Selector">
+        <div className="landing-lang-grid reveal-on-scroll reveal-delay-1" role="group" aria-labelledby="languages-heading">
           {LANGUAGE_OPTIONS.map((opt) => {
             const isSelected = currentLocale === opt.code
             const detail = LANGUAGE_DETAILS[opt.code]
@@ -72,7 +72,7 @@ export const LanguagesSection: React.FC = () => {
                 className={`landing-lang-card ${isSelected ? 'active-lang' : ''}`}
                 onClick={() => changeLanguage(opt.code)}
                 aria-pressed={isSelected}
-                aria-label={`Select language: ${detail.fullName}`}
+                aria-label={t('landing.multilingual.selectLanguage', { language: detail.nativeTitle })}
               >
                 <div className="lang-card-top">
                   <span className="lang-flag" aria-hidden="true">{opt.flag}</span>

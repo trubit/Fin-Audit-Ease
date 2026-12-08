@@ -1,5 +1,7 @@
 .app-header {
-  height: 4.5rem;
+  min-height: 4.75rem;
+  height: auto;
+  padding-block: 0.375rem;
   background-color: var(--bg-surface);
   border-bottom: 1px solid var(--border-subtle);
   position: sticky;
@@ -255,7 +257,7 @@
 }
 
 .app-header-sabi-logo {
-  height: 84px;
+  height: 60px;
   width: auto;
   flex-shrink: 0;
   object-fit: contain;
@@ -265,7 +267,6 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  overflow: hidden;
 }
 
 .app-header-title {
@@ -275,7 +276,6 @@
   color: var(--green-deep, #1a6b4a);
   letter-spacing: -0.02em;
   line-height: 1.15;
-  white-space: nowrap;
 }
 
 .app-header-subtitle {
@@ -283,22 +283,18 @@
   color: var(--color-slate-600, #475569);
   font-weight: 600;
   letter-spacing: 0.01em;
-  white-space: nowrap;
+  line-height: 1.25;
 }
 
 @media (max-width: 768px) {
-  .app-header {
-    height: 5.25rem;
-  }
-
   .app-header-sabi-logo {
-    height: 66px;
+    height: 54px;
   }
 }
 
 @media (max-width: 640px) {
   .app-header-subtitle {
-    font-size: 0.65rem;
+    font-size: var(--font-size-caption);
     font-weight: 600;
   }
 }
@@ -313,7 +309,7 @@
   }
 
   .app-header-sabi-logo {
-    height: 54px;
+    height: 48px;
   }
 }
 
@@ -331,6 +327,34 @@
   display: flex;
   align-items: center;
   gap: var(--spacing-4);
+}
+
+.app-header-public {
+  height: auto;
+}
+
+.app-header-public .app-header-container {
+  min-height: 4.5rem;
+  padding-block: .375rem;
+}
+
+.app-header-public .app-header-sabi-logo {
+  height: clamp(3.75rem, 5.75vw, 5.25rem);
+  width: auto;
+}
+
+.app-header-public .app-header-brand-text {
+  overflow: visible;
+}
+
+.app-header-public .app-header-subtitle {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
+}
+
+.public-mobile-header .app-header-menu-btn {
+  display: inline-flex;
 }
 
 .app-header-nav-links {

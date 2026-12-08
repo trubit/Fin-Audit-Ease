@@ -1,7 +1,7 @@
-/* Landing-only Manrope hierarchy. Keep product copy and application UI untouched. */
+/* Landing-only Bricolage Grotesque hierarchy. Keep product copy and application UI untouched. */
 .landing-page {
   font-family: var(--font-body);
-  font-synthesis: none;
+  font-synthesis: style;
 }
 
 .landing-page :is(h1, h2, h3, h4) {
@@ -11,30 +11,6 @@
 
 .landing-page p {
   text-wrap: pretty;
-}
-
-.landing-page .landing-hero-title {
-  max-width: 18ch;
-  font-family: var(--font-editorial);
-  font-size: clamp(3.5rem, 6.2vw, 5.75rem);
-  font-weight: 700;
-  line-height: .98;
-  letter-spacing: -.045em;
-  margin-bottom: clamp(1.25rem, 2.5vw, 1.75rem);
-}
-
-.landing-page .landing-hero-subtitle {
-  max-width: 39rem;
-  font-size: clamp(1.0625rem, 1.55vw, 1.3125rem);
-  line-height: 1.65;
-  font-weight: 400;
-  margin-bottom: clamp(1.75rem, 3vw, 2.25rem);
-}
-
-.landing-page :is(.landing-hero-btn-primary, .landing-hero-btn-secondary) {
-  font-size: 0.9375rem;
-  font-weight: 700;
-  letter-spacing: -0.01em;
 }
 
 .landing-page .landing-section-header {
@@ -56,12 +32,20 @@
   }
 }
 
+.landing-page .landing-hero-title {
+  font-family: var(--font-editorial);
+  font-size: clamp(2.35rem, 4.6vw, 4.25rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+}
+
 .landing-page :is(.landing-section-title, .landing-dark-title, .landing-faq-title) {
   font-family: var(--font-editorial);
-  font-size: clamp(2.35rem, 4vw, 3.8rem);
+  font-size: clamp(1.65rem, 3vw, 2rem);
   font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -.03em;
+  line-height: 1.15;
+  letter-spacing: -.025em;
 }
 
 .landing-page :is(.landing-section-subtitle, .landing-dark-subtitle, .landing-faq-subtitle) {
@@ -130,20 +114,6 @@
   line-height: 1.7;
 }
 
-.landing-page :is(.climax-phrase, .final-cta-title) {
-  font-family: var(--font-editorial);
-  font-size: clamp(2.35rem, 4.4vw, 4rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -.03em;
-}
-
-.landing-page .final-cta-subtitle {
-  max-width: 38rem;
-  font-size: 1.0625rem;
-  line-height: 1.7;
-}
-
 body:has(.landing-page) :is(.app-header-nav-link, .app-footer-link) {
   font-weight: 500;
   letter-spacing: -0.005em;
@@ -163,24 +133,14 @@ body:has(.landing-page) :is(.app-footer-desc, .app-footer-security-note) {
 }
 
 @media (max-width: 640px) {
-  .landing-page .landing-hero-title {
-    max-width: 12ch;
-    font-size: clamp(2.5rem, 10vw, 3.25rem);
-    line-height: 1.12;
-    letter-spacing: -0.042em;
-  }
 
-  .landing-page .landing-hero-subtitle {
-    font-size: 1.0625rem;
-    line-height: 1.65;
+  .landing-page .landing-hero-title {
+    font-size: clamp(2rem, 8.5vw, 2.5rem);
+    line-height: 1.1;
   }
 
   .landing-page :is(.landing-section-title, .landing-dark-title, .landing-faq-title) {
-    font-size: clamp(1.875rem, 7.5vw, 2.375rem);
+    font-size: clamp(1.5rem, 5.5vw, 1.875rem);
     line-height: 1.2;
-  }
-
-  .landing-page :is(.climax-phrase, .final-cta-title) {
-    font-size: clamp(1.875rem, 7.4vw, 2.5rem);
   }
 }

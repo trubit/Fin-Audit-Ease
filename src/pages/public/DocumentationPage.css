@@ -61,7 +61,7 @@
 }
 
 .docs-hero-title {
-  font-family: var(--font-display, "Manrope", sans-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.65rem, 3.2vw, 2.35rem);
   font-weight: 700;
   color: var(--charcoal, #1c1c1c);

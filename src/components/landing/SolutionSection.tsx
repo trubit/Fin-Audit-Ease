@@ -15,9 +15,9 @@ export const SolutionSection: React.FC = () => {
           <div className="landing-section-pill">
             <span>{t('landing.solution.eyebrow')}</span>
           </div>
-          <h2 id="solution-heading" className="landing-section-title">
+          <h1 tabIndex={-1} id="solution-heading" className="landing-section-title">
             {splitLandingHeading(t('landing.solution.heading'), 'One organized platform from preparation to sign-off.', 'to sign-off.')}
-          </h2>
+          </h1>
           <p className="landing-section-subtitle">
             {t('landing.solution.subtitle')}
           </p>

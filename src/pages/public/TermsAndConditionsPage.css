@@ -83,7 +83,7 @@
 }
 
 .terms-page-title {
-  font-family: var(--font-display, "Manrope", sans-serif);
+  font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 400;
   line-height: 1.15;
@@ -348,7 +348,7 @@
 
 .terms-section-num {
   color: var(--green-deep, #1a6b4a);
-  font-family: var(--font-family-mono, Manrope);
+  font-family: var(--font-family-mono);
   font-size: var(--font-size-base, 1rem);
 }
 

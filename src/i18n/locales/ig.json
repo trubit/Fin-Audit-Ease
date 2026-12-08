@@ -1031,7 +1031,20 @@
     }
   },
   "landing": {
+    "overview": {
+      "multilingual": "Họrọ Bekee, Yoruba, Igbo, Hausa ma ọ bụ Pidgin Naịjirịa maka ebe ọrụ gị.",
+      "eyebrow": "Nchịkọta gbasara ikpo okwu",
+      "heading": "Otu FinAuditEase si enyere gị aka n’inyocha ego",
+      "storyProblem": "Ndepụta ọrụ ngwụcha ọnwa, ịtụle ma ndekọ ego hà kwekọrọ na idebe akwụkwọ akaebe chọrọ nlebara anya tupu nyocha amalite.",
+      "solution": "Ndị na-ahụ maka akaụntụ na ndị nyocha na-arụkọ ọrụ n’otu ebe site na nkwadebe ruo na nkwado ikpeazụ.",
+      "howItWorks": "Soro arịrịọ site n’ikenye ya mmadụ ruo n’ịnata ihe akaebe, ịtụle ya na idekọ mkpebi.",
+      "capabilities": "Hazie ndepụta ọrụ, kenye ndị ga-aza arịrịọ ma jikọta akwụkwọ ọ bụla na ọrụ ọ na-akwado.",
+      "security": "Ihe onye ọ bụla nwere ike ịhụ dabere n’ọrụ ya na nyocha e kenyere ya. A na-edekọ omume dị mkpa na mkpebi nyocha.",
+      "explore": "Gụkwuo",
+      "back": "Laghachi na nchịkọta"
+    },
     "hero": {
+      "photoAlt": "Ndị ọrụ ibe abụọ ji igwe mgbakọ na-enyocha ọnụọgụ ndị dị n’akwụkwọ akụkọ e bipụtara.",
       "eyebrow": "Usoro nnyocha ego, malite na nkwadebe ruo na mmecha",
       "heading": "Nnyocha ego ekwesịghị ibido na mgbagwoju anya.",
       "subtitle": "FinAuditEase na-enyere ndị otu ndekọ ego aka ịkwadebe n'ime afọ dum ma na-enye ndị na-enyocha ego na ndị otu ndekọ ego otu ebe a haziri ahazi iji chịkwaa arịrịọ, akwụkwọ akaebe, nyocha, na akụkọ nnyocha zuru ezu.",
@@ -1293,6 +1306,7 @@
       "event7Meta": "Ndekọ Akụkọ Na-anọgide Maka Ọdịnihu"
     },
     "multilingual": {
+      "selectLanguage": "Họrọ {{language}}",
       "eyebrow": "Nkwado n'Ọtụtụ Asụsụ",
       "heading": "Rụọ ọrụ n'asụsụ kacha dịrị gị mma.",
       "subtitle": "FinAuditEase na-akwado English, Èdè Yorùbá, Asụsụ Igbo, Harshen Hausa, na Nigerian Pidgin na ihuenyo niile.",
@@ -1326,7 +1340,7 @@
     "roles": {
       "eyebrow": "Nkọwapụta Ọrụ",
       "heading": "Ọrụ doro anya maka onye ọ bụla na-ekere òkè.",
-      "subtitle": "Otu ebe ọrụ maka ndị nyocha, ndị otu ndekọ ego na ndị na-elekọta ọrụ.",
+      "subtitle": "Otu ebe ọrụ maka ndị nyocha, otu ndekọ ego na ndị njikwa.",
       "auditorTitle": "Onye Nyocha Ego",
       "auditorDesc": "Na-elekọta ọrụ nyocha, arịrịọ na mkpebi nyocha.",
       "accountingTitle": "Ndị Otu Ndekọ Ego",
@@ -1361,7 +1375,7 @@
       "authHeading": "Ọnụ Ụzọ Akaụntụ",
       "securityHeading": "Ntụkwasị Obi na Nchekwa",
       "rights": "Ikike niile echekwara. Sabi Africa Innovations Limited.",
-      "privacyNotice": "Enweghị nchekwa okwuntughe na-enweghị nchekwa na nchọgharị. Nchedo enweghị ọrụ na-arụ ọrụ."
+      "privacyNotice": "Njikwa ikike dabere n'ọrụ, nkewa ọrụ nyocha, na ndekọ usoro oge na-echebe ndekọ nyocha iwu site na mmalite ruo ná njedebe."
     },
     "continuousRunway": "Usoro Nkwadebe Na-aga N'ihu",
     "weeklyToPreAudit": "Kwa Izu ruo Tupu Nnyocha",
@@ -2403,6 +2417,13 @@
     "review": "Nyochaa"
   },
   "charts": {
+    "source": "Data eserese",
+    "sample": "Data atụ",
+    "workspace": "Data ebe ọrụ",
+    "requestPriority": "Arịrịọ dịka mkpa ha si dị",
+    "recentEvents": "Ihe omume nyocha iri kacha ọhụrụ dịka ọrụ onye ọ bụla",
+    "draft": "Ndepụta mbụ",
+    "otherRoles": "Ọrụ ndị ọzọ",
     "auditRequestsTitle": "Usoro Arịrịọ Nyocha",
     "auditRequestsSubtitle": "Ọnọdụ dị ugbu a n'ọrụ nyocha na-aga n'ihu",
     "accountingRequestsSubtitle": "Nnyefe PBC e nyere gị na ọnọdụ nyocha",

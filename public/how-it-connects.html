@@ -4,9 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>FinAuditEase — Complete Frontend-to-Backend Connection Architecture</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts/bricolage-grotesque/typography.css">
   <style>
     :root {
       --bg: #0b1120;
@@ -27,10 +25,12 @@
       padding: 0;
     }
 
+    button, select, input, textarea, code { font-family: inherit; }
+
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: "Manrope", sans-serif;
+      font-family: var(--font-body);
       line-height: 1.5;
       padding: 24px;
       overflow-x: hidden;
@@ -69,9 +69,7 @@
     }
 
     .brand-title {
-      font-size: 22px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
+      overflow-wrap: anywhere;
     }
 
     .brand-sub {
@@ -190,7 +188,7 @@
 
     .step-file {
       margin-top: 8px;
-      font-family: 'Manrope', Manrope;
+      font-family: var(--font-body);
       font-size: 10px;
       color: var(--blue);
       background: var(--code-bg);
@@ -223,7 +221,7 @@
     }
 
     .code-path {
-      font-family: 'Manrope', Manrope;
+      font-family: var(--font-body);
       font-size: 12px;
       color: #e2e8f0;
       font-weight: 600;
@@ -231,7 +229,7 @@
 
     pre {
       padding: 16px;
-      font-family: 'Manrope', Manrope;
+      font-family: var(--font-body);
       font-size: 12px;
       color: #cbd5e1;
       overflow-x: auto;
@@ -307,7 +305,7 @@
     <div class="brand">
       <div class="brand-logo">F</div>
       <div>
-        <div class="brand-title">FinAuditEase — Frontend-to-Backend Connection Architecture</div>
+        <h1 class="brand-title">FinAuditEase — Frontend-to-Backend Connection Architecture</h1>
         <div class="brand-sub">Sabi Africa Innovations Limited • Technical Integration Specification</div>
       </div>
     </div>

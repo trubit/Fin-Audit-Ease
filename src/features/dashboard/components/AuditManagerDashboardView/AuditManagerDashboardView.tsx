@@ -351,7 +351,7 @@ export const AuditManagerDashboardView: React.FC<AuditManagerDashboardViewProps>
               <tbody>
                 {managerReviewQueue.slice(0, 6).map((req) => (
                   <tr key={req.id}>
-                    <td style={{ fontWeight: 700, fontFamily: 'Manrope' }}>{req.referenceCode}</td>
+                    <td style={{ fontWeight: 700, fontFamily: 'var(--font-body)' }}>{req.referenceCode}</td>
                     <td>{localizeRecordText(t, 'auditRequests', req.id, req.title)}</td>
                     <td>{req.engagementId ? `Engagement #${req.engagementId.slice(0, 8)}` : 'Audit Engagement'}</td>
                     <td>

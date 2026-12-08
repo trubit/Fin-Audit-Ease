@@ -14,7 +14,7 @@
   transition: width var(--transition-normal, 200ms ease), min-width var(--transition-normal, 200ms ease);
   z-index: 40;
   user-select: none;
-  font-family: var(--font-body, "Manrope", sans-serif);
+  font-family: var(--font-body);
 }
 
 .admin-sidebar.is-collapsed {

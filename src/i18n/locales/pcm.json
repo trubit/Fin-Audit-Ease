@@ -1031,7 +1031,20 @@
     }
   },
   "landing": {
+    "overview": {
+      "multilingual": "You fit use English, Yoruba, Igbo, Hausa or Nigerian Pidgin for your workspace.",
+      "eyebrow": "About the platform",
+      "heading": "How FinAuditEase dey help you with your audit",
+      "storyProblem": "Month-end checklists, account reconciliation and supporting records need attention well before audit work start.",
+      "solution": "Accounting teams and auditors dey work for one place from preparation reach final sign-off.",
+      "howItWorks": "Follow each request from who get the work to the evidence, the review and the decision wey dem record.",
+      "capabilities": "Arrange checklists, assign requests and keep each document with the work wey e support.",
+      "security": "Wetin each person fit see depend on their role and the audit wey dem assign to them. The platform dey record key actions and review decisions.",
+      "explore": "Read more",
+      "back": "Go back to the summaries"
+    },
     "hero": {
+      "photoAlt": "Two colleagues dey use calculator check the figures for the report wey dem print.",
       "eyebrow": "Audit workflow, organized well from preparation reach completion",
       "heading": "Audit no suppose start with rush-rush and scramble.",
       "subtitle": "FinAuditEase dey help accounting team prepare round the year and e dey give auditors and accounting team one organized place to handle requests, documènts, reviews and full audit history.",
@@ -1293,6 +1306,7 @@
       "event7Meta": "Historical Record Remains Available Forever"
     },
     "multilingual": {
+      "selectLanguage": "Choose {{language}}",
       "eyebrow": "5 Nigerian Languages",
       "heading": "Work inside the language wey sweet you pass.",
       "subtitle": "FinAuditEase support English, Èdè Yorùbá, Asụsụ Igbo, Harshen Hausa, and Nigerian Pidgin across all screens.",
@@ -1326,7 +1340,7 @@
     "roles": {
       "eyebrow": "Workspace For Every Person",
       "heading": "Clear roles for everybody wey dey participate.",
-      "subtitle": "One workspace for auditors, accounting teams and people wey dey oversee the work.",
+      "subtitle": "Auditors, accounting teams and managers dey work for one place.",
       "auditorTitle": "Audit Firms",
       "auditorDesc": "Dey manage audit work, requests and review decisions.",
       "accountingTitle": "Client Accounting Team Dem",
@@ -1361,7 +1375,7 @@
       "authHeading": "Enter Platform",
       "securityHeading": "Trust and Compliance",
       "rights": "All rights reserved.",
-      "privacyNotice": "Zero unencrypted password inside browser storage. Automatic log out when you dey idle dey active."
+      "privacyNotice": "Role-based access control, engagement isolation, and time-ordered audit log dey protect statutory records from start to finish."
     },
     "continuousRunway": "Continuous Preparation Runway",
     "weeklyToPreAudit": "Weekly to Pre-Audit",
@@ -2403,6 +2417,13 @@
     "review": "Review"
   },
   "charts": {
+    "source": "Chart data",
+    "sample": "Sample data",
+    "workspace": "Data from your workspace",
+    "requestPriority": "Requests by priority",
+    "recentEvents": "Latest 10 audit actions by role",
+    "draft": "Draft",
+    "otherRoles": "Other roles",
     "auditRequestsTitle": "Audit Request Pipeline",
     "auditRequestsSubtitle": "Current status across active engagements",
     "accountingRequestsSubtitle": "Your assigned PBC submissions and review status",

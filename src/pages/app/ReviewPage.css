@@ -39,7 +39,7 @@
 }
 
 .review-card-ref {
-  font-family: Manrope;
+  font-family: var(--font-body);
   font-size: var(--font-size-xs);
   font-weight: 700;
   color: var(--color-primary-700);

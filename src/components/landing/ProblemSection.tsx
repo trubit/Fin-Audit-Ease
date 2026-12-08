@@ -44,11 +44,11 @@ export const ProblemSection: React.FC = () => {
           <div className="landing-section-pill">
             <span>{t('landing.storyProblem.eyebrow')}</span>
           </div>
-          <h2 id="story-problem-heading" className="landing-section-title">
+          <h1 tabIndex={-1} id="story-problem-heading" className="landing-section-title">
             {heading === englishHeading ? (
               <>{heading.slice(0, -finalPhrase.length)}<br className="landing-problem-heading-break" />{heading.slice(-finalPhrase.length)}</>
             ) : heading}
-          </h2>
+          </h1>
           <p className="landing-section-subtitle">
             {t('landing.storyProblem.subtitle')}
           </p>

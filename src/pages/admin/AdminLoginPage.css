@@ -8,18 +8,18 @@
   background: linear-gradient(180deg, #f4fbf6 0%, #fafaf7 40%, #f9fbf9 100%);
   position: relative;
   overflow-x: hidden;
-  font-family: var(--font-body, "Manrope", sans-serif);
+  font-family: var(--font-body);
 }
 
 .admin-login-page-wrapper,
 .admin-login-page-wrapper * {
-  font-family: var(--font-body, "Manrope", sans-serif);
+  font-family: var(--font-body);
 }
 
 .admin-login-card-title,
 .admin-auth-header-title,
 .admin-2fa-step-title {
-  font-family: var(--font-display, "Manrope", sans-serif);
+  font-family: var(--font-display);
 }
 
 /* Ambient Radial Glow in background */
@@ -277,7 +277,7 @@
 }
 
 .admin-code-input {
-  font-family: Manrope;
+  font-family: var(--font-body);
   font-size: 1.25rem;
   font-weight: 700;
   letter-spacing: 0.35em;

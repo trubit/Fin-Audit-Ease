@@ -39,7 +39,7 @@
 }
 
 .audit-request-card-ref {
-  font-family: Manrope;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: var(--font-size-xs);
   color: var(--color-primary-700);

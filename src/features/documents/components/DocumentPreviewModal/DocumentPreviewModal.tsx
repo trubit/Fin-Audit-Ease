@@ -200,7 +200,7 @@ export const DocumentPreviewModal: React.FC<DocumentPreviewModalProps> = ({
             {document.checksumSha256 && (
               <div style={{ gridColumn: '1 / -1' }}>
                 <span className="doc-preview-meta-label">{t('documents.sha256Checksum', 'SHA-256 Checksum')}</span>
-                <span className="doc-preview-meta-val" style={{ fontFamily: 'Manrope', fontSize: '11px' }}>
+                <span className="doc-preview-meta-val" style={{ fontFamily: 'var(--font-body)', fontSize: '11px' }}>
                   {document.checksumSha256}
                 </span>
               </div>

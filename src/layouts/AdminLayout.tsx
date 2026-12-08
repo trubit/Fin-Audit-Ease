@@ -17,7 +17,7 @@ export const AdminLayout: React.FC = () => {
         minHeight: '100vh',
         display: 'flex',
         flexDirection: 'column',
-        fontFamily: 'var(--font-body, "Manrope", sans-serif)',
+        fontFamily: 'var(--font-body)',
       }}
     >
       <AdminHeader />
@@ -44,7 +44,7 @@ export const AdminLayout: React.FC = () => {
             overflowY: 'auto',
             display: 'flex',
             flexDirection: 'column',
-            fontFamily: 'var(--font-body, "Manrope", sans-serif)',
+            fontFamily: 'var(--font-body)',
           }}
         >
           <div className="admin-layout-content" style={{ flex: 1, paddingBottom: 'var(--spacing-12, 48px)' }}>

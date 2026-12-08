@@ -36,7 +36,7 @@ export const UnauthorizedPage: React.FC = () => {
           <ShieldAlert size={36} />
         </div>
 
-        <h1 style={{ fontSize: 'var(--font-size-2xl)', color: 'var(--color-slate-900)', marginBottom: 'var(--spacing-2)' }}>
+        <h1 style={{ color: 'var(--color-slate-900)', marginBottom: 'var(--spacing-2)' }}>
           403: {t('errors.unauthorized')}
         </h1>
 

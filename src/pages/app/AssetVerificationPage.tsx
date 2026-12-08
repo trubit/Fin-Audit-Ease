@@ -421,15 +421,15 @@ export const AssetVerificationPage: React.FC = () => {
                             : t('assets.currentAssets', 'Current Assets')}
                         </span>
                       </td>
-                      <td style={{ fontFamily: 'Manrope', fontWeight: 600 }}>
+                      <td style={{ fontFamily: 'var(--font-body)', fontWeight: 600 }}>
                         ₦{asset.systemBalance.toLocaleString('en-NG', { minimumFractionDigits: 2 })}
                       </td>
-                      <td style={{ fontFamily: 'Manrope' }}>
+                      <td style={{ fontFamily: 'var(--font-body)' }}>
                         {hasPhysical
                           ? `₦${(asset.physicalBalance as number).toLocaleString('en-NG', { minimumFractionDigits: 2 })}`
                           : '-'}
                       </td>
-                      <td style={{ fontFamily: 'Manrope' }}>
+                      <td style={{ fontFamily: 'var(--font-body)' }}>
                         {variance !== null ? (
                           <span
                             className={
@@ -608,7 +608,7 @@ export const AssetVerificationPage: React.FC = () => {
                     <span style={{ fontSize: 'var(--font-size-xs)', fontWeight: 600, color: liveVariance === 0 ? 'var(--color-emerald-800)' : 'var(--color-rose-800)' }}>
                       {t('assets.variance')}:
                     </span>
-                    <span style={{ fontFamily: 'Manrope', fontWeight: 700, color: liveVariance === 0 ? 'var(--color-emerald-800)' : 'var(--color-rose-800)' }}>
+                    <span style={{ fontFamily: 'var(--font-body)', fontWeight: 700, color: liveVariance === 0 ? 'var(--color-emerald-800)' : 'var(--color-rose-800)' }}>
                       {liveVariance > 0 ? `+₦${liveVariance.toLocaleString('en-NG', { minimumFractionDigits: 2 })}` : `₦${liveVariance.toLocaleString('en-NG', { minimumFractionDigits: 2 })}`}
                     </span>
                   </div>

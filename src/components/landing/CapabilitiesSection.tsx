@@ -52,9 +52,9 @@ export const CapabilitiesSection: React.FC = () => {
           <div className="landing-section-pill">
             <span>{t('landing.capabilities.eyebrow')}</span>
           </div>
-          <h2 id="capabilities-heading" className="landing-section-title">
+          <h1 tabIndex={-1} id="capabilities-heading" className="landing-section-title">
             {splitLandingHeading(t('landing.capabilities.heading'), 'From preparation to a clear decision.', 'decision.')}
-          </h2>
+          </h1>
           <p className="landing-section-subtitle">
             {t('landing.capabilities.subtitle')}
           </p>

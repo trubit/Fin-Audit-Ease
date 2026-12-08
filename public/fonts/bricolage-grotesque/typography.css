@@ -1,0 +1,35 @@
+/* Keep base letters and combining marks in one face for all supported languages. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(./bricolage-grotesque-variable.ttf) format("truetype");
+}
+
+:root {
+  --font-body: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --primary-heading-size: 40px;
+  --primary-heading-leading: 36.8px;
+  --primary-heading-tracking: -1.4px;
+}
+
+@media (max-width: 47.99rem) {
+  :root {
+    --primary-heading-size: clamp(1.875rem, 5.25vw, 2.5rem);
+    --primary-heading-leading: 1.06;
+    --primary-heading-tracking: -.035em;
+  }
+}
+
+/* Both application roots and the standalone architecture guide share these metrics. */
+:is(#root, #admin-root) h1,
+h1.brand-title {
+  font-family: var(--font-body);
+  font-feature-settings: normal;
+  font-size: var(--primary-heading-size);
+  font-variation-settings: normal;
+  font-weight: 700;
+  letter-spacing: var(--primary-heading-tracking);
+  line-height: var(--primary-heading-leading);
+}

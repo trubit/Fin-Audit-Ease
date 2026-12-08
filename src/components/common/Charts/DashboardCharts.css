@@ -1,6 +1,6 @@
 .dashboard-charts-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--spacing-5, 20px);
   margin-bottom: var(--spacing-6, 24px);
 }
@@ -9,13 +9,13 @@
   background-color: var(--bg-surface, #ffffff);
   border: 1px solid var(--border-subtle, #e2e8e4);
   border-radius: var(--radius-lg, 12px);
-  padding: var(--spacing-5, 20px);
+  padding: clamp(1rem, 2.5vw, 2rem);
   box-shadow: var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.04));
   display: flex;
   flex-direction: column;
   gap: var(--spacing-4, 16px);
   min-width: 0;
-  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-family: var(--font-body);
 }
 
 .dashboard-chart-header {
@@ -27,8 +27,8 @@
 
 .dashboard-chart-title {
   margin: 0;
-  font-family: var(--font-display, 'Manrope', sans-serif);
-  font-size: var(--font-size-base, 1rem);
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 1.65vw, 1.5rem);
   font-weight: 700;
   color: var(--color-slate-900, #0f172a);
   line-height: 1.35;
@@ -68,7 +68,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: var(--font-size-xs, 0.75rem);
+  font-size: var(--font-size-sm);
   color: var(--color-slate-700, #334155);
 }
 
@@ -109,7 +109,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  font-size: var(--font-size-xs, 0.75rem);
+  font-size: var(--font-size-sm);
 }
 
 .dashboard-bar-label {
@@ -142,5 +142,38 @@
   text-align: center;
   font-size: var(--font-size-xs, 0.75rem);
   color: var(--text-muted, #64748b);
+}
+
+.dashboard-source {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+  font-size: var(--font-size-sm);
+  font-weight: 600;
+}
+
+.dashboard-source select {
+  max-width: 100%;
+  padding: .55rem .75rem;
+  background: var(--brand-white);
+  color: var(--brand-green-950);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.dashboard-actions {
+  margin-block: 1rem;
+  color: var(--green-deep);
+}
+
+.dashboard-actions summary { cursor: pointer; width: fit-content; font-weight: 600; }
+.dashboard-actions nav { display: flex; flex-wrap: wrap; gap: .6rem 1.25rem; padding-block: .75rem; }
+.dashboard-actions a { text-decoration: underline; text-underline-offset: .18em; }
+.dashboard-donut-legend-val { white-space: nowrap; }
+.dashboard-chart-card { overflow-wrap: anywhere; }
+
+@media (max-width: 60rem) {
+  .dashboard-charts-grid { grid-template-columns: minmax(0, 1fr); }
 }
 

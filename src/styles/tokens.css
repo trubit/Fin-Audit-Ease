@@ -105,19 +105,19 @@
   --color-info-100: #E0F2FE;
   --color-info-50:  #F0F9FF;
 
-  /* Editorial serif is reserved for public storytelling and documentation. */
-  --font-serif: "Times New Roman", Times, serif;
-  --font-editorial: "Times New Roman", Times, serif;
-  --font-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-heading: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-family-display: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-family-sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-family-serif: "Times New Roman", Times, serif;
-  --font-family-mono: "Manrope", sans-serif;
-  --font-mono: "Manrope", sans-serif;
+  /* All component font roles use the shared production font. */
+  --font-serif: var(--font-body);
+  --font-editorial: var(--font-body);
+  --font-display: var(--font-body);
+  --font-heading: var(--font-body);
+  --font-family-display: var(--font-body);
+  --font-family-sans: var(--font-body);
+  --font-family-serif: var(--font-body);
+  --font-family-mono: var(--font-body);
+  --font-mono: var(--font-body);
 
   /* Font Scale — Enhanced Legibility for Clients & Users */
+  --font-size-caption: 0.75rem;
   --font-size-xs: 0.8125rem;
   --font-size-sm: 0.875rem;
   --font-size-base: 1rem;
