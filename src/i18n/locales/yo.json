@@ -2419,6 +2419,7 @@
   "charts": {
     "source": "Dátà àwòrán ìṣirò",
     "sample": "Dátà àpẹẹrẹ",
+    "sampleNotice": "Àwọn nọ́ńbà àpẹẹrẹ nìkan ni; wọn kì í ṣe dátà iṣẹ́ ajé tí a fìdí rẹ̀ múlẹ̀.",
     "workspace": "Dátà ibi iṣẹ́",
     "requestPriority": "Àwọn ìbéèrè gẹ́gẹ́ bí ìjẹ́kánjú wọn",
     "recentEvents": "Àwọn ìṣẹ̀lẹ̀ àyẹ̀wò mẹ́wàá tó ṣẹ̀ṣẹ̀ wáyé, gẹ́gẹ́ bí ipa",

@@ -1,6 +1,4 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { Link } from 'react-router-dom'
-import { ArrowLeft } from 'lucide-react'
 import { CapabilitiesSection, HowItWorksSection, LanguagesSection, ProblemSection, SecuritySection, SolutionSection } from '@/components/landing'
 import type { LandingTopic } from '@/components/landing/landingTopics'
 import { useLanguage } from '@/hooks/useLanguage'
@@ -37,12 +35,6 @@ export function LandingTopicPage({ topic }: { topic: LandingTopic }) {
   return (
     <main id="main-content" className="landing-page" ref={main} tabIndex={-1}>
       <Detail />
-      <div className="landing-topic-return">
-        <Link to={'/#summary-' + topic.id} className="landing-topic-link">
-          <ArrowLeft size={17} aria-hidden="true" />
-          {t('landing.overview.back')}
-        </Link>
-      </div>
     </main>
   )
 }

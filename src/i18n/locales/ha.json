@@ -2419,6 +2419,7 @@
   "charts": {
     "source": "Bayanan jadawali",
     "sample": "Bayanan misali",
+    "sampleNotice": "Misalan bayanai ne kawai; ba ingantattun bayanan kasuwanci ba.",
     "workspace": "Bayanan wurin aiki",
     "requestPriority": "Buƙatu bisa fifiko",
     "recentEvents": "Abubuwa goma na baya-bayan nan a bincike bisa matsayi",

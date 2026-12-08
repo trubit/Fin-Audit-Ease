@@ -157,7 +157,6 @@ export const AdminReportsPage: React.FC = () => {
   return (
     <PageContainer
       title={t('admin.reports.title', 'Statutory Reports & Regulatory Analytics')}
-      subtitle={t('admin.reports.description', 'Compile certified compliance statements, engagement turnaround SLA metrics, and statutory audit readiness reports.')}
       breadcrumbs={[
         { label: t('admin.dashboard.title', 'Admin Dashboard'), to: '/admin/dashboard' },
         { label: t('admin.reports.breadcrumb', 'Reports & Analytics') },
@@ -175,18 +174,6 @@ export const AdminReportsPage: React.FC = () => {
         </button>
       }
     >
-      <div className="admin-notice-banner" role="region" aria-label="Statutory Report Compliance">
-        <ShieldCheck size={20} className="admin-notice-icon" aria-hidden="true" />
-        <div className="admin-notice-content">
-          <div className="admin-notice-title">
-            {t('admin.reports.regulatoryNoticeTitle', 'Statutory Financial Audit Reporting & WORM Preservation')}
-          </div>
-          <p className="admin-notice-text">
-            {t('admin.reports.regulatoryNoticeDesc', 'Reports compiled in this platform adhere to Nigerian Financial Reporting Council and international audit assurance guidelines. All exported analytical aggregates are traceable to cryptographically immutable audit trail records.')}
-          </p>
-        </div>
-      </div>
-
       {/* Tabs */}
       <div className="admin-tabs-nav" role="tablist" aria-label="Regulatory Reports Tabs" style={{ display: 'flex', gap: '8px', borderBottom: '1px solid var(--border-neutral-subtle)', marginBottom: '24px' }}>
         <button

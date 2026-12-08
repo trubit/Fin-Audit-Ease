@@ -42,7 +42,7 @@ describe('Landing topic navigation', () => {
     expect(html).toContain('<h1')
     expect(html).not.toContain('landing-overview-grid')
     expect(html).toContain(`id="${heading}"`)
-    expect(html).toContain(`href="/#summary-${id}"`)
+    expect(html).not.toContain(`href="/#summary-${id}"`)
     for (const [other, otherHeading] of destinations) {
       if (other !== id) expect(html).not.toContain(`id="${otherHeading}"`)
     }

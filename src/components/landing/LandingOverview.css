@@ -83,7 +83,6 @@ body:has(.landing-page), #root:has(.landing-page) { overflow-x: clip; }
 }
 .landing-topic-link:hover { text-decoration: underline; text-underline-offset: .2em; }
 .landing-topic-link:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
-.landing-topic-return { padding: 1rem; text-align: center; background: var(--cream); }
 .landing-overview .landing-topic-link {
   padding: 0;
   border: 0;

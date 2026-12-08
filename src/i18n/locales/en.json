@@ -2419,6 +2419,7 @@
   "charts": {
     "source": "Chart data",
     "sample": "Sample data",
+    "sampleNotice": "Illustrative figures only; not verified business data.",
     "workspace": "Workspace data",
     "requestPriority": "Requests by priority",
     "recentEvents": "Latest 10 audit events by role",

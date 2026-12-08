@@ -2419,6 +2419,7 @@
   "charts": {
     "source": "Data eserese",
     "sample": "Data atụ",
+    "sampleNotice": "Ọ bụ naanị data atụ; ọ bụghị data azụmahịa akwadoro.",
     "workspace": "Data ebe ọrụ",
     "requestPriority": "Arịrịọ dịka mkpa ha si dị",
     "recentEvents": "Ihe omume nyocha iri kacha ọhụrụ dịka ọrụ onye ọ bụla",
