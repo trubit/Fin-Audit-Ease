@@ -418,6 +418,7 @@ export const TERMS_SECTIONS: readonly TermSection[] = [
       'how Users may contact Sabi Africa regarding privacy matters.',
     ],
     secondaryParagraphs: [
+      'By using FinAuditEase, you acknowledge that Sabi Africa will use all information you submit through the service—including personal and account details, communications, engagement and audit records, and uploaded files—to train, evaluate, and improve artificial-intelligence and machine-learning models. This processing is part of the standard service and is subject to applicable data-protection law and our Privacy Policy.',
       'You should read the Privacy Policy before submitting Personal Data through the Website.',
       'Where a business customer uses FinAuditEase to process Personal Data belonging to its customers, employees, suppliers or other persons, the parties\' respective data-protection responsibilities shall be governed by the applicable SaaS Agreement and Data Processing Agreement.',
     ],

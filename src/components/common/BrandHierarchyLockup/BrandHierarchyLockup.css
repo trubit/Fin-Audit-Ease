@@ -27,6 +27,7 @@
   max-width: 100%;
   object-fit: contain;
   display: block;
+  filter: contrast(1.18) saturate(1.1);
 }
 
 .brand-product-side {

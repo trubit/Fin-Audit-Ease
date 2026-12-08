@@ -246,7 +246,7 @@ export const SignupPage: React.FC = () => {
         companyName: data.companyName.trim(),
         jobTitle: data.jobTitle.trim(),
         accountingYearEndDate: data.accountingYearEndDate,
-        commencementDate: data.commencementDate ? data.commencementDate.trim() : undefined,
+        commencementDate: data.commencementDate.trim(),
         preferredLanguage: data.preferredLanguage,
         termsAccepted: data.termsAccepted,
       })
@@ -822,12 +822,14 @@ export const SignupPage: React.FC = () => {
                 <FormField
                   label={t('authentication.commencementDateLabel', 'Commencement Date')}
                   htmlFor="accounting-commencement-date"
+                  required
                   helperText={t('authentication.commencementDateHelper', 'Date operations or financial period commenced')}
                   error={accountingForm.formState.errors.commencementDate?.message}
                 >
                   <input
                     id="accounting-commencement-date"
                     type="date"
+                    required
                     className={`input ${accountingForm.formState.errors.commencementDate ? 'input-error' : ''}`}
                     disabled={isSubmitting}
                     {...accountingForm.register('commencementDate')}

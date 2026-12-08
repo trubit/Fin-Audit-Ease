@@ -104,9 +104,9 @@ export const accountingTeamSignupSchema = z
       .max(30, 'Invalid year-end date format'),
     commencementDate: z
       .string()
-      .max(30, 'Invalid commencement date format')
-      .optional()
-      .or(z.literal('')),
+      .trim()
+      .min(1, 'Commencement date is required')
+      .max(30, 'Invalid commencement date format'),
     preferredLanguage: z.enum(['en', 'yo', 'ig', 'ha', 'pcm'], {
       errorMap: () => ({ message: 'Please select a preferred language' }),
     }),

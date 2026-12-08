@@ -124,7 +124,6 @@ export const LoginPage: React.FC = () => {
   return (
     <AuthLayout
       title={t('authentication.signInTitle')}
-      subtitle={t('common.tagline')}
       footerLinks={
         <>
           <div>
@@ -168,7 +167,7 @@ export const LoginPage: React.FC = () => {
       <form onSubmit={handleSubmit(onSubmit)} noValidate style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-4)' }}>
         {/* Email Field */}
         <FormField
-          label={t('authentication.emailLabel')}
+          label={t('authentication.signInEmailLabel')}
           htmlFor="login-email"
           required
           error={errors.email?.message}

@@ -117,6 +117,7 @@
     "twoFactorTitle": "Two-Factor Authentication (2FA)",
     "acceptInvitationTitle": "Accept Engagement Invite",
     "emailLabel": "Your Work Email",
+    "signInEmailLabel": "Email Address",
     "passwordLabel": "Password",
     "fullNameLabel": "Full Name",
     "confirmPasswordLabel": "Type Password Again Make We Sure",

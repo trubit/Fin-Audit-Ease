@@ -317,6 +317,7 @@ describe('Accounting Team Signup Schema Validation (Option 2)', () => {
       companyName: 'Lagos Enterprises PLC',
       jobTitle: 'Chief Financial Officer',
       accountingYearEndDate: '2026-12-31',
+      commencementDate: '2026-01-01',
       preferredLanguage: 'en',
       termsAccepted: true,
     })
@@ -337,7 +338,7 @@ describe('Accounting Team Signup Schema Validation (Option 2)', () => {
     expect(result.success).toBe(false)
   })
 
-  it('accepts optional commencement date in accounting team payload', () => {
+  it('accepts a valid commencement date in accounting team payload', () => {
     const result = accountingTeamSignupSchema.safeParse({
       fullName: 'Chioma Adeyemi',
       email: 'chioma@lagosenterprises.ng',
@@ -351,6 +352,21 @@ describe('Accounting Team Signup Schema Validation (Option 2)', () => {
       termsAccepted: true,
     })
     expect(result.success).toBe(true)
+  })
+
+  it('rejects a missing commencement date', () => {
+    const result = accountingTeamSignupSchema.safeParse({
+      fullName: 'Chioma Adeyemi',
+      email: 'chioma@lagosenterprises.ng',
+      password: 'SecureFinance2026!#',
+      confirmPassword: 'SecureFinance2026!#',
+      companyName: 'Lagos Enterprises PLC',
+      jobTitle: 'Chief Financial Officer',
+      accountingYearEndDate: '2026-12-31',
+      preferredLanguage: 'en',
+      termsAccepted: true,
+    })
+    expect(result.success).toBe(false)
   })
 })
 

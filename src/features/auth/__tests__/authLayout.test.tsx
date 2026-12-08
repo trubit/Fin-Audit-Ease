@@ -27,6 +27,9 @@ describe('AuthLayout Minimal Navbar, Clean Card Branding & Footer Visibility', (
     expect(html).toContain('brand-hierarchy-row')
     expect(html).toContain('sabi-africa-logo.png')
     expect(html).toContain('FinAuditEase')
+    expect(html).not.toContain('Financial Audit Management & Client Collaboration Platform')
+    expect(html).toContain('Email Address')
+    expect(html).not.toContain('Corporate Email Address')
   })
 
   it('renders SignupPage with minimal LanguageSwitcher-only navbar and clean card branding', () => {

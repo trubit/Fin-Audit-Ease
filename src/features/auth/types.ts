@@ -76,7 +76,7 @@ export interface AccountingTeamSignUpPayload {
   readonly companyName: string
   readonly jobTitle: string
   readonly accountingYearEndDate: string
-  readonly commencementDate?: string
+  readonly commencementDate: string
   readonly preferredLanguage: string
   readonly termsAccepted: boolean
 }

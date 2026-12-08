@@ -17,15 +17,16 @@ describe('SignupPage Rendering Investigation', () => {
     }).not.toThrow()
   })
 
-  it('renders SignupPage in accounting mode without throwing', () => {
-    expect(() => {
-      const html = renderToString(
-        <MemoryRouter initialEntries={['/signup?type=accounting']}>
-          <SignupPage />
-        </MemoryRouter>
-      )
-      expect(html).toContain('FinAuditEase')
-    }).not.toThrow()
+  it('renders the accounting commencement date as required', () => {
+    const html = renderToString(
+      <MemoryRouter initialEntries={['/signup?type=accounting']}>
+        <SignupPage />
+      </MemoryRouter>
+    )
+
+    expect(html).toContain('id="accounting-commencement-date"')
+    expect(html).toContain('required=""')
+    expect(html).toMatch(/Commencement Date.*?<span[^>]*>\*<\/span>/)
   })
 
   it('renders SignupPage in invitation mode without throwing', () => {
