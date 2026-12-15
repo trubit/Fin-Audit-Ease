@@ -113,13 +113,6 @@ export const AdminLoginPage: React.FC = () => {
             className="admin-auth-header-brand"
             aria-label="FinAuditEase | Powered by Sabi Africa Innovations Limited"
           >
-            <img
-              src="/images/sabi-africa-logo.png"
-              alt="Sabi Africa Innovations Limited Logo"
-              className="admin-auth-header-logo"
-              width="38"
-              height="38"
-            />
             <div className="admin-auth-header-brand-text">
               <span className="admin-auth-header-title">FinAuditEase</span>
               <span className="admin-auth-header-subtitle">

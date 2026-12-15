@@ -73,12 +73,6 @@
   opacity: 0.92;
 }
 
-.admin-auth-header-logo {
-  height: 58px;
-  width: auto;
-  object-fit: contain;
-}
-
 .admin-auth-header-brand-text {
   display: flex;
   flex-direction: column;
