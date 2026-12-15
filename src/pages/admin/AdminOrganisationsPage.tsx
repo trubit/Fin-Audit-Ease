@@ -52,10 +52,6 @@ export const AdminOrganisationsPage: React.FC = () => {
     API_ENDPOINTS.ADMIN.ORGANISATIONS.LIST,
   )
 
-  if (isError) {
-    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
-  }
-
   // Filter and search
   const filteredOrganisations = useMemo(() => {
     return allOrganisations.filter((org) => {
@@ -77,6 +73,10 @@ export const AdminOrganisationsPage: React.FC = () => {
     const start = (currentPage - 1) * PAGE_SIZE
     return filteredOrganisations.slice(start, start + PAGE_SIZE)
   }, [filteredOrganisations, currentPage])
+
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   // CSV Export
   const handleExportCSV = () => {

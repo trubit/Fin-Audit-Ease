@@ -172,7 +172,12 @@ export const AdminRolesPermissionsPage: React.FC = () => {
 
   return (
     <PageContainer maxWidth="xl">
-      <Breadcrumbs />
+      <Breadcrumbs
+        items={[
+          { label: t('admin.nav.dashboard', 'Admin Dashboard'), to: '/admin/dashboard' },
+          { label: t('admin.rolesPermissions.breadcrumb', 'Roles and Permissions') },
+        ]}
+      />
       <div className="admin-page-header">
         <div className="admin-header-content">
           <h1 className="admin-title">{t('admin.rolesPermissions.title', 'Roles and Permissions')}</h1>

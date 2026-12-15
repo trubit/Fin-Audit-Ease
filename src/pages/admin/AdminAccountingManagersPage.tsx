@@ -72,14 +72,14 @@ export const AdminAccountingManagersPage: React.FC = () => {
     })
   }, [allManagers, searchQuery, selectedOrg])
 
-  if (isError) {
-    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
-  }
-
   const paginatedManagers = useMemo(() => {
     const start = (currentPage - 1) * PAGE_SIZE
     return filteredManagers.slice(start, start + PAGE_SIZE)
   }, [filteredManagers, currentPage])
+
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   // Handle Export CSV
   const handleExportCSV = () => {

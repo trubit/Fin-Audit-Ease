@@ -49,10 +49,6 @@ export const AdminAuditorsPage: React.FC = () => {
     API_ENDPOINTS.ADMIN.AUDITORS.LIST,
   )
 
-  if (isError) {
-    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
-  }
-
   // Filter and search
   const filteredAuditors = useMemo(() => {
     return allAuditors.filter((a) => {
@@ -75,6 +71,10 @@ export const AdminAuditorsPage: React.FC = () => {
     const start = (currentPage - 1) * PAGE_SIZE
     return filteredAuditors.slice(start, start + PAGE_SIZE)
   }, [filteredAuditors, currentPage])
+
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   // CSV Export
   const handleExportCSV = () => {

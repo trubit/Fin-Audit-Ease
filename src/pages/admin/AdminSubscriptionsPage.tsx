@@ -49,10 +49,6 @@ export const AdminSubscriptionsPage: React.FC = () => {
     API_ENDPOINTS.ADMIN.SUBSCRIPTIONS.LIST,
   )
 
-  if (isError) {
-    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
-  }
-
   // Filter & search
   const filteredSubscriptions = useMemo(() => {
     return allSubscriptions.filter((sub) => {
@@ -74,6 +70,10 @@ export const AdminSubscriptionsPage: React.FC = () => {
     const start = (currentPage - 1) * PAGE_SIZE
     return filteredSubscriptions.slice(start, start + PAGE_SIZE)
   }, [filteredSubscriptions, currentPage])
+
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   const handleExportCSV = () => {
     const headers = ['Organisation', 'Category', 'Subscription Plan', 'Billing Cadence', 'Start Date', 'Renewal Date', 'Payment Status']

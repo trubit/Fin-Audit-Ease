@@ -66,10 +66,6 @@ export const AdminUsersPage: React.FC = () => {
     API_ENDPOINTS.ADMIN.USERS.LIST,
   )
 
-  if (isError) {
-    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
-  }
-
   // Filtered and searched records
   const filteredUsers = useMemo(() => {
     return allUsers.filter((u) => {
@@ -98,6 +94,10 @@ export const AdminUsersPage: React.FC = () => {
     const start = (currentPage - 1) * PAGE_SIZE
     return filteredUsers.slice(start, start + PAGE_SIZE)
   }, [filteredUsers, currentPage])
+
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   // Handle Export CSV
   const handleExportCSV = () => {

@@ -55,10 +55,6 @@ export const AdminAuditManagersPage: React.FC = () => {
     ? Math.round((allManagers.filter((manager) => manager.status === 'VERIFIED').length / allManagers.length) * 100)
     : null
 
-  if (isError) {
-    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
-  }
-
   // Extract distinct firms for filter dropdown
   const firmOptions = useMemo(() => {
     const set = new Set<string>()
@@ -89,6 +85,10 @@ export const AdminAuditManagersPage: React.FC = () => {
     const start = (currentPage - 1) * PAGE_SIZE
     return filteredManagers.slice(start, start + PAGE_SIZE)
   }, [filteredManagers, currentPage])
+
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   const handleExportCSV = () => {
     const headers = ['Manager Name', 'Email', 'Firm Name', 'Professional Body', 'Membership Number', 'Supervised Engagements', 'Completed', 'Status']

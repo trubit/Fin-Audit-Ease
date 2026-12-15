@@ -4,6 +4,7 @@ import type { ApiResponse } from '@/types/api.types'
 import type {
   AdminLoginCredentials,
   AdminLoginResponse,
+  AdminProfile,
   AdminVerify2FAPayload,
 } from '../types'
 

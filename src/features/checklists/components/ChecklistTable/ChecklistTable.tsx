@@ -13,7 +13,6 @@ import {
   User,
   ShieldCheck,
   ExternalLink,
-  Send,
   Plus,
   Flag,
   AlertTriangle,

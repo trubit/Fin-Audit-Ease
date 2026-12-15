@@ -48,10 +48,6 @@ export const AdminCommunicationPage: React.FC = () => {
     API_ENDPOINTS.ADMIN.COMMUNICATION.ROOMS,
   )
 
-  if (isError) {
-    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
-  }
-
   const filteredChannels = useMemo(() => {
     const q = searchQuery.toLowerCase().trim()
     return channels.filter((c) => {
@@ -76,6 +72,10 @@ export const AdminCommunicationPage: React.FC = () => {
   const consentPercentage = channels.length
     ? Math.round((channels.filter((channel) => channel.consentSigned).length / channels.length) * 100)
     : null
+
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   const handleExportCSV = () => {
     const headers = ['Channel Name', 'Engagement ID', 'Client Organisation', 'Lead Auditor', 'Messages', 'Meetings Held', 'Consent Signed', 'Storage (MB)']
