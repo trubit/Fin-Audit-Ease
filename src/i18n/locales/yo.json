@@ -2158,6 +2158,7 @@
       "confirmSignOutMessage": "O fẹ́ jáde kúrò ní Pẹpẹ Ìṣàkóso FinAuditEase. Àkókò iṣẹ́ rẹ yóò parí, a ó sì dá ọ padà sí ojú ìwọlé olùṣàkóso.",
       "accessDenied": "Àyè Kò Gbà Ọ́. Àkọọ́lẹ̀ rẹ kò ní àǹfààní olùṣàkóso lórí Pẹpẹ Ìṣàkóso FinAuditEase. Jọ̀wọ́ lo ojú ìwọlé gbogbogbòò.",
       "genericError": "Àṣìṣe kan wáyé lásìkò ìwọlé olùṣàkóso.",
+      "unavailable": "Ìwọlé olùṣàkóso kò sí nílẹ̀. Jọ̀wọ́ ní kí alábòójútó ètò ṣètò API olupin.",
       "invalid2FACode": "Kóòdù ìmúdájú oníye 6 náà kò tọ́ tàbí ó ti kọjá àkókò.",
       "headerSubtitle": "Pẹpẹ Ìṣàkóso • Sabi Africa Innovations",
       "backToCredentials": "Padà sí Imeli àti Ọ̀rọ̀ Ìpamọ́"

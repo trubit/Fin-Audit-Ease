@@ -2158,6 +2158,7 @@
       "confirmSignOutMessage": "Ị na-achọ ịpụ na Platform Nchịkwa FinAuditEase. Ihe nnọchianya nnọkọ gị ga-agwụ ma a ga-akpọghachi gị na ibe nbanye nchịkwa.",
       "accessDenied": "A jụrụ ịbanye. Akaụntụ gị enweghị ikike nchịkwa maka Platform Nchịkwa FinAuditEase. Biko jiri ọnụ ụzọ ngwa isi.",
       "genericError": "Mmehie a na-atụghị anya ya mere n'oge nkwenye nchịkwa.",
+      "unavailable": "Enweghị ike ịbanye dịka onye nchịkwa. Rịọ onye na-ahụ maka ngwa ka ọ hazie API sava.",
       "invalid2FACode": "Koodu nkwenye ọnụọgụ 6 ezighi ezi ma ọ bụ agwụla oge.",
       "headerSubtitle": "Platform Nchịkwa • Sabi Africa Innovations",
       "backToCredentials": "Laghachi na Email na Okwuntughe"

@@ -2158,6 +2158,7 @@
       "confirmSignOutMessage": "You are about to sign out of the FinAuditEase Administration Platform. Your active administrative session token will be invalidated and you will be returned to the Admin Login portal.",
       "accessDenied": "Access Denied. Your account does not possess administrative privileges for the FinAuditEase Administration Platform. Please use the main application portal.",
       "genericError": "An unexpected error occurred during administrative authentication.",
+      "unavailable": "Admin sign-in is unavailable. Ask the deployment owner to configure the backend API.",
       "invalid2FACode": "Invalid or expired 6-digit authentication code.",
       "headerSubtitle": "Administration Platform • Sabi Africa Innovations",
       "backToCredentials": "Back to Email & Password"

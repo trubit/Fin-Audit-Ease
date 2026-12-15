@@ -3,6 +3,7 @@ import type { RouteObject } from 'react-router-dom'
 import { Navigate } from 'react-router-dom'
 import { AdminLayout } from '@/layouts/AdminLayout'
 import { AdminProtectedRoute } from '@/app/router/AdminProtectedRoute'
+import { envConfig } from '@/config/env.config'
 
 // Fallback skeleton loader for administrative route transitions
 const AdminRouteSuspenseFallback: React.FC = () => (
@@ -108,7 +109,7 @@ export const adminRoutes: RouteObject[] = [
 
   // Protected Administrative Operations Group (Guarded strictly for role === 'ADMIN')
   {
-    element: <AdminProtectedRoute />,
+    element: envConfig.apiBaseUrl ? <AdminProtectedRoute /> : <Navigate to="/admin/login" replace />,
     children: [
       {
         element: <AdminLayout />,

@@ -2158,6 +2158,7 @@
       "confirmSignOutMessage": "You de about to sign out from FinAuditEase Admin Platform. Your session token go end and you go go back to Admin Login portal.",
       "accessDenied": "Access Denied. Your account no get admin power for FinAuditEase Admin Platform. Make you use normal application portal.",
       "genericError": "Mistake happen during admin login. Try again.",
+      "unavailable": "Admin no fit sign in now. Ask who deploy the app to set up the backend API.",
       "invalid2FACode": "Invalid or expired 6-digit code. Check am well.",
       "headerSubtitle": "Admin: Administration Platform • Sabi Africa Innovations",
       "backToCredentials": "Go back to Email & Password"

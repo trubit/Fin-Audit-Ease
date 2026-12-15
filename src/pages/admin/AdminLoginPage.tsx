@@ -7,6 +7,7 @@ import { PasswordInput } from '@/features/auth/components/PasswordInput/Password
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher/LanguageSwitcher'
 import { BrandHierarchyLockup } from '@/components/common/BrandHierarchyLockup/BrandHierarchyLockup'
 import { AppApiError } from '@/services/api/apiErrors'
+import { envConfig } from '@/config/env.config'
 import './AdminLoginPage.css'
 
 export const AdminLoginPage: React.FC = () => {
@@ -21,11 +22,14 @@ export const AdminLoginPage: React.FC = () => {
   const [temporaryToken, setTemporaryToken] = useState<string | null>(null)
   const [isSubmitting, setIsSubmitting] = useState(false)
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
+  const unavailable = !envConfig.apiBaseUrl
+  const alertMessage = unavailable ? t('admin.auth.unavailable') : errorMessage
 
   const returnPath = (location.state as { from?: { pathname?: string } })?.from?.pathname || '/admin/dashboard'
 
   const handleSubmitCredentials = async (e: React.FormEvent) => {
     e.preventDefault()
+    if (unavailable) return
     setErrorMessage(null)
 
     if (!email.trim() || !password) {
@@ -157,10 +161,10 @@ export const AdminLoginPage: React.FC = () => {
           </div>
 
           {/* Error Feedback */}
-          {errorMessage && (
+          {alertMessage && (
             <div className="admin-login-error-alert" role="alert">
               <AlertTriangle size={16} aria-hidden="true" />
-              <span>{errorMessage}</span>
+              <span>{alertMessage}</span>
             </div>
           )}
 
@@ -180,7 +184,7 @@ export const AdminLoginPage: React.FC = () => {
                   placeholder="admin.ops@sabi-africa.ng"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  disabled={isSubmitting}
+                  disabled={unavailable || isSubmitting}
                 />
               </div>
 
@@ -195,11 +199,11 @@ export const AdminLoginPage: React.FC = () => {
                   placeholder="••••••••••••••••"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  disabled={isSubmitting}
+                  disabled={unavailable || isSubmitting}
                 />
               </div>
 
-              <button type="submit" disabled={isSubmitting} className="admin-login-submit-btn">
+              <button type="submit" disabled={unavailable || isSubmitting} className="admin-login-submit-btn">
                 {isSubmitting ? (
                   <>
                     <Loader2 size={16} className="spinner" aria-hidden="true" />

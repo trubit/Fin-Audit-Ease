@@ -2158,6 +2158,7 @@
       "confirmSignOutMessage": "Kuna shirin fita daga Dandalin Gudanarwa na FinAuditEase. Za a rufe zaman ku na gudanarwa kuma a dawo da ku shafin shiga.",
       "accessDenied": "An hana shiga. Asusunku ba shi da ikon gudanarwa na FinAuditEase Administration Platform. Da fatan za a yi amfani da babban shafi.",
       "genericError": "Kuskuren da ba a tsammaci ba ya faru yayin shigar gudanarwa.",
+      "unavailable": "Ba za a iya shiga a matsayin mai gudanarwa ba. Ka nemi mai kula da manhajar ya saita API na uwar garke.",
       "invalid2FACode": "Lambar tantancewa mai lamba 6 ba daidai ba ce ko ta wuce lokaci.",
       "headerSubtitle": "Dandalin Gudanarwa • Sabi Africa Innovations",
       "backToCredentials": "Koma zuwa Imel da Kalmar Sirri"
