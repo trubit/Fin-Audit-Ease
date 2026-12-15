@@ -10,10 +10,11 @@ import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs/Breadcrumbs'
 import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
 import { EmptyState } from '@/components/feedback/EmptyState/EmptyState'
+import { PageError } from '@/components/feedback/PageError/PageError'
 import { Pagination } from '@/components/common/Pagination'
 import { StatusBadge } from '@/components/common/StatusBadge/StatusBadge'
-import { useEngagements } from '@/features/engagements/hooks/useEngagements'
-import { useAuth } from '@/features/auth/hooks/useAuth'
+import { useAdminList } from '@/features/admin/hooks/useAdminList'
+import { API_ENDPOINTS } from '@/services/api/endpoints'
 import type { Engagement } from '@/features/engagements/types'
 import './AdminPages.css'
 
@@ -37,80 +38,20 @@ const PAGE_SIZE = 8
 
 export const AdminAuditorsPage: React.FC = () => {
   const { t } = useTranslation()
-  const { user: currentUser } = useAuth()
 
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedBody, setSelectedBody] = useState<string>('ALL')
   const [currentPage, setCurrentPage] = useState(1)
   const [inspectAuditor, setInspectAuditor] = useState<AdminAuditorRecord | null>(null)
 
-  const { data: engagements = [], isLoading } = useEngagements()
+  const { data: allAuditors = [], isLoading, isError, refetch } = useAdminList<AdminAuditorRecord>(
+    'auditors',
+    API_ENDPOINTS.ADMIN.AUDITORS.LIST,
+  )
 
-  // Consolidate genuine auditors from engagements
-  const allAuditors: readonly AdminAuditorRecord[] = useMemo(() => {
-    const map = new Map<string, AdminAuditorRecord>()
-
-    // Current user if auditor
-    if (currentUser && (currentUser.role === 'AUDITOR' || currentUser.role === 'AUDIT_MANAGER')) {
-      map.set(currentUser.id, {
-        id: currentUser.id,
-        fullName: currentUser.fullName,
-        email: currentUser.email,
-        firmName: currentUser.organizationName || t('common.notApplicable', 'N/A'),
-        professionalBody: currentUser.professionalBody || 'ICAN',
-        membershipNumber: currentUser.membershipNumber || t('common.notApplicable', 'N/A'),
-        activeEngagementsCount: 0,
-        completedEngagementsCount: 0,
-        totalRequestsCount: 0,
-        completedRequestsCount: 0,
-        engagements: [],
-        status: 'VERIFIED',
-        verifiedAt: currentUser.createdAt,
-      })
-    }
-
-    // Lead Auditors from Engagements
-    engagements.forEach((eng) => {
-      const auditorId = eng.leadAuditorId || eng.leadAuditorName
-      if (auditorId) {
-        const existing = map.get(auditorId)
-        const isActive = eng.status === 'ACTIVE' || eng.status === 'IN_REVIEW' || eng.status === 'OVERDUE'
-        const isCompleted = eng.status === 'COMPLETED'
-
-        if (existing) {
-          map.set(auditorId, {
-            ...existing,
-            activeEngagementsCount: existing.activeEngagementsCount + (isActive ? 1 : 0),
-            completedEngagementsCount: existing.completedEngagementsCount + (isCompleted ? 1 : 0),
-            totalRequestsCount: existing.totalRequestsCount + (eng.totalRequestsCount || 0),
-            completedRequestsCount: existing.completedRequestsCount + (eng.completedRequestsCount || 0),
-            engagements: [...existing.engagements, eng],
-          })
-        } else {
-          const profBody = eng.auditorProfessionalBody || 'ICAN'
-          const email = eng.auditorEmail || `${eng.leadAuditorName.toLowerCase().replace(/[^a-z0-9]/g, '.')}@${(eng.auditorFirmName || 'firm').toLowerCase().replace(/[^a-z0-9]/g, '')}.ng`
-
-          map.set(auditorId, {
-            id: auditorId,
-            fullName: eng.leadAuditorName,
-            email,
-            firmName: eng.auditorFirmName || t('common.notApplicable', 'N/A'),
-            professionalBody: profBody,
-            membershipNumber: eng.auditorMembershipNumber || t('common.notApplicable', 'N/A'),
-            activeEngagementsCount: isActive ? 1 : 0,
-            completedEngagementsCount: isCompleted ? 1 : 0,
-            totalRequestsCount: eng.totalRequestsCount || 0,
-            completedRequestsCount: eng.completedRequestsCount || 0,
-            engagements: [eng],
-            status: 'VERIFIED',
-            verifiedAt: eng.createdAt,
-          })
-        }
-      }
-    })
-
-    return Array.from(map.values())
-  }, [currentUser, engagements])
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   // Filter and search
   const filteredAuditors = useMemo(() => {

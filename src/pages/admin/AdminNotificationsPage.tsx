@@ -1,19 +1,22 @@
-import React, { useState, useMemo } from 'react'
+import React, { useState } from 'react'
 import {
-  Bell,
   Send,
   AlertTriangle,
   Info,
   CheckCircle2,
   Calendar,
   Radio,
-  Users,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs/Breadcrumbs'
+import { PageError } from '@/components/feedback/PageError/PageError'
 import { StatusBadge } from '@/components/common/StatusBadge/StatusBadge'
-import { useNotifications } from '@/features/notifications/hooks/useNotifications'
+import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
+import { useAdminList } from '@/features/admin/hooks/useAdminList'
+import { API_ENDPOINTS } from '@/services/api/endpoints'
+import { apiClient } from '@/services/api/apiClient'
+import { AppApiError } from '@/services/api/apiErrors'
 import './AdminPages.css'
 
 export interface BroadcastAnnouncement {
@@ -29,31 +32,15 @@ export interface BroadcastAnnouncement {
 
 export const AdminNotificationsPage: React.FC = () => {
   const { t } = useTranslation()
-  const { data: notificationsResponse } = useNotifications()
-  const notifications = useMemo(() => notificationsResponse?.data || [], [notificationsResponse?.data])
-
-  const [broadcasts, setBroadcasts] = useState<readonly BroadcastAnnouncement[]>([
-    {
-      id: 'bc_01',
-      title: 'Statutory Filing Cutoff: VAT & WHT Returns Due Nov 21',
-      body: 'All corporate accounting teams are reminded to ensure monthly returns are reconciled and submitted ahead of the statutory deadline.',
-      audience: 'ACCOUNTING_TEAMS',
-      severity: 'WARNING',
-      publishedAt: '2026-11-14T08:00:00Z',
-      publishedBy: 'System Administrator',
-      status: 'ACTIVE',
-    },
-    {
-      id: 'bc_02',
-      title: 'Scheduled Database Maintenance & Read-Only Window',
-      body: 'FinAuditEase will undergo routine performance optimizations on Sunday between 02:00 UTC and 03:00 UTC. The platform will remain in read-only mode during this window.',
-      audience: 'ALL',
-      severity: 'INFO',
-      publishedAt: '2026-11-12T14:30:00Z',
-      publishedBy: 'Sabi Africa Platform Operations',
-      status: 'ACTIVE',
-    },
-  ])
+  const {
+    data: broadcasts = [],
+    isLoading,
+    isError,
+    refetch,
+  } = useAdminList<BroadcastAnnouncement>(
+    'notification-broadcasts',
+    API_ENDPOINTS.ADMIN.NOTIFICATIONS.BROADCASTS,
+  )
 
   // Form State
   const [newTitle, setNewTitle] = useState('')
@@ -61,32 +48,35 @@ export const AdminNotificationsPage: React.FC = () => {
   const [newAudience, setNewAudience] = useState<'ALL' | 'AUDITORS' | 'ACCOUNTING_TEAMS'>('ALL')
   const [newSeverity, setNewSeverity] = useState<'INFO' | 'WARNING' | 'CRITICAL'>('INFO')
   const [publishSuccess, setPublishSuccess] = useState(false)
+  const [publishError, setPublishError] = useState<string | null>(null)
 
-  const handlePublish = (e: React.FormEvent) => {
+  const handlePublish = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!newTitle.trim() || !newBody.trim()) return
 
-    const newRecord: BroadcastAnnouncement = {
-      id: `bc_${Date.now()}`,
-      title: newTitle.trim(),
-      body: newBody.trim(),
-      audience: newAudience,
-      severity: newSeverity,
-      publishedAt: new Date().toISOString(),
-      publishedBy: 'Platform Operations Administrator',
-      status: 'ACTIVE',
+    setPublishError(null)
+    try {
+      await apiClient.post(API_ENDPOINTS.ADMIN.NOTIFICATIONS.COMPOSE, {
+        title: newTitle.trim(),
+        body: newBody.trim(),
+        audience: newAudience,
+        severity: newSeverity,
+      })
+      await refetch()
+      setNewTitle('')
+      setNewBody('')
+      setPublishSuccess(true)
+      setTimeout(() => setPublishSuccess(false), 4000)
+    } catch (error: unknown) {
+      setPublishError(error instanceof AppApiError ? error.userMessage : t('errors.generic'))
     }
-
-    setBroadcasts([newRecord, ...broadcasts])
-    setNewTitle('')
-    setNewBody('')
-    setPublishSuccess(true)
-    setTimeout(() => setPublishSuccess(false), 4000)
   }
 
-  const activeBroadcastsCount = useMemo(() => {
-    return broadcasts.filter((b) => b.status === 'ACTIVE').length
-  }, [broadcasts])
+  const activeBroadcastsCount = broadcasts.filter((broadcast) => broadcast.status === 'ACTIVE').length
+
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   return (
     <PageContainer maxWidth="xl" className="admin-page-container">
@@ -112,7 +102,7 @@ export const AdminNotificationsPage: React.FC = () => {
         </div>
       </div>
 
-      {/* KPI Cards */}
+      {/* Broadcast count from the backend list */}
       <div className="admin-metrics-grid" style={{ marginBottom: 'var(--spacing-6)' }}>
         <div className="admin-metric-card">
           <div className="admin-metric-icon-wrapper" style={{ backgroundColor: '#e0f2fe', color: '#0369a1' }}>
@@ -124,35 +114,6 @@ export const AdminNotificationsPage: React.FC = () => {
           </div>
         </div>
 
-        <div className="admin-metric-card">
-          <div className="admin-metric-icon-wrapper" style={{ backgroundColor: '#e8f5ee', color: '#1a6b4a' }}>
-            <Bell size={20} />
-          </div>
-          <div className="admin-metric-data">
-            <span className="admin-metric-value">{notifications.length || 24}</span>
-            <span className="admin-metric-label">{t('admin.notifications.kpiSystem', 'Dispatched System Alerts')}</span>
-          </div>
-        </div>
-
-        <div className="admin-metric-card">
-          <div className="admin-metric-icon-wrapper" style={{ backgroundColor: '#fef3c7', color: '#b45309' }}>
-            <Users size={20} />
-          </div>
-          <div className="admin-metric-data">
-            <span className="admin-metric-value">128</span>
-            <span className="admin-metric-label">{t('admin.notifications.kpiReach', 'Total Active Audience Reach')}</span>
-          </div>
-        </div>
-
-        <div className="admin-metric-card">
-          <div className="admin-metric-icon-wrapper" style={{ backgroundColor: '#f3e8ff', color: '#7e22ce' }}>
-            <CheckCircle2 size={20} />
-          </div>
-          <div className="admin-metric-data">
-            <span className="admin-metric-value">99.8%</span>
-            <span className="admin-metric-label">{t('admin.notifications.kpiDelivery', 'In-App Delivery Health')}</span>
-          </div>
-        </div>
       </div>
 
       {/* Grid: Composer on Left, History on Right */}
@@ -186,6 +147,7 @@ export const AdminNotificationsPage: React.FC = () => {
               <span>{t('admin.notifications.publishSuccess', 'Platform announcement successfully published!')}</span>
             </div>
           )}
+          {publishError && <p role="alert">{publishError}</p>}
 
           <form onSubmit={handlePublish} style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
             <div>
@@ -280,6 +242,11 @@ export const AdminNotificationsPage: React.FC = () => {
             {t('admin.notifications.activeHistorySub', 'Active bulletins currently surfaced to client application headers.')}
           </p>
 
+          {isLoading ? (
+            <LoadingSkeleton height="12rem" />
+          ) : broadcasts.length === 0 ? (
+            <p>{t('admin.notifications.noBroadcasts', 'No broadcasts available.')}</p>
+          ) : (
           <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
             {broadcasts.map((b) => (
               <div
@@ -320,6 +287,7 @@ export const AdminNotificationsPage: React.FC = () => {
               </div>
             ))}
           </div>
+          )}
         </div>
       </div>
     </PageContainer>

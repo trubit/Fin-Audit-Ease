@@ -23,7 +23,6 @@ import {
 } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { localizeRecordText } from '@/i18n/localizeRecord'
 import type { Conversation, ChatMessage, AuditMeeting, MeetingRecording } from '../../types'
 import type { Engagement, EngagementMember } from '@/features/engagements/types'
 import { formatUserRole } from '@/features/auth/utils/roleUtils'
@@ -547,7 +546,7 @@ export const ChatWindow: React.FC<ChatWindowProps> = ({
 
                           <div className="teams-msg-bubble">
                             <p className="teams-msg-text">
-                              {localizeRecordText(t, 'messages', msg.id, msg.content, 'content')}
+                              {msg.content}
                             </p>
 
                             {msg.attachments && msg.attachments.length > 0 && (

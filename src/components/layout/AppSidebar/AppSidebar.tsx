@@ -23,7 +23,6 @@ import { useTranslation } from 'react-i18next'
 import { useUIStore } from '@/store/uiStore'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import { formatUserRole } from '@/features/auth/utils/roleUtils'
-import { localizeRecordText } from '@/i18n/localizeRecord'
 import { useNotifications } from '@/features/notifications'
 import './AppSidebar.css'
 
@@ -233,9 +232,7 @@ export const AppSidebar: React.FC = () => {
         <div className="app-sidebar-content">
           {/* Role Orientation Card */}
           {user && (() => {
-            const localizedOrgOrName = user.organizationName
-              ? localizeRecordText(t, 'organizations', user.organizationName, user.organizationName)
-              : localizeRecordText(t, 'demoUsers', user.fullName, user.fullName)
+            const localizedOrgOrName = user.organizationName || user.fullName
             return (
               <div
                 className="app-sidebar-role-card"

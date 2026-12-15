@@ -1237,12 +1237,7 @@
       "statusApproved": "Approved",
       "statusRejected": "Rejected",
       "reasonProvided": "Reason Provided",
-      "returnedForResponse": "Returned for Response",
-      "sampleTitle": "Schedule of Fixed Assets & Depreciation",
-      "sampleCategory": "Property, Plant & Equipment",
-      "sampleAssigned": "Assigned to Accounting Team Member",
-      "samplePriority": "High Priority",
-      "sampleDeadline": "Due 15 November"
+      "returnedForResponse": "Returned for Response"
     },
     "document": {
       "eyebrow": "Document Workflow",
@@ -1376,6 +1371,7 @@
       "authHeading": "Account Access",
       "securityHeading": "Trust & Compliance",
       "rights": "All rights reserved. Sabi Africa Innovations Limited.",
+      "copyright": "© {{year}} Sabi Africa Innovations Limited. FinAuditEase is powered by Sabi Africa Innovations Limited. All rights reserved.",
       "privacyNotice": "Role-based access control, engagement isolation, and chronological audit logging protect statutory records end to end."
     },
     "continuousRunway": "Continuous Preparation Runway",
@@ -1460,35 +1456,6 @@
         }
       }
     }
-  },
-  "devAuth": {
-    "title": "Development Preview Login",
-    "subtitle": "Development-only, not real authentication. For frontend UI inspection only.",
-    "notice": "This development preview allows inspection of Phase 4 Auditor and Accounting Team interfaces before real backend authentication and business APIs are ready. No credentials or requests are sent to the server.",
-    "auditorRole": "Auditor Role",
-    "auditorDescription": "Inspect Auditor Dashboard, Engagements, Create Audit Request, and Document Repository.",
-    "enterAuditor": "Enter as Auditor",
-    "financeRole": "Accounting Team Role",
-    "financeDescription": "Inspect Accounting Team Dashboard, Assigned Engagements, Request Response, and Document Upload.",
-    "enterFinance": "Enter as Accounting Team",
-    "adminRole": "Platform Administrator Role",
-    "adminDescription": "Inspect Admin Dashboard, User & Tenant Management, Subscriptions, Audit Trail, and Security Centre.",
-    "enterAdmin": "Enter Admin Platform",
-    "auditManagerRole": "Audit Engagement Manager Role",
-    "auditManagerDescription": "Inspect multi-engagement oversight, auditor assignments, quality control, and client sign-offs.",
-    "enterAuditManager": "Enter as Audit Manager",
-    "accountingManagerRole": "Accounting Engagement Manager Role",
-    "accountingManagerDescription": "Inspect Corporate Close, Statutory Tax Deadlines, PBC Request Assignment, and Supervisory Sign-Off.",
-    "enterAccountingManager": "Enter as Accounting Manager",
-    "backToLogin": "Return to Standard Login",
-    "bannerTitle": "DEVELOPMENT PREVIEW MODE",
-    "currentRole": "Current Preview Role:",
-    "switchToAuditor": "Switch to Auditor",
-    "switchToFinance": "Switch to Accounting Team",
-    "exitPreview": "Exit Preview",
-    "sessionExpired": "Development preview session has expired due to inactivity.",
-    "adminPreviewDesc": "Instant administrator preview access is enabled for frontend inspection. Bypass credentials and enter the console directly.",
-    "autoFillDemo": "Auto-fill Demo Credentials"
   },
   "roles": {
     "auditor": "Lead Auditor",
@@ -1654,8 +1621,8 @@
     "engagementWorkspace": "Engagement Workspace",
     "engagementTeam": "Engagement Team Channel",
     "channelTypes": "Channel Types",
-    "groupChannels": "Group Channels",
-    "privateOneToOne": "Private 1-on-1",
+    "groupChannels": "Group Chat",
+    "privateOneToOne": "People",
     "searchConversations": "Search conversations, members...",
     "authorizedParticipants": "Authorized Participants",
     "authorizedMembers": "Authorized Members",
@@ -2038,9 +2005,7 @@
       "breadcrumb": "Audit Trail & Compliance History",
       "title": "Administrative Activity & Compliance Audit Trail",
       "description": "Immutable evidentiary ledger tracking user authentication, security adjustments, role assignments, organisation updates, and administrative activities.",
-      "exportPdfBtn": "Export Certified Audit Trail (PDF)",
-      "immutabilityTitle": "Statutory WORM (Write Once, Read Many) Evidentiary Standard",
-      "immutabilityDesc": "Under Nigerian Financial Reporting Council and international audit assurance regulations, audit trail records are permanent and tamper-evident. Ordinary users, administrators, and database operators cannot delete, truncate, or alter audit logs. Each record carries cryptographic SHA-256 verification.",
+      "exportPdfBtn": "Export Audit Trail (PDF)",
       "exportError": "Failed to compile regulatory PDF export. Please verify backend service availability.",
       "searchPlaceholder": "Search by actor, action, IP, or details...",
       "filterAction": "Filter by Action Type",
@@ -2051,10 +2016,12 @@
       "tableActor": "Actor & Role",
       "tableAction": "Action Type",
       "tableDetails": "Activity Description & Resource",
-      "tableIntegrity": "IP & Cryptographic Integrity",
+      "tableIntegrity": "IP & Verification",
       "noRecordsFound": "No Audit Records Match Query",
       "noRecordsFoundDesc": "Try clearing your date range or action filters.",
-      "tableVerification": "Cryptographic Proof"
+      "verified": "Verified",
+      "failed": "Failed",
+      "unverified": "Unverified"
     },
     "security": {
       "breadcrumb": "Security Centre",
@@ -2318,7 +2285,22 @@
       "tenantBoundary": "Tenant Isolation & Cryptographic Boundary",
       "roleAssignment": "Role Entitlement Levels",
       "audienceAuditors": "Auditors Only",
-      "kpiAssuranceRoles": "Assurance Practice Roles"
+      "kpiAssuranceRoles": "Assurance Practice Roles",
+      "rolesTab": "Roles",
+      "matrixTab": "Permissions",
+      "activityTab": "Audit Activity",
+      "rolesTable": "Application roles",
+      "role": "Role",
+      "users": "Users",
+      "viewUsers": "View users",
+      "filterActivityRole": "Filter activity by role",
+      "allRoles": "All roles",
+      "auditEvents": "audit records",
+      "noActivity": "No audit activity found",
+      "timestamp": "Timestamp",
+      "actor": "Actor",
+      "action": "Action",
+      "resource": "Resource"
     },
     "header": {
       "platformPill": "Admin",
@@ -2418,10 +2400,6 @@
     "review": "Review"
   },
   "charts": {
-    "source": "Chart data",
-    "sample": "Sample data",
-    "sampleNotice": "Illustrative figures only; not verified business data.",
-    "workspace": "Workspace data",
     "requestPriority": "Requests by priority",
     "recentEvents": "Latest 10 audit events by role",
     "draft": "Draft",
@@ -2441,298 +2419,21 @@
     "requestsLabel": "Requests",
     "noData": "No records available yet."
   },
-  "demoData": {
-    "engagements": {
-      "eng-2026-001": {
-        "title": "FY2026 Statutory Financial Audit"
-      },
-      "eng-2026-002": {
-        "title": "Q3 Interim Control & Revenue Walkthrough"
-      },
-      "eng-2026-003": {
-        "title": "FY2026 Tax & Statutory Remittance Review"
-      },
-      "eng-2025-004": {
-        "title": "FY2025 Year-End Statutory Audit"
-      }
-    },
-    "milestones": {
-      "ms-001": {
-        "title": "Planning & Risk Assessment Sign-Off"
-      },
-      "ms-002": {
-        "title": "Interim Trial Balance & Cash Cut-Off Testing"
-      },
-      "ms-003": {
-        "title": "PBC Evidentiary Package Final Inspection"
-      },
-      "ms-004": {
-        "title": "Draft Audit Opinion & Management Letter"
-      }
-    },
-    "auditRequests": {
-      "req-2026-001": {
-        "title": "Signed October & November Bank Reconciliation Statements",
-        "description": "Provide signed bank reconciliations for all NGN and USD operating accounts, together with stamped bank statements.",
-        "rejectionReason": "Zenith Bank operating account page 3 is missing and October unpresented cheque schedule does not tie to GL 1010.",
-        "reviewNotes": "Please upload complete stamped statement and updated tie-out."
-      },
-      "req-2026-002": {
-        "title": "Trial Balance & General Ledger Extract (Jan to Nov 2026)",
-        "description": "Export full unadjusted trial balance and detailed general ledger transactions in Excel/CSV format.",
-        "reviewNotes": "Submitted for Lead Auditor completeness check."
-      },
-      "req-2026-003": {
-        "title": "Trade Receivables Ageing Schedule & Bad Debt Provision",
-        "description": "Provide customer ageing buckets (0-30, 31-60, 61-90, 90+ days) and IFRS 9 expected credit loss workings."
-      },
-      "req-2026-004": {
-        "title": "PAYE, VAT & WHT Remittance Receipts (NRS / FIRS)",
-        "description": "Upload official FIRS/LIRS tax remittance receipts and monthly payroll schedules.",
-        "reviewNotes": "All 10 months verified against tax control ledger."
-      },
-      "req-2026-005": {
-        "title": "Top 20 Revenue Contracts & Waybill Cut-Off Samples",
-        "description": "Provide executed customer agreements and signed delivery waybills for September/October cut-off."
-      },
-      "req-2026-006": {
-        "title": "Supplier Payables & Accruals Cut-Off Listing",
-        "description": "Provide post-period vendor invoices and accrued expenses schedule.",
-        "reviewNotes": "Please clarify accrual reversal journal JV-2026-114."
-      }
-    },
-    "requestComments": {
-      "cmt-001": {
-        "content": "Rejected because page 3 of the Zenith Bank statement is missing and the unpresented cheque total differs by ₦145,000."
-      },
-      "cmt-002": {
-        "content": "Noted: treasury is retrieving the stamped page 3 from the bank and we will re-upload today."
-      }
-    },
-    "reviews": {
-      "rev-2026-001": {
-        "title": "Signed October & November Bank Reconciliation Statements",
-        "description": "Bank reconciliation pack and stamped Zenith Bank statements.",
-        "rejectionReason": "Zenith Bank operating account page 3 is missing and October unpresented cheque schedule does not tie to GL 1010."
-      },
-      "rev-2026-002": {
-        "title": "Trial Balance & General Ledger Extract (Jan to Nov 2026)",
-        "description": "Full unadjusted trial balance and GL detail."
-      },
-      "rev-2026-003": {
-        "title": "Top 20 Revenue Contracts & Waybill Cut-Off Samples",
-        "description": "Customer contracts and signed delivery waybills."
-      },
-      "rev-2026-004": {
-        "title": "PAYE, VAT & WHT Remittance Receipts (NRS / FIRS)",
-        "description": "Official statutory tax remittance evidence."
-      }
-    },
-    "reviewFeedback": {
-      "fb-001": {
-        "comment": "Please attach the missing bank statement page and updated cheque listing."
-      },
-      "fb-002": {
-        "comment": "Verified against FIRS TaxPro-Max receipts and GL tax control accounts."
-      }
-    },
-    "documents": {
-      "doc-001": {
-        "rejectionReason": "Missing page 3 of Zenith Bank stamped statement and FX tie-out.",
-        "comment": "Re-uploading complete stamped PDF shortly."
-      },
-      "doc-002": {
-        "comment": "Unadjusted TB as at 30 Nov 2026."
-      }
-    },
-    "checklists": {
-      "chk-weekly-2026-w48": {
-        "title": "Weekly Financial Controls & Reconciliation",
-        "periodLabel": "Week 48 (23 Nov to 29 Nov 2026)"
-      },
-      "chk-month-end-2026-11": {
-        "title": "Month-End Close Checklist",
-        "periodLabel": "November 2026"
-      },
-      "chk-pre-audit-2026": {
-        "title": "Pre-Audit Readiness Checklist",
-        "periodLabel": "FY2026 Statutory Audit Runway"
-      }
-    },
-    "checklistItems": {
-      "wk-item-1": {
-        "title": "Reconcile main NGN operating bank account & petty cash float",
-        "description": "Match daily bank inflows/outflows against cashbook and clear unallocated deposits."
-      },
-      "wk-item-2": {
-        "title": "Match vendor GRNs against approved supplier invoices",
-        "description": "Verify three-way match (PO, GRN, Invoice) before weekly payment run."
-      },
-      "wk-item-3": {
-        "title": "Post weekly customer collections & clear suspense receipts",
-        "description": "Allocate customer transfer receipts and clear aged suspense balances.",
-        "notes": "Awaiting narration from customer treasury desk for two inflows."
-      },
-      "wk-item-4": {
-        "title": "Verify payroll journal provisions & statutory deductions",
-        "description": "Cross-check PAYE, pension, and NHF deductions against payroll register."
-      },
-      "me-item-1": {
-        "title": "Complete all bank & cash control account reconciliations",
-        "description": "Reconcile NGN and USD bank accounts and attach signed reconciliation packs.",
-        "rejectionReason": "FX revaluation difference of ₦82,400 on USD Domiciliary account is unexplained."
-      },
-      "me-item-2": {
-        "title": "Post monthly depreciation, amortisation & prepayment schedules",
-        "description": "Run monthly depreciation journal and tie NBV to fixed schedule."
-      },
-      "me-item-3": {
-        "title": "Compute and remit monthly PAYE & Pension statutory filings",
-        "description": "Verify PAYE schedule and prepare remittance before the 10th statutory deadline."
-      },
-      "me-item-4": {
-        "title": "Reconcile intercompany balances & accrued expenses",
-        "description": "Confirm zero uneliminated intercompany variances across subsidiaries."
-      },
-      "me-item-5": {
-        "title": "Prepare monthly VAT & WHT return schedules",
-        "description": "Reconcile output/input VAT and WHT credit notes before filing."
-      },
-      "pa-item-1": {
-        "title": "Compile unadjusted Trial Balance & Chart of Accounts mapping",
-        "description": "Ensure all GL accounts map cleanly to IFRS financial statement line items."
-      },
-      "pa-item-2": {
-        "title": "Assemble bank confirmation letters & year-end cut-off schedule",
-        "description": "Prepare standard bank confirmation letters for all active financial institutions.",
-        "rejectionReason": "Missing authorised signatory mandate on Access Bank confirmation request."
-      },
-      "pa-item-3": {
-        "title": "Prepare customer & supplier balance confirmation listing",
-        "description": "Stratify top 25 debtors and creditors for external audit circularisation."
-      },
-      "pa-item-4": {
-        "title": "Review prior-year audit adjustments & management letter points",
-        "description": "Document closure status for all FY2025 management letter recommendations."
-      },
-      "pa-item-5": {
-        "title": "Organise tax clearance certificates & FIRS/NRS assessment history",
-        "description": "Compile CIT, EDT, VAT, and WHT assessment notices and receipts."
-      }
-    },
-    "notifications": {
-      "notif-001": {
-        "title": "Submission Rejected: Bank Reconciliation Statements",
-        "message": "PBC-2026-001 was rejected by Adebayo Ogunleye. Missing page 3 of Zenith Bank statement and GL 1010 tie-out."
-      },
-      "notif-002": {
-        "title": "Overdue Checklist Item: Month-End Bank Reconciliation",
-        "message": "November 2026 Month-End item #1 is overdue and flagged for correction."
-      },
-      "notif-003": {
-        "title": "Evidence Awaiting Audit Review",
-        "message": "Funke Adeyemi uploaded FY2026_Unadjusted_Trial_Balance.xlsx for PBC-2026-002."
-      },
-      "notif-004": {
-        "title": "Statutory PAYE Deadline Approaching",
-        "message": "November 2026 PAYE remittance schedule is awaiting supervisor sign-off before the 10th statutory deadline."
-      },
-      "notif-005": {
-        "title": "Tax Remittance Evidence Approved",
-        "message": "PBC-2026-004 (PAYE, VAT & WHT Remittance Receipts) was approved by Lead Auditor."
-      }
-    },
-    "auditTrail": {
-      "at-001": {
-        "description": "Approved and forwarded Nov2026_Depreciation_Prepayments.xlsx to Document Repository."
-      },
-      "at-002": {
-        "description": "Rejected PBC-2026-001 (Zenith_Bank_Rec_Oct_Nov_2026.pdf) due to missing page 3 and GL tie-out variance."
-      },
-      "at-003": {
-        "description": "Uploaded FY2026_Unadjusted_Trial_Balance.xlsx for PBC-2026-002."
-      },
-      "at-004": {
-        "description": "Approved PBC-2026-004 (PAYE, VAT & WHT Remittance Receipts)."
-      },
-      "at-005": {
-        "description": "Completed Pre-Audit item #1: Compile unadjusted Trial Balance & Chart of Accounts mapping."
-      },
-      "at-006": {
-        "description": "Created engagement FY2026 Statutory Financial Audit for Kano Agro-Allied Holdings Plc."
-      }
-    },
-    "conversations": {
-      "conv-eng-001": {
-        "title": "FY2026 Statutory Audit: Core Team Channel"
-      },
-      "conv-eng-002": {
-        "title": "Q3 Revenue Walkthrough & Cut-Off Channel"
-      },
-      "conv-priv-001": {
-        "title": "Adebayo Ogunleye & Tunde Bakare"
-      }
-    },
-    "messages": {
-      "msg-001": {
-        "content": "Good morning team. Please prioritise PBC-2026-001 (Bank Reconciliations) and PBC-2026-002 (Trial Balance) this week."
-      },
-      "msg-002": {
-        "content": "Note: PBC-2026-001 was flagged as Rejected because page 3 of the Zenith Bank statement was omitted."
-      },
-      "msg-003": {
-        "content": "Treasury has sent the stamped Zenith Bank page 3; uploading the updated reconciliation pack shortly."
-      },
-      "msg-201": {
-        "content": "Thank you for uploading the top 20 customer contracts. Sample testing begins tomorrow."
-      },
-      "msg-301": {
-        "content": "Can we review the November Month-End FX revaluation journal during Thursday check-in?"
-      }
-    },
-    "meetings": {
-      "mtg-001": {
-        "title": "Cash & Bank Reconciliation Walkthrough",
-        "agenda": "Review of October/November bank cut-off procedures and FX revaluation controls."
-      },
-      "mtg-002": {
-        "title": "Pre-Audit Readiness & PBC Exception Review",
-        "agenda": "Align on remaining open PBC items and rejected bank statement resubmission."
-      }
-    },
-    "recordings": {
-      "rec-001": {
-        "title": "Cash & Bank Reconciliation Walkthrough: Evidentiary Recording"
-      }
-    },
-    "categories": {
-      "cashEquivalents": "Cash & Equivalents",
-      "generalLedger": "General Ledger & Trial Balance",
-      "accountsReceivable": "Accounts Receivable",
-      "taxationStatutory": "Taxation & Statutory",
-      "revenueContracts": "Revenue & Contracts",
-      "accountsPayable": "Accounts Payable",
-      "fixedAssets": "Fixed Assets",
-      "payrollStatutory": "Payroll & Statutory",
-      "cashBank": "Cash & Bank",
-      "payables": "Payables",
-      "receivables": "Receivables",
-      "taxPayroll": "Tax & Payroll",
-      "accrualsAssets": "Accruals & Assets",
-      "financingIntercompany": "Financing & Intercompany",
-      "reviewLock": "Review & Lock"
-    },
-    "organizations": {
-      "auditFirm": "Audit Firm",
-      "corporateAccountingEntity": "Corporate Accounting Entity",
-      "corporateAccountingDepartment": "Corporate Accounting Department"
-    },
-    "demoUsers": {
-      "leadAuditor": "Lead Auditor",
-      "corporateAccountingLead": "Corporate Accounting Lead",
-      "auditEngagementManager": "Audit Engagement Manager",
-      "accountingEngagementManager": "Accounting Engagement Manager",
-      "systemAdministrator": "System Administrator"
-    }
+  "businessCategories": {
+    "cashEquivalents": "Cash & Equivalents",
+    "generalLedger": "General Ledger & Trial Balance",
+    "accountsReceivable": "Accounts Receivable",
+    "taxationStatutory": "Taxation & Statutory",
+    "revenueContracts": "Revenue & Contracts",
+    "accountsPayable": "Accounts Payable",
+    "fixedAssets": "Fixed Assets",
+    "payrollStatutory": "Payroll & Statutory",
+    "cashBank": "Cash & Bank",
+    "payables": "Payables",
+    "receivables": "Receivables",
+    "taxPayroll": "Tax & Payroll",
+    "accrualsAssets": "Accruals & Assets",
+    "financingIntercompany": "Financing & Intercompany",
+    "reviewLock": "Review & Lock"
   }
 }

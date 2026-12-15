@@ -13,7 +13,6 @@ import { useAuth } from '@/features/auth/hooks/useAuth'
 import { useEngagements } from '@/features/engagements/hooks/useEngagements'
 import type { EngagementStatus } from '@/features/engagements/types'
 import { getDeadlineInfo, formatDate } from '@/utils/dateUtils'
-import { localizeRecordText } from '@/i18n/localizeRecord'
 import './EngagementsPage.css'
 
 const ENGAGEMENTS_PAGE_SIZE = 6
@@ -217,7 +216,7 @@ export const EngagementsPage: React.FC = () => {
                   <div className="engagement-card-header">
                     <div>
                       <h3 className="engagement-card-title">
-                        {localizeRecordText(t, 'engagements', engagement.id, engagement.title)}
+                        {engagement.title}
                       </h3>
                       <p className="engagement-card-client">
                         <Building size={12} aria-hidden="true" />

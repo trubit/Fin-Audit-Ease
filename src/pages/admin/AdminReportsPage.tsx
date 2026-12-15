@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import {
   Download,
-  ShieldCheck,
   Search,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
@@ -10,14 +9,11 @@ import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSk
 import { useEngagements } from '@/features/engagements/hooks/useEngagements'
 import { useAuditRequests } from '@/features/auditRequests/hooks/useAuditRequests'
 import { useAuditTrail } from '@/features/auditTrail/hooks/useAuditTrail'
-import { useAuth } from '@/features/auth/hooks/useAuth'
 import { getDeadlineInfo } from '@/utils/dateUtils'
 import './AdminPages.css'
 
 export const AdminReportsPage: React.FC = () => {
   const { t } = useTranslation()
-  const { user: currentUser } = useAuth()
-
   const [activeReportTab, setActiveReportTab] = useState<'engagements' | 'requests' | 'organisations' | 'compliance'>('engagements')
   const [searchQuery, setSearchQuery] = useState('')
 
@@ -65,13 +61,6 @@ export const AdminReportsPage: React.FC = () => {
   // Organisations aggregate report
   const organisationsReport = useMemo(() => {
     const orgMap = new Map<string, { name: string; activeCount: number; completedCount: number }>()
-    if (currentUser?.organizationName) {
-      orgMap.set(currentUser.organizationName, {
-        name: currentUser.organizationName,
-        activeCount: 0,
-        completedCount: 0,
-      })
-    }
     engagements.forEach((e) => {
       if (e.clientOrganizationName) {
         const existing = orgMap.get(e.clientOrganizationName)
@@ -93,7 +82,7 @@ export const AdminReportsPage: React.FC = () => {
       }
     })
     return Array.from(orgMap.values())
-  }, [currentUser, engagements])
+  }, [engagements])
 
   // CSV Export for current tab
   const handleExportCSV = () => {
@@ -140,7 +129,7 @@ export const AdminReportsPage: React.FC = () => {
         `"${evt.actorName.replace(/"/g, '""')}"`,
         `"${evt.action}"`,
         `"${evt.resourceType || 'Platform'}"`,
-        'SHA-256 VERIFIED WORM',
+        evt.isVerified === true ? 'VERIFIED' : evt.isVerified === false ? 'FAILED' : 'UNVERIFIED',
       ])
     }
 
@@ -210,7 +199,7 @@ export const AdminReportsPage: React.FC = () => {
           className={`admin-btn ${activeReportTab === 'compliance' ? 'admin-btn-primary' : 'admin-btn-outline'}`}
           onClick={() => setActiveReportTab('compliance')}
         >
-          {t('admin.reports.tabCompliance', 'Compliance & WORM Ledger')}
+          {t('admin.auditTrail.title', 'Audit Trail')}
         </button>
       </div>
 
@@ -223,7 +212,7 @@ export const AdminReportsPage: React.FC = () => {
               {activeReportTab === 'engagements' && t('admin.reports.engagementsTitle', 'Statutory Engagements SLA & Turnaround')}
               {activeReportTab === 'requests' && t('admin.reports.requestsTitle', 'PBC Document Requests SLA Performance')}
               {activeReportTab === 'organisations' && t('admin.reports.organisationsTitle', 'Participating Organisations & Engagements')}
-              {activeReportTab === 'compliance' && t('admin.reports.complianceTitle', 'Statutory WORM Compliance Evidentiary Ledger')}
+              {activeReportTab === 'compliance' && t('admin.auditTrail.title', 'Audit Trail')}
             </h2>
             <div className="admin-search-box" style={{ maxWidth: '300px' }}>
               <Search size={16} aria-hidden="true" />
@@ -338,7 +327,7 @@ export const AdminReportsPage: React.FC = () => {
                     <th>{t('admin.auditTrail.tableActor', 'Actor')}</th>
                     <th>{t('admin.auditTrail.tableAction', 'Action')}</th>
                     <th>{t('admin.auditTrail.tableDetails', 'Target Scope')}</th>
-                    <th>{t('admin.auditTrail.tableVerification', 'Cryptographic Proof')}</th>
+                    <th>{t('common.status', 'Status')}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -349,14 +338,13 @@ export const AdminReportsPage: React.FC = () => {
                       <td>
                         <span className="admin-badge admin-badge-active">{evt.action}</span>
                       </td>
-                      <td>{evt.resourceType || 'Platform Governance'}</td>
+                      <td>{evt.resourceType || '—'}</td>
                       <td>
-                        <div style={{ display: 'flex', alignItems: 'center', gap: '4px' }}>
-                          <ShieldCheck size={14} style={{ color: 'var(--brand-green-800)' }} aria-hidden="true" />
-                          <span style={{ fontSize: '11px', color: 'var(--brand-green-800)', fontWeight: 700 }}>
-                            SHA-256 WORM
-                          </span>
-                        </div>
+                        {evt.isVerified === true
+                          ? t('admin.auditTrail.verified', 'Verified')
+                          : evt.isVerified === false
+                          ? t('admin.auditTrail.failed', 'Failed')
+                          : t('admin.auditTrail.unverified', 'Unverified')}
                       </td>
                     </tr>
                   ))}

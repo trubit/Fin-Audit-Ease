@@ -47,7 +47,7 @@ describe('Asset Verification Register — Finance Module', () => {
     expect(result.data?.[0].verificationStatus).toBe('VERIFIED')
   })
 
-  it('gracefully handles un-provisioned backend endpoint returning genuine empty state without fabricating fake assets', async () => {
+  it('propagates unavailable asset endpoint errors instead of reporting an empty register', async () => {
     const error404 = new AppApiError({
       code: 'NOT_FOUND',
       status: 404,
@@ -55,10 +55,7 @@ describe('Asset Verification Register — Finance Module', () => {
     })
     vi.mocked(apiClient.get).mockRejectedValueOnce(error404)
 
-    const result = await assetService.getAssets()
-    expect(result.success).toBe(true)
-    expect(result.data).toEqual([])
-    expect(result.message).toContain('awaiting backend deployment')
+    await expect(assetService.getAssets()).rejects.toBe(error404)
   })
 
   it('creates a new asset record when submitted by Accounting Team', async () => {

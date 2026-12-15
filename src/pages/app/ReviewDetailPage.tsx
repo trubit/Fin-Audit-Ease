@@ -9,7 +9,6 @@ import {
   XCircle,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { localizeRecordText } from '@/i18n/localizeRecord'
 import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs/Breadcrumbs'
 import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
@@ -168,12 +167,8 @@ export const ReviewDetailPage: React.FC = () => {
     </div>
   )
 
-  const localizedTitle = item
-    ? localizeRecordText(t, 'reviews', item.id, item.title)
-    : t('review.detailTitle', 'Review Item Details')
-  const localizedEngagement = item
-    ? localizeRecordText(t, 'engagements', item.engagementId, item.engagementName || item.engagementId)
-    : ''
+  const localizedTitle = item?.title || t('review.detailTitle', 'Review Item Details')
+  const localizedEngagement = item?.engagementName || item?.engagementId || ''
 
   return (
     <PageContainer

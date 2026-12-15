@@ -32,11 +32,10 @@
 
 .lang-switcher-chevron {
   color: var(--color-slate-400);
-  transition: transform var(--transition-fast);
 }
 
-.lang-switcher-chevron.is-open {
-  transform: rotate(180deg);
+.lang-switcher-trigger[aria-expanded='true'] .lang-switcher-chevron {
+  color: var(--color-slate-700);
 }
 
 .lang-switcher-dropdown {
@@ -53,6 +52,13 @@
   box-shadow: var(--shadow-lg);
   list-style: none;
   animation: lang-dropdown-fade 0.15s ease-out;
+}
+
+.lang-switcher--footer .lang-switcher-dropdown {
+  top: auto;
+  bottom: calc(100% + var(--spacing-1));
+  transform-origin: bottom right;
+  animation-name: lang-dropdown-fade-up;
 }
 
 .lang-switcher-option {
@@ -100,6 +106,17 @@
   from {
     opacity: 0;
     transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes lang-dropdown-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
   }
   to {
     opacity: 1;

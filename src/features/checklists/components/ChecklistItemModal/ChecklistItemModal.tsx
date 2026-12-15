@@ -19,7 +19,7 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { formatDate, formatDateTime } from '@/utils/dateUtils'
-import { localizeRecordText } from '@/i18n/localizeRecord'
+import { localizeCategory } from '@/i18n/localizeCategory'
 import {
   useCreateChecklistItem,
   useUpdateChecklistItem,
@@ -324,7 +324,7 @@ export const ChecklistItemModal: React.FC<ChecklistItemModalProps> = ({
               )}
               {item?.category && (
                 <span className="badge badge-neutral">
-                  {localizeRecordText(t, 'categories', item.category, item.category)}
+                  {localizeCategory(t, item.category)}
                 </span>
               )}
               {item?.isCarriedOver && (
@@ -342,7 +342,7 @@ export const ChecklistItemModal: React.FC<ChecklistItemModalProps> = ({
             <h3 id="modal-item-title" className="checklist-item-modal-title">
               {isCreateMode
                 ? t('checklists.addNewItem', 'Add Checklist Item')
-                : localizeRecordText(t, 'checklistItems', item.id, item.title)}
+                : item.title}
             </h3>
           </div>
           <button
@@ -404,7 +404,7 @@ export const ChecklistItemModal: React.FC<ChecklistItemModalProps> = ({
               </div>
               {item.rejectionReason && (
                 <p style={{ margin: 0 }}>
-                  {localizeRecordText(t, 'checklistItems', item.id, item.rejectionReason, 'rejectionReason')}
+                  {item.rejectionReason}
                 </p>
               )}
               {(item.rejectedByUserName || item.rejectedAt) && (
@@ -513,7 +513,7 @@ export const ChecklistItemModal: React.FC<ChecklistItemModalProps> = ({
           ) : (
             item?.description && (
               <p className="checklist-item-modal-desc">
-                {localizeRecordText(t, 'checklistItems', item.id, item.description || '', 'description')}
+                {item.description || ''}
               </p>
             )
           )}

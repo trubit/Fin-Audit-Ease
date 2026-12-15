@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react'
-import { Globe, Check, ChevronDown } from 'lucide-react'
+import { Globe, Check, ChevronDown, ChevronUp } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
 import type { SupportedLocale } from '@/config/app.config'
 import './LanguageSwitcher.css'
@@ -66,7 +66,11 @@ export const LanguageSwitcher: React.FC<LanguageSwitcherProps> = ({
         <Globe size={16} className="lang-switcher-globe" aria-hidden="true" />
         <span className="lang-switcher-current-name">{currentOption.nativeName}</span>
         <span className="lang-switcher-code-badge" aria-hidden="true">{currentLocale.toUpperCase()}</span>
-        <ChevronDown size={14} className={`lang-switcher-chevron ${isOpen ? 'is-open' : ''}`} aria-hidden="true" />
+        {isOpen ? (
+          <ChevronUp size={16} strokeWidth={2.5} className="lang-switcher-chevron" aria-hidden="true" />
+        ) : (
+          <ChevronDown size={16} className="lang-switcher-chevron" aria-hidden="true" />
+        )}
       </button>
 
       {isOpen && (

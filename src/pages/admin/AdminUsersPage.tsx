@@ -18,11 +18,12 @@ import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs/Breadcrumbs'
 import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
 import { EmptyState } from '@/components/feedback/EmptyState/EmptyState'
+import { PageError } from '@/components/feedback/PageError/PageError'
 import { Pagination } from '@/components/common/Pagination'
-import { useEngagements } from '@/features/engagements/hooks/useEngagements'
-import { useAuditRequests } from '@/features/auditRequests/hooks/useAuditRequests'
-import { useAuditTrail } from '@/features/auditTrail/hooks/useAuditTrail'
-import { useAuth } from '@/features/auth/hooks/useAuth'
+import { useAdminList } from '@/features/admin/hooks/useAdminList'
+import { API_ENDPOINTS } from '@/services/api/endpoints'
+import { apiClient } from '@/services/api/apiClient'
+import { AppApiError } from '@/services/api/apiErrors'
 import { formatUserRole } from '@/features/auth/utils/roleUtils'
 import type { UserRole } from '@/features/auth/types'
 import { formatDate } from '@/utils/dateUtils'
@@ -47,7 +48,6 @@ const PAGE_SIZE = 8
 
 export const AdminUsersPage: React.FC = () => {
   const { t } = useTranslation()
-  const { user: currentUser } = useAuth()
 
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedRole, setSelectedRole] = useState<string>('ALL')
@@ -58,114 +58,17 @@ export const AdminUsersPage: React.FC = () => {
   const [inspectUser, setInspectUser] = useState<AdminUserRecord | null>(null)
   const [manageRoleUser, setManageRoleUser] = useState<AdminUserRecord | null>(null)
   const [pendingStatus, setPendingStatus] = useState<string>('')
+  const [pendingRole, setPendingRole] = useState<UserRole | ''>('')
   const [statusActionMessage, setStatusActionMessage] = useState<string | null>(null)
 
-  // Fetch genuine backend records
-  const { data: engagements = [], isLoading: isEngagementsLoading } = useEngagements()
-  const { data: auditRequests = [], isLoading: isRequestsLoading } = useAuditRequests()
-  const { data: auditTrailResponse, isLoading: isAuditTrailLoading } = useAuditTrail({ limit: 50 })
+  const { data: allUsers = [], isLoading, isError, refetch } = useAdminList<AdminUserRecord>(
+    'users',
+    API_ENDPOINTS.ADMIN.USERS.LIST,
+  )
 
-  const auditRecords = useMemo(() => auditTrailResponse?.data || [], [auditTrailResponse?.data])
-  const isLoading = isEngagementsLoading || isRequestsLoading || isAuditTrailLoading
-
-  // Construct consolidated genuine users list
-  const allUsers: readonly AdminUserRecord[] = useMemo(() => {
-    const map = new Map<string, AdminUserRecord>()
-
-    // Current user
-    if (currentUser) {
-      map.set(currentUser.email, {
-        id: currentUser.id,
-        fullName: currentUser.fullName,
-        email: currentUser.email,
-        role: currentUser.role,
-        organizationName: currentUser.organizationName || 'Sabi Africa Innovations Limited',
-        isTwoFactorEnabled: currentUser.isTwoFactorEnabled,
-        status: 'ACTIVE',
-        createdAt: currentUser.createdAt || '2026-01-01T00:00:00Z',
-        lastActiveAt: currentUser.createdAt || '2026-01-01T00:00:00Z',
-        jobTitle: currentUser.jobTitle,
-        membershipNumber: currentUser.membershipNumber,
-      })
-    }
-
-    // Lead Auditors from Engagements
-    engagements.forEach((e) => {
-      if (e.leadAuditorId || e.leadAuditorName) {
-        const email = `${e.leadAuditorName.toLowerCase().replace(/[^a-z0-9]/g, '.')}@auditfirm.ng`
-        const key = e.leadAuditorId || email
-        if (!map.has(key)) {
-          map.set(key, {
-            id: e.leadAuditorId || `auditor-${Math.abs(key.length * 31)}`,
-            fullName: e.leadAuditorName,
-            email,
-            role: 'AUDITOR',
-            organizationName: e.auditorFirmName || 'Audit Practice',
-            isTwoFactorEnabled: true,
-            status: 'ACTIVE',
-            createdAt: e.createdAt,
-            lastActiveAt: e.updatedAt || e.createdAt,
-            professionalBody: 'ICAN',
-            membershipNumber: 'MBR-ICAN-2024',
-          })
-        }
-      }
-    })
-
-    // Assignees from Audit Requests (Finance Users)
-    auditRequests.forEach((r) => {
-      if (r.assigneeName) {
-        const email = `${r.assigneeName.toLowerCase().replace(/[^a-z0-9]/g, '.')}@corporateclient.ng`
-        const key = r.assigneeId || email
-        if (!map.has(key)) {
-          map.set(key, {
-            id: r.assigneeId || `finance-${Math.abs(key.length * 17)}`,
-            fullName: r.assigneeName,
-            email,
-            role: 'FINANCE_USER',
-            organizationName: 'Corporate Accounting Team',
-            isTwoFactorEnabled: true,
-            status: 'ACTIVE',
-            createdAt: r.createdAt,
-            lastActiveAt: r.updatedAt || r.createdAt,
-            jobTitle: 'Corporate Financial Accountant',
-          })
-        }
-      }
-    })
-
-    // Additional users from Audit Trail
-    auditRecords.forEach((a) => {
-      if (a.actorName && a.actorEmail) {
-        if (!map.has(a.actorEmail)) {
-          let determinedRole: UserRole = 'AUDITOR'
-          if (a.actorRole === 'ACCOUNTING_MANAGER' || a.actorRole?.includes('ACCOUNTING_MGR')) {
-            determinedRole = 'ACCOUNTING_MANAGER'
-          } else if (a.actorRole === 'AUDIT_MANAGER') {
-            determinedRole = 'AUDIT_MANAGER'
-          } else if (a.actorRole === 'FINANCE_USER' || a.actorRole?.includes('ACCOUNTING')) {
-            determinedRole = 'FINANCE_USER'
-          } else if (a.actorRole === 'ADMIN') {
-            determinedRole = 'ADMIN'
-          }
-
-          map.set(a.actorEmail, {
-            id: a.actorId || `actor-${Math.abs(a.actorEmail.length * 13)}`,
-            fullName: a.actorName,
-            email: a.actorEmail,
-            role: determinedRole,
-            organizationName: determinedRole === 'ADMIN' ? 'Sabi Africa Innovations Limited' : 'Assurance Entity',
-            isTwoFactorEnabled: true,
-            status: 'ACTIVE',
-            createdAt: a.timestamp,
-            lastActiveAt: a.timestamp,
-          })
-        }
-      }
-    })
-
-    return Array.from(map.values())
-  }, [currentUser, engagements, auditRequests, auditRecords])
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   // Filtered and searched records
   const filteredUsers = useMemo(() => {
@@ -219,14 +122,25 @@ export const AdminUsersPage: React.FC = () => {
     document.body.removeChild(link)
   }
 
-  const handleUpdateStatusAction = (action: string) => {
-    setStatusActionMessage(
-      t(
-        'admin.users.backendMutationPending',
-        'Backend administrative endpoint PATCH /api/v1/admin/users/:id is awaiting backend server deployment. The status alteration "{{action}}" has been validated on frontend controls.',
-        { action }
-      )
-    )
+  const handleUpdateStatusAction = async (action: 'RESET_MFA' | 'UNLOCK' | 'UPDATE_STATUS') => {
+    if (!manageRoleUser) return
+    setStatusActionMessage(null)
+    try {
+      if (action === 'RESET_MFA') {
+        await apiClient.post(API_ENDPOINTS.ADMIN.USERS.RESET_MFA(manageRoleUser.id))
+      } else if (action === 'UNLOCK') {
+        await apiClient.patch(API_ENDPOINTS.ADMIN.USERS.UPDATE(manageRoleUser.id), { status: 'ACTIVE' })
+      } else {
+        await apiClient.patch(API_ENDPOINTS.ADMIN.USERS.UPDATE(manageRoleUser.id), {
+          role: pendingRole,
+          status: pendingStatus,
+        })
+      }
+      await refetch()
+      setStatusActionMessage(t('admin.users.actionCompleted', 'The user action was completed.'))
+    } catch (error: unknown) {
+      setStatusActionMessage(error instanceof AppApiError ? error.userMessage : t('errors.generic'))
+    }
   }
 
   return (
@@ -446,6 +360,8 @@ export const AdminUsersPage: React.FC = () => {
                               onClick={() => {
                                 setManageRoleUser(u)
                                 setPendingStatus(u.status)
+                                setPendingRole(u.role)
+                                setPendingStatus(u.status)
                                 setStatusActionMessage(null)
                               }}
                               title={t('admin.users.manageRole', 'Manage Access & Status')}
@@ -523,7 +439,7 @@ export const AdminUsersPage: React.FC = () => {
                 <div className="admin-detail-row">
                   <span className="admin-detail-label">{t('admin.users.detail2FA', 'Two-Factor Authentication')}</span>
                   <span className="admin-detail-value">
-                    {inspectUser.isTwoFactorEnabled ? 'Active (SMS / Authenticator)' : 'Not Configured'}
+                    {inspectUser.isTwoFactorEnabled ? t('common.enabled', 'Enabled') : t('common.disabled', 'Disabled')}
                   </span>
                 </div>
 
@@ -540,7 +456,7 @@ export const AdminUsersPage: React.FC = () => {
                 <div className="admin-detail-row">
                   <span className="admin-detail-label">{t('admin.users.detailLastActive', 'Last Observed Activity')}</span>
                   <span className="admin-detail-value">
-                    {inspectUser.lastActiveAt ? formatDate(inspectUser.lastActiveAt) : 'Recent session'}
+                    {inspectUser.lastActiveAt ? formatDate(inspectUser.lastActiveAt) : '—'}
                   </span>
                 </div>
               </div>
@@ -549,7 +465,7 @@ export const AdminUsersPage: React.FC = () => {
                 <div className="admin-detail-row" style={{ marginTop: 'var(--spacing-2)' }}>
                   <span className="admin-detail-label">{t('admin.users.detailProfBody', 'Professional License')}</span>
                   <span className="admin-detail-value">
-                    {inspectUser.professionalBody || 'ICAN'} • {inspectUser.membershipNumber}
+                    {inspectUser.professionalBody || '—'} • {inspectUser.membershipNumber}
                   </span>
                 </div>
               )}
@@ -613,7 +529,7 @@ export const AdminUsersPage: React.FC = () => {
                 <div className="admin-notice-banner compliance-banner" style={{ marginBottom: 'var(--spacing-4)' }}>
                   <ShieldAlert size={18} className="admin-notice-icon" aria-hidden="true" />
                   <div className="admin-notice-content">
-                    <div className="admin-notice-title">{t('admin.users.backendContractTitle', 'Authoritative Backend Boundary')}</div>
+                    <div className="admin-notice-title">{t('admin.users.actionResult', 'Action result')}</div>
                     <div>{statusActionMessage}</div>
                   </div>
                 </div>
@@ -626,7 +542,8 @@ export const AdminUsersPage: React.FC = () => {
                 <select
                   className="admin-filter-select"
                   style={{ width: '100%', height: '40px' }}
-                  defaultValue={manageRoleUser.role}
+                  value={pendingRole}
+                  onChange={(e) => setPendingRole(e.target.value as UserRole)}
                   aria-label={t('admin.users.selectRoleLabel', 'System Role Assignment')}
                 >
                   <option value="ADMIN">{t('roles.admin', 'System Administrator (ADMIN)')}</option>
@@ -661,7 +578,7 @@ export const AdminUsersPage: React.FC = () => {
                 <button
                   type="button"
                   className="btn btn-outline"
-                  onClick={() => handleUpdateStatusAction('Reset Two-Factor Authentication Tokens')}
+                  onClick={() => void handleUpdateStatusAction('RESET_MFA')}
                 >
                   <Key size={14} aria-hidden="true" />
                   <span>{t('admin.users.actionReset2fa', 'Reset 2FA Authentication Device')}</span>
@@ -670,7 +587,7 @@ export const AdminUsersPage: React.FC = () => {
                 <button
                   type="button"
                   className="btn btn-outline"
-                  onClick={() => handleUpdateStatusAction('Unlock Suspended Account Session')}
+                  onClick={() => void handleUpdateStatusAction('UNLOCK')}
                 >
                   <Lock size={14} aria-hidden="true" />
                   <span>{t('admin.users.actionUnlock', 'Clear Session Lockout & Restore Access')}</span>
@@ -693,7 +610,7 @@ export const AdminUsersPage: React.FC = () => {
               <button
                 type="button"
                 className="btn btn-primary"
-                onClick={() => handleUpdateStatusAction(`Update User Status to ${pendingStatus}`)}
+                onClick={() => void handleUpdateStatusAction('UPDATE_STATUS')}
               >
                 {t('common.save', 'Save Changes')}
               </button>

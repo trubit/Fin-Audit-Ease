@@ -1,5 +1,5 @@
 import React from 'react'
-import { Calendar, ChevronRight, CornerDownRight, FileText, Tag, UserCheck, AlertCircle, CheckCircle2, Clock } from 'lucide-react'
+import { AlertCircle, CheckCircle2, ChevronRight, Clock, CornerDownRight } from 'lucide-react'
 import { useLanguage } from '@/hooks/useLanguage'
 import './RequestSection.css'
 
@@ -22,39 +22,8 @@ export const RequestSection: React.FC = () => {
           </p>
         </div>
 
-        {/* Request Visualization: Representative Structure + Exact Status Flow */}
+        {/* Request status flow */}
         <div className="landing-request-visual-grid">
-          {/* Left: Authentic Audit Request Structure Card */}
-          <div className="request-card-preview reveal-on-scroll reveal-delay-1">
-            <div className="request-card-top">
-              <div className="request-card-category">
-                <Tag size={12} aria-hidden="true" />
-                <span>{t('landing.request.sampleCategory')}</span>
-              </div>
-              <span className="request-card-priority-badge">{t('landing.request.samplePriority')}</span>
-            </div>
-
-            <h3 className="request-card-item-title">
-              {t('landing.request.sampleTitle')}
-            </h3>
-
-            <div className="request-card-meta-list">
-              <div className="meta-item">
-                <UserCheck size={14} className="meta-icon" aria-hidden="true" />
-                <span>{t('landing.request.sampleAssigned')}</span>
-              </div>
-              <div className="meta-item">
-                <Calendar size={14} className="meta-icon" aria-hidden="true" />
-                <span>{t('landing.request.sampleDeadline')}</span>
-              </div>
-              <div className="meta-item">
-                <FileText size={14} className="meta-icon" aria-hidden="true" />
-                <span>{t('landing.refTemplateAttached', 'Reference Schedule Template Attached')}</span>
-              </div>
-            </div>
-          </div>
-
-          {/* Right: Status Progression & Rejection Path Visual */}
           <div className="request-status-flow-box reveal-on-scroll reveal-delay-2">
             <h4 className="flow-box-heading">{t('landing.statusProgression', 'Status Progression')}</h4>
             

@@ -4,6 +4,8 @@ import { useAuth } from '@/features/auth/hooks/useAuth'
 import type { UserRole } from '@/features/auth/types'
 import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
 import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
+import { PageError } from '@/components/feedback/PageError/PageError'
+import { useTranslation } from 'react-i18next'
 
 export interface ProtectedRouteProps {
   readonly allowedRoles?: readonly UserRole[]
@@ -19,8 +21,9 @@ export interface ProtectedRouteProps {
  * Consumes the reactive authentication abstraction hook.
  */
 export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles }) => {
-  const { isAuthenticated, isLoading, user } = useAuth()
+  const { isAuthenticated, isLoading, status, user } = useAuth()
   const location = useLocation()
+  const { t } = useTranslation()
 
   // 1. Loading Authentication State
   if (isLoading) {
@@ -39,6 +42,10 @@ export const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ allowedRoles }) 
         </div>
       </PageContainer>
     )
+  }
+
+  if (status === 'error') {
+    return <PageError message={t('errors.generic')} onRetry={() => window.location.reload()} />
   }
 
   // 2. Unauthenticated State -> Redirect to Login with Return URL

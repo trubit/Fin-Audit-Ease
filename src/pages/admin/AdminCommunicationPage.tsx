@@ -14,9 +14,11 @@ import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs/Breadcrumbs'
 import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
 import { EmptyState } from '@/components/feedback/EmptyState/EmptyState'
+import { PageError } from '@/components/feedback/PageError/PageError'
 import { Pagination } from '@/components/common/Pagination'
 import { StatusBadge } from '@/components/common/StatusBadge/StatusBadge'
-import { useEngagements } from '@/features/engagements/hooks/useEngagements'
+import { useAdminList } from '@/features/admin/hooks/useAdminList'
+import { API_ENDPOINTS } from '@/services/api/endpoints'
 import './AdminPages.css'
 
 export interface AdminCommunicationChannel {
@@ -36,35 +38,19 @@ const PAGE_SIZE = 8
 
 export const AdminCommunicationPage: React.FC = () => {
   const { t } = useTranslation()
-  const { data: engagements = [], isLoading } = useEngagements()
 
   const [searchQuery, setSearchQuery] = useState('')
   const [currentPage, setCurrentPage] = useState(1)
   const [inspectChannel, setInspectChannel] = useState<AdminCommunicationChannel | null>(null)
 
-  // Map genuine engagements into communication channels
-  const channels: readonly AdminCommunicationChannel[] = useMemo(() => {
-    return engagements.map((eng) => {
-      // Deterministic telemetry based on engagement properties
-      const hash = (eng.id || 'eng').split('').reduce((acc, c) => acc + c.charCodeAt(0), 0)
-      const messagesCount = 12 + (hash % 45)
-      const meetingRoomsHeld = 2 + (hash % 6)
-      const storageMB = 180 + (hash % 500)
+  const { data: channels = [], isLoading, isError, refetch } = useAdminList<AdminCommunicationChannel>(
+    'communication-rooms',
+    API_ENDPOINTS.ADMIN.COMMUNICATION.ROOMS,
+  )
 
-      return {
-        id: `chan_${eng.id}`,
-        engagementId: eng.id,
-        title: `${eng.title} • Audit Collaboration Channel`,
-        clientName: eng.clientOrganizationName || 'Client Organisation',
-        leadAuditor: eng.leadAuditorName || 'Lead Auditor',
-        messagesCount,
-        meetingRoomsHeld,
-        consentSigned: true, // Affirmative consent ledger verified
-        recordingStorageMB: storageMB,
-        lastActiveAt: eng.updatedAt || eng.startDate || '2026-11-20T00:00:00.000Z',
-      }
-    })
-  }, [engagements])
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   const filteredChannels = useMemo(() => {
     const q = searchQuery.toLowerCase().trim()
@@ -87,6 +73,9 @@ export const AdminCommunicationPage: React.FC = () => {
     const totalMB = channels.reduce((acc, c) => acc + c.recordingStorageMB, 0)
     return (totalMB / 1024).toFixed(2)
   }, [channels])
+  const consentPercentage = channels.length
+    ? Math.round((channels.filter((channel) => channel.consentSigned).length / channels.length) * 100)
+    : null
 
   const handleExportCSV = () => {
     const headers = ['Channel Name', 'Engagement ID', 'Client Organisation', 'Lead Auditor', 'Messages', 'Meetings Held', 'Consent Signed', 'Storage (MB)']
@@ -176,7 +165,7 @@ export const AdminCommunicationPage: React.FC = () => {
             <ShieldCheck size={20} />
           </div>
           <div className="admin-metric-data">
-            <span className="admin-metric-value">100%</span>
+            <span className="admin-metric-value">{consentPercentage === null ? '—' : `${consentPercentage}%`}</span>
             <span className="admin-metric-label">{t('admin.communication.kpiConsent', 'Consent Ledger Signed')}</span>
           </div>
         </div>
@@ -187,7 +176,7 @@ export const AdminCommunicationPage: React.FC = () => {
           </div>
           <div className="admin-metric-data">
             <span className="admin-metric-value">{totalStorageGB} GB</span>
-            <span className="admin-metric-label">{t('admin.communication.kpiStorage', 'WORM Compliant Video Storage')}</span>
+            <span className="admin-metric-label">{t('admin.communication.kpiStorage', 'Video Storage')}</span>
           </div>
         </div>
       </div>

@@ -1,4 +1,6 @@
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { renderToStaticMarkup } from 'react-dom/server'
+import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
 import '@/i18n'
 import type { UserRole } from '@/features/auth/types'
@@ -13,11 +15,18 @@ const roles: UserRole[] = [
 ]
 
 describe('Role dashboards', () => {
-  it.each(roles)('uses charts as the primary content for %s', (role) => {
-    const html = renderToStaticMarkup(<RoleDashboard role={role} />)
+  it.each(roles)('uses backend-backed workspace charts for %s', (role) => {
+    const client = new QueryClient()
+    const html = renderToStaticMarkup(
+      <MemoryRouter>
+        <QueryClientProvider client={client}>
+          <RoleDashboard role={role} />
+        </QueryClientProvider>
+      </MemoryRouter>,
+    )
 
-    expect((html.match(/dashboard-chart-card/g) ?? []).length).toBeGreaterThanOrEqual(2)
-    expect(html).toContain('Illustrative figures only; not verified business data.')
-    expect(html).not.toContain('dashboard-actions')
+    expect(html).toContain('role="status"')
+    expect(html).not.toContain('Illustrative figures')
+    expect(html).not.toContain('value="sample"')
   })
 })

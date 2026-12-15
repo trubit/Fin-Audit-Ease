@@ -7,18 +7,12 @@ import {
   CalendarCheck,
   FileCheck,
   FileText,
-  FolderLock,
-  Loader2,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useToast } from '@/components/feedback/Toast'
-import { documentService } from '@/features/documents/services/documentService'
-import { useAuth } from '@/features/auth/hooks/useAuth'
-import { formatUserRole } from '@/features/auth/utils/roleUtils'
 import './ForwardFlowModal.css'
 
 export type ForwardSourceStage = 'WEEKLY' | 'MONTH_END' | 'PRE_AUDIT' | 'DOCUMENT'
-export type ForwardTargetStage = 'MONTH_END' | 'PRE_AUDIT' | 'AUDIT_REQUEST' | 'DOCUMENT_REPOSITORY'
+export type ForwardTargetStage = 'MONTH_END' | 'PRE_AUDIT' | 'AUDIT_REQUEST'
 
 export interface ForwardFlowModalProps {
   readonly isOpen: boolean
@@ -26,9 +20,7 @@ export interface ForwardFlowModalProps {
   readonly itemTitle: string
   readonly itemCategory?: string
   readonly sourceStage: ForwardSourceStage
-  readonly documentId?: string
   readonly documentName?: string
-  readonly onForwardSuccess?: (targetStage: ForwardTargetStage, notes?: string) => void
 }
 
 export const ForwardFlowModal: React.FC<ForwardFlowModalProps> = ({
@@ -37,13 +29,9 @@ export const ForwardFlowModal: React.FC<ForwardFlowModalProps> = ({
   itemTitle,
   itemCategory,
   sourceStage,
-  documentId: _documentId,
   documentName,
-  onForwardSuccess,
 }) => {
   const { t } = useTranslation()
-  const { user } = useAuth()
-  const { showToast } = useToast()
   const navigate = useNavigate()
 
   // Default target stage depends on source
@@ -55,10 +43,7 @@ export const ForwardFlowModal: React.FC<ForwardFlowModalProps> = ({
       : 'AUDIT_REQUEST'
 
   const [targetStage, setTargetStage] = useState<ForwardTargetStage>(defaultTarget)
-  const [selectedPeriod, setSelectedPeriod] = useState<string>('2026-10')
   const [targetCategory, setTargetCategory] = useState<string>(itemCategory || 'Property, Plant & Equipment')
-  const [forwardNotes, setForwardNotes] = useState<string>('')
-  const [isSubmitting, setIsSubmitting] = useState<boolean>(false)
 
   if (!isOpen) return null
 
@@ -75,74 +60,20 @@ export const ForwardFlowModal: React.FC<ForwardFlowModalProps> = ({
     }
   }
 
-  const getTargetStageName = (tStage: ForwardTargetStage): string => {
-    switch (tStage) {
-      case 'DOCUMENT_REPOSITORY':
-        return t('documents.title', 'Document Repository')
-      case 'MONTH_END':
-        return t('pipeline.monthEndTitle', 'Month-End Close')
-      case 'PRE_AUDIT':
-        return t('pipeline.preAuditTitle', 'Pre-Audit Preparation')
-      case 'AUDIT_REQUEST':
-        return t('pipeline.auditRequestTitle', 'Audit Request')
-    }
-  }
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    setIsSubmitting(true)
+    onClose()
 
-    try {
-      // Simulate frontend processing & session recording
-      await new Promise((resolve) => setTimeout(resolve, 600))
-
-      if (targetStage === 'DOCUMENT_REPOSITORY') {
-        const forwarderName = user?.fullName
-          ? `${user.fullName} (${formatUserRole(user.role, t)})`
-          : t('checklists.supervisorRole', 'Accounting Supervisor')
-        documentService.forwardDocument({
-          title: itemTitle || documentName || t('checklists.verifiedSchedule', 'Verified Schedule'),
-          fileName: documentName,
-          classification: 'RECONCILIATION_SCHEDULE',
-          source: 'SUPERVISOR_APPROVAL',
-          approverOrForwarderName: forwarderName,
-          notes: forwardNotes || t('checklists.forwardedToRepoNote', 'Supervisor-approved schedule forwarded to central document repository.'),
-        })
-      }
-
-      const targetName = getTargetStageName(targetStage)
-
-      showToast({
-        type: 'success',
-        title: t('pipeline.forwardSuccessTitle', 'Successfully Forwarded'),
-        message: t('pipeline.forwardSuccessMsg', '{{title}} was forwarded to {{target}}.', {
-          title: itemTitle || documentName || 'Item',
-          target: targetName,
-        }),
-      })
-
-      if (onForwardSuccess) {
-        onForwardSuccess(targetStage, forwardNotes)
-      }
-
-      onClose()
-
-      // Optional smart navigation based on user action
-      if (targetStage === 'DOCUMENT_REPOSITORY') {
-        navigate('/documents')
-      } else if (targetStage === 'AUDIT_REQUEST') {
-        navigate(
-          `/audit-requests/create?fromPreAudit=true&title=${encodeURIComponent(
-            itemTitle
-          )}&category=${encodeURIComponent(targetCategory)}`
-        )
-      } else if (targetStage === 'MONTH_END') {
-        navigate('/month-end')
-      } else if (targetStage === 'PRE_AUDIT') {
-        navigate('/pre-audit')
-      }
-    } finally {
-      setIsSubmitting(false)
+    if (targetStage === 'AUDIT_REQUEST') {
+      navigate(
+        `/audit-requests/create?fromPreAudit=true&title=${encodeURIComponent(
+          itemTitle
+        )}&category=${encodeURIComponent(targetCategory)}`
+      )
+    } else if (targetStage === 'MONTH_END') {
+      navigate('/month-end')
+    } else {
+      navigate('/pre-audit')
     }
   }
 
@@ -177,7 +108,13 @@ export const ForwardFlowModal: React.FC<ForwardFlowModalProps> = ({
             </div>
             <ArrowRight size={16} className="forward-arrow-icon" />
             <div className="forward-indicator-pill target">
-              <span>{getTargetStageName(targetStage)}</span>
+              <span>
+                {targetStage === 'MONTH_END'
+                  ? t('pipeline.monthEndTitle', 'Month-End Close')
+                  : targetStage === 'PRE_AUDIT'
+                    ? t('pipeline.preAuditTitle', 'Pre-Audit Preparation')
+                    : t('pipeline.auditRequestTitle', 'Audit Request')}
+              </span>
             </div>
           </div>
 
@@ -203,14 +140,6 @@ export const ForwardFlowModal: React.FC<ForwardFlowModalProps> = ({
               {t('pipeline.targetStageLabel', 'Select Destination Stage')}
             </label>
             <div className="forward-stage-picker">
-              <button
-                type="button"
-                className={`forward-stage-opt ${targetStage === 'DOCUMENT_REPOSITORY' ? 'is-selected' : ''}`}
-                onClick={() => setTargetStage('DOCUMENT_REPOSITORY')}
-              >
-                <FolderLock size={16} />
-                <span>{t('documents.title', 'Document Repository')}</span>
-              </button>
               {sourceStage !== 'MONTH_END' && (
                 <button
                   type="button"
@@ -240,34 +169,7 @@ export const ForwardFlowModal: React.FC<ForwardFlowModalProps> = ({
                 <span>{t('auditRequests.title', 'Audit Request')}</span>
               </button>
             </div>
-            {targetStage === 'DOCUMENT_REPOSITORY' && (
-              <p style={{ fontSize: 'var(--font-size-xs)', color: 'var(--color-primary-700)', marginTop: 'var(--spacing-2)' }}>
-                {t(
-                  'pipeline.documentRepoForwardHint',
-                  'Directly forwards this supervisor-approved verification schedule into the central Document Repository for statutory audit verification.'
-                )}
-              </p>
-            )}
           </div>
-
-          {/* Contextual Options depending on Target Stage */}
-          {targetStage === 'MONTH_END' && (
-            <div className="forward-form-group">
-              <label htmlFor="forward-month-select" className="forward-form-label">
-                {t('pipeline.targetMonthLabel', 'Target Month-End Period')}
-              </label>
-              <select
-                id="forward-month-select"
-                className="forward-form-select"
-                value={selectedPeriod}
-                onChange={(e) => setSelectedPeriod(e.target.value)}
-              >
-                <option value="2026-10">{t('checklists.currentCloseMonth', 'October 2026 (Current Close)')}</option>
-                <option value="2026-11">{t('checklists.nextCloseMonth', 'November 2026')}</option>
-                <option value="2026-12">{t('checklists.yearEndCloseMonth', 'December 2026 (Year-End)')}</option>
-              </select>
-            </div>
-          )}
 
           {(targetStage === 'PRE_AUDIT' || targetStage === 'AUDIT_REQUEST') && (
             <div className="forward-form-group">
@@ -291,56 +193,21 @@ export const ForwardFlowModal: React.FC<ForwardFlowModalProps> = ({
             </div>
           )}
 
-          {/* Forwarding Transmittal Note */}
-          <div className="forward-form-group">
-            <label htmlFor="forward-notes-input" className="forward-form-label">
-              {t('pipeline.transmittalNoteLabel', 'Accounting Transmittal Note (Optional)')}
-            </label>
-            <textarea
-              id="forward-notes-input"
-              className="forward-form-textarea"
-              rows={3}
-              value={forwardNotes}
-              onChange={(e) => setForwardNotes(e.target.value)}
-              placeholder={t(
-                'pipeline.transmittalNotePlaceholder',
-                'e.g. Schedule verified per weekly check. Forwarded for month-end close review.'
-              )}
-            />
-          </div>
-
           {/* Actions */}
           <div className="forward-modal-footer">
             <button
               type="button"
               className="btn btn-outline btn-md"
               onClick={onClose}
-              disabled={isSubmitting}
             >
               <span>{t('common.cancel', 'Cancel')}</span>
             </button>
             <button
               type="submit"
               className="btn btn-primary btn-md"
-              disabled={isSubmitting}
             >
-              {isSubmitting ? (
-                <>
-                  <Loader2 size={16} className="spin-animation" />
-                  <span>{t('common.processing', 'Forwarding...')}</span>
-                </>
-              ) : (
-                <>
-                  <span>
-                    {targetStage === 'AUDIT_REQUEST'
-                      ? t('pipeline.forwardToRequestBtn', 'Forward to Audit Request')
-                      : targetStage === 'PRE_AUDIT'
-                      ? t('pipeline.forwardToPreAuditBtn', 'Forward to Pre-Audit')
-                      : t('pipeline.forwardToMonthEndBtn', 'Forward to Month-End')}
-                  </span>
-                  <ArrowRight size={16} />
-                </>
-              )}
+              <span>{t('common.continue', 'Continue')}</span>
+              <ArrowRight size={16} />
             </button>
           </div>
         </form>

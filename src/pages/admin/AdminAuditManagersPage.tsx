@@ -14,10 +14,11 @@ import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs/Breadcrumbs'
 import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
 import { EmptyState } from '@/components/feedback/EmptyState/EmptyState'
+import { PageError } from '@/components/feedback/PageError/PageError'
 import { Pagination } from '@/components/common/Pagination'
 import { StatusBadge } from '@/components/common/StatusBadge/StatusBadge'
-import { useEngagements } from '@/features/engagements/hooks/useEngagements'
-import { useAuth } from '@/features/auth/hooks/useAuth'
+import { useAdminList } from '@/features/admin/hooks/useAdminList'
+import { API_ENDPOINTS } from '@/services/api/endpoints'
 import type { Engagement } from '@/features/engagements/types'
 import './AdminPages.css'
 
@@ -40,78 +41,23 @@ const PAGE_SIZE = 8
 
 export const AdminAuditManagersPage: React.FC = () => {
   const { t } = useTranslation()
-  const { user: currentUser } = useAuth()
 
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedFirm, setSelectedFirm] = useState<string>('ALL')
   const [currentPage, setCurrentPage] = useState(1)
   const [inspectManager, setInspectManager] = useState<AdminAuditManagerRecord | null>(null)
 
-  const { data: engagements = [], isLoading } = useEngagements()
+  const { data: allManagers = [], isLoading, isError, refetch } = useAdminList<AdminAuditManagerRecord>(
+    'audit-managers',
+    API_ENDPOINTS.ADMIN.AUDIT_MANAGERS.LIST,
+  )
+  const verifiedPercentage = allManagers.length
+    ? Math.round((allManagers.filter((manager) => manager.status === 'VERIFIED').length / allManagers.length) * 100)
+    : null
 
-  // Consolidate genuine audit managers from engagements & auth
-  const allManagers: readonly AdminAuditManagerRecord[] = useMemo(() => {
-    const map = new Map<string, AdminAuditManagerRecord>()
-
-    // Current user if audit manager
-    if (currentUser && currentUser.role === 'AUDIT_MANAGER') {
-      map.set(currentUser.id, {
-        id: currentUser.id,
-        fullName: currentUser.fullName,
-        email: currentUser.email,
-        firmName: currentUser.organizationName || 'Sabi Audit Firm',
-        professionalBody: 'ICAN (Fellow)',
-        membershipNumber: currentUser.membershipNumber || 'FCA/2012/03841',
-        supervisedEngagementsCount: 0,
-        completedEngagementsCount: 0,
-        pendingSignOffCount: 0,
-        engagements: [],
-        status: 'VERIFIED',
-        verifiedAt: currentUser.createdAt,
-      })
-    }
-
-    // Lead Partners & Managers from engagements
-    engagements.forEach((eng) => {
-      const managerId = eng.leadAuditorId || eng.leadAuditorName
-      if (managerId) {
-        const existing = map.get(managerId)
-        const isCompleted = eng.status === 'COMPLETED'
-        const isPendingSignOff = eng.status === 'IN_REVIEW'
-
-        if (existing) {
-          map.set(managerId, {
-            ...existing,
-            supervisedEngagementsCount: existing.supervisedEngagementsCount + 1,
-            completedEngagementsCount: existing.completedEngagementsCount + (isCompleted ? 1 : 0),
-            pendingSignOffCount: existing.pendingSignOffCount + (isPendingSignOff ? 1 : 0),
-            engagements: [...existing.engagements, eng],
-          })
-        } else {
-          const firm = eng.clientOrganizationName
-            ? `${eng.leadAuditorName ? 'Audit Practice for ' : ''}${eng.clientOrganizationName} Engagements`
-            : 'Audit Practice'
-
-          map.set(managerId, {
-            id: managerId,
-            fullName: eng.leadAuditorName || 'Engagement Partner',
-            email: `${(eng.leadAuditorName || 'partner').toLowerCase().replace(/\s+/g, '.')}@auditfirm.ng`,
-            firmName: firm,
-            professionalBody: 'ICAN / ANAN',
-            membershipNumber: `PRA/MBR/${managerId.slice(0, 6).toUpperCase()}`,
-            supervisedEngagementsCount: 1,
-            completedEngagementsCount: isCompleted ? 1 : 0,
-            pendingSignOffCount: isPendingSignOff ? 1 : 0,
-            engagements: [eng],
-            status: 'VERIFIED',
-            verifiedAt: eng.startDate,
-          })
-        }
-      }
-    })
-
-    return Array.from(map.values())
-  }, [currentUser, engagements])
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   // Extract distinct firms for filter dropdown
   const firmOptions = useMemo(() => {
@@ -244,7 +190,7 @@ export const AdminAuditManagersPage: React.FC = () => {
             <ShieldCheck size={20} />
           </div>
           <div className="admin-metric-data">
-            <span className="admin-metric-value">100%</span>
+            <span className="admin-metric-value">{verifiedPercentage === null ? '—' : `${verifiedPercentage}%`}</span>
             <span className="admin-metric-label">{t('admin.auditManagers.kpiVerified', 'ICAN / ANAN Verified')}</span>
           </div>
         </div>

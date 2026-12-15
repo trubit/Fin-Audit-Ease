@@ -1,7 +1,6 @@
 import { apiClient } from '@/services/api/apiClient'
 import { API_ENDPOINTS } from '@/services/api/endpoints'
 import type { ApiResponse } from '@/types/api.types'
-import { AppApiError } from '@/services/api/apiErrors'
 import type {
   AssetRecord,
   AssetFilterParams,
@@ -14,22 +13,10 @@ import type {
 export const assetService = {
   /**
    * Fetch asset verification register records.
-   * If the backend endpoint has not yet been provisioned, returns an empty list
-   * so the interface can display a genuine empty state without fabricating fake records.
+   * Backend errors are propagated so the page can present its error state.
    */
   async getAssets(params?: AssetFilterParams): Promise<ApiResponse<AssetRecord[]>> {
-    try {
-      return await apiClient.get<AssetRecord[]>(API_ENDPOINTS.ASSETS.LIST, { params })
-    } catch (err: unknown) {
-      if (err instanceof AppApiError && (err.status === 404 || err.status === 501)) {
-        return {
-          success: true,
-          data: [],
-          message: 'Asset Verification Register endpoint awaiting backend deployment.',
-        }
-      }
-      throw err
-    }
+    return apiClient.get<AssetRecord[]>(API_ENDPOINTS.ASSETS.LIST, { params })
   },
 
   /**

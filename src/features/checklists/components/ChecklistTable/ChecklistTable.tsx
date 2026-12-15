@@ -20,13 +20,8 @@ import {
   Calendar,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { useAuth } from '@/features/auth/hooks/useAuth'
-import { formatUserRole } from '@/features/auth/utils/roleUtils'
-import { useToast } from '@/components/feedback/Toast'
-import { documentService } from '@/features/documents/services/documentService'
 import { Badge } from '@/components/common/Badge/Badge'
 import { formatDate, formatDateTime } from '@/utils/dateUtils'
-import { localizeRecordText } from '@/i18n/localizeRecord'
 import type { Checklist, ChecklistItem, ChecklistItemStatus } from '../../types'
 import { useUpdateChecklistItem } from '../../hooks/useChecklists'
 import { evaluateTaxDeadlineStatus } from '../../utils/taxDeadlineUtils'
@@ -49,8 +44,6 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
   onRefresh,
 }) => {
   const { t } = useTranslation()
-  const { user } = useAuth()
-  const { showToast } = useToast()
   const { mutate: updateItem, isPending } = useUpdateChecklistItem()
   const [updatingItemId, setUpdatingItemId] = useState<string | null>(null)
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL')
@@ -387,10 +380,10 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
         <div className="checklist-header-top">
           <div>
             <h2 className="checklist-title">
-              {localizeRecordText(t, 'checklists', checklist.id, checklist.title)}
+              {checklist.title}
             </h2>
             <span className="checklist-period-badge">
-              {t('checklists.period', 'Period')}: {localizeRecordText(t, 'checklists', checklist.id, checklist.periodLabel, 'periodLabel')}
+              {t('checklists.period', 'Period')}: {checklist.periodLabel}
             </span>
           </div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--spacing-2)', flexWrap: 'wrap' }}>
@@ -559,11 +552,11 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
                         )}
                         <div style={{ minWidth: 0, flex: 1 }}>
                           <p className="checklist-item-title">
-                            {localizeRecordText(t, 'checklistItems', item.id, item.title)}
+                            {item.title}
                           </p>
                           {item.description && (
                             <p className="checklist-item-desc">
-                              {localizeRecordText(t, 'checklistItems', item.id, item.description, 'description')}
+                              {item.description}
                             </p>
                           )}
                         </div>
@@ -623,7 +616,7 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
                           </div>
                           {item.rejectionReason && (
                             <p style={{ margin: '2px 0 0' }}>
-                              {localizeRecordText(t, 'checklistItems', item.id, item.rejectionReason, 'rejectionReason')}
+                              {item.rejectionReason}
                             </p>
                           )}
                           {(item.rejectedByUserName || item.rejectedAt) && (
@@ -856,37 +849,6 @@ export const ChecklistTable: React.FC<ChecklistTableProps> = ({
                               <span>{t('common.details', 'Details')}</span>
                             </button>
 
-                            {(item.status === 'REVIEWED' || item.status === 'COMPLETED') && (
-                              <button
-                                type="button"
-                                className="btn btn-outline btn-xs"
-                                onClick={() => {
-                                  const forwarderName = user?.fullName
-                                    ? `${user.fullName} (${formatUserRole(user.role, t)})`
-                                    : t('checklists.supervisorRole', 'Accounting Supervisor')
-                                  documentService.forwardDocument({
-                                    title: item.title,
-                                    classification: 'RECONCILIATION_SCHEDULE',
-                                    source: 'SUPERVISOR_APPROVAL',
-                                    approverOrForwarderName: forwarderName,
-                                    notes: item.notes || t('checklists.approvedScheduleNote', 'Supervisor-approved financial schedule.'),
-                                  })
-                                  showToast({
-                                    type: 'success',
-                                    title: t('pipeline.forwardSuccessTitle', 'Successfully Forwarded'),
-                                    message: t('pipeline.forwardSuccessMsg', '{{title}} was forwarded to Document Repository.', {
-                                      title: item.title,
-                                      target: t('documents.title', 'Document Repository'),
-                                    }),
-                                  })
-                                }}
-                                title={t('checklists.forwardToRepoTooltip', 'Forward supervisor-approved document to Document Repository')}
-                                style={{ display: 'inline-flex', alignItems: 'center', gap: '3px', color: 'var(--color-primary-700)', borderColor: 'var(--color-primary-300)' }}
-                              >
-                                <Send size={11} aria-hidden="true" />
-                                <span>{t('checklists.forwardToRepo', 'Forward')}</span>
-                              </button>
-                            )}
                           </>
                         )}
                       </div>

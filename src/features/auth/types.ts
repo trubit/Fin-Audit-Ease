@@ -24,9 +24,8 @@ export interface UserProfile {
 
 export interface AuthState {
   readonly user: UserProfile | null
-  readonly status: 'idle' | 'loading' | 'authenticated' | 'unauthenticated'
+  readonly status: 'idle' | 'loading' | 'authenticated' | 'unauthenticated' | 'error'
   readonly isAuthenticated: boolean
-  readonly authMode?: 'real' | 'development'
 }
 
 export interface LoginCredentials {

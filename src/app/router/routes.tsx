@@ -7,7 +7,6 @@ import { AppLayout } from '@/layouts/AppLayout'
 import { ProtectedRoute } from './ProtectedRoute'
 import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
 import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
-import { isDevAuthEnabled } from '@/features/dev-auth/utils/isDevAuthEnabled'
 
 // Route Loading Fallback
 const RouteSuspenseFallback = () => (
@@ -46,11 +45,6 @@ const TermsAndConditionsPage = lazy(() =>
 )
 const DocumentationPage = lazy(() =>
   import('@/pages/public/DocumentationPage').then((m) => ({ default: m.DocumentationPage }))
-)
-
-// Development Preview Login Page
-const DevLoginPage = lazy(() =>
-  import('@/features/dev-auth/pages/DevLoginPage').then((m) => ({ default: m.DevLoginPage }))
 )
 
 // Application Pages (Lazy Loaded)
@@ -185,26 +179,6 @@ export const appRoutes: RouteObject[] = [
       // Authentication & Onboarding Route Group (Self-Contained AuthLayout with Brand Badge & Security Footer)
       {
         children: [
-          ...(isDevAuthEnabled()
-            ? [
-                {
-                  path: '/dev-login',
-                  element: (
-                    <Suspense fallback={<RouteSuspenseFallback />}>
-                      <DevLoginPage />
-                    </Suspense>
-                  ),
-                },
-                {
-                  path: '/dev-auth',
-                  element: (
-                    <Suspense fallback={<RouteSuspenseFallback />}>
-                      <DevLoginPage />
-                    </Suspense>
-                  ),
-                },
-              ]
-            : []),
           {
             path: '/login',
             element: (

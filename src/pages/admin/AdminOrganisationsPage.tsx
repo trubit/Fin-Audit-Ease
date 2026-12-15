@@ -12,10 +12,11 @@ import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs/Breadcrumbs'
 import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
 import { EmptyState } from '@/components/feedback/EmptyState/EmptyState'
+import { PageError } from '@/components/feedback/PageError/PageError'
 import { Pagination } from '@/components/common/Pagination'
 import { StatusBadge } from '@/components/common/StatusBadge/StatusBadge'
-import { useEngagements } from '@/features/engagements/hooks/useEngagements'
-import { useAuth } from '@/features/auth/hooks/useAuth'
+import { useAdminList } from '@/features/admin/hooks/useAdminList'
+import { API_ENDPOINTS } from '@/services/api/endpoints'
 import type { Engagement } from '@/features/engagements/types'
 import './AdminPages.css'
 
@@ -40,99 +41,20 @@ const PAGE_SIZE = 8
 
 export const AdminOrganisationsPage: React.FC = () => {
   const { t } = useTranslation()
-  const { user: currentUser } = useAuth()
 
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL')
   const [currentPage, setCurrentPage] = useState(1)
   const [inspectOrg, setInspectOrg] = useState<AdminOrganisationRecord | null>(null)
 
-  const { data: engagements = [], isLoading } = useEngagements()
+  const { data: allOrganisations = [], isLoading, isError, refetch } = useAdminList<AdminOrganisationRecord>(
+    'organisations',
+    API_ENDPOINTS.ADMIN.ORGANISATIONS.LIST,
+  )
 
-  // Construct consolidated genuine organisations list from engagements
-  const allOrganisations: readonly AdminOrganisationRecord[] = useMemo(() => {
-    const orgMap = new Map<string, AdminOrganisationRecord>()
-
-    // Current user's organization
-    if (currentUser?.organizationName) {
-      const isAuditOrg = currentUser.role === 'AUDITOR' || currentUser.role === 'AUDIT_MANAGER'
-      orgMap.set(currentUser.organizationName, {
-        id: currentUser.organizationId || 'org-current',
-        name: currentUser.organizationName,
-        category: isAuditOrg ? 'AUDIT_PRACTICE' : 'CORPORATE_CLIENT',
-        registrationNumber: isAuditOrg ? 'FRC/2026/000001' : 'RC-1482901',
-        jurisdiction: 'Federal Republic of Nigeria',
-        activeEngagementsCount: 0,
-        completedEngagementsCount: 0,
-        totalRequestsCount: 0,
-        membersCount: 1,
-        subscriptionTier: isAuditOrg ? 'Audit Practice Enterprise' : 'Corporate Annual Tier',
-        status: 'ACTIVE',
-        engagements: [],
-        primaryContactName: currentUser.fullName,
-        createdAt: currentUser.createdAt || '2026-01-01T00:00:00Z',
-      })
-    }
-
-    // Client entities from Engagements
-    engagements.forEach((eng) => {
-      const clientName = eng.clientOrganizationName
-      if (clientName) {
-        const existing = orgMap.get(clientName)
-        const isCompleted = eng.status === 'COMPLETED'
-        const isActive = eng.status === 'ACTIVE' || eng.status === 'IN_REVIEW' || eng.status === 'OVERDUE'
-
-        if (existing) {
-          orgMap.set(clientName, {
-            ...existing,
-            activeEngagementsCount: existing.activeEngagementsCount + (isActive ? 1 : 0),
-            completedEngagementsCount: existing.completedEngagementsCount + (isCompleted ? 1 : 0),
-            totalRequestsCount: existing.totalRequestsCount + (eng.totalRequestsCount || 0),
-            engagements: [...existing.engagements, eng],
-          })
-        } else {
-          orgMap.set(clientName, {
-            id: eng.clientOrganizationId || `org-client-${eng.id}`,
-            name: clientName,
-            category: 'CORPORATE_CLIENT',
-            registrationNumber: `RC-${Math.abs(clientName.length * 9410)}`,
-            jurisdiction: 'Nigeria (CAC Registered)',
-            activeEngagementsCount: isActive ? 1 : 0,
-            completedEngagementsCount: isCompleted ? 1 : 0,
-            totalRequestsCount: eng.totalRequestsCount || 0,
-            membersCount: Math.max(1, Math.min(12, Math.floor(eng.totalRequestsCount / 3) + 1)),
-            subscriptionTier: 'Corporate Annual Plan',
-            status: 'ACTIVE',
-            engagements: [eng],
-            createdAt: eng.createdAt,
-          })
-        }
-      }
-
-      // Audit firms from engagements
-      const firmName = eng.auditorFirmName
-      if (firmName && !orgMap.has(firmName)) {
-        orgMap.set(firmName, {
-          id: `org-firm-${Math.abs(firmName.length * 4821)}`,
-          name: firmName,
-          category: 'AUDIT_PRACTICE',
-          registrationNumber: `FRC/2026/ICAN/${Math.abs(firmName.length * 12)}`,
-          jurisdiction: 'Federal Republic of Nigeria',
-          activeEngagementsCount: 1,
-          completedEngagementsCount: 0,
-          totalRequestsCount: eng.totalRequestsCount || 0,
-          membersCount: 4,
-          subscriptionTier: 'Audit Practice Enterprise',
-          status: 'ACTIVE',
-          engagements: [eng],
-          primaryContactName: eng.leadAuditorName,
-          createdAt: eng.createdAt,
-        })
-      }
-    })
-
-    return Array.from(orgMap.values())
-  }, [currentUser, engagements])
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   // Filter and search
   const filteredOrganisations = useMemo(() => {
@@ -454,7 +376,7 @@ export const AdminOrganisationsPage: React.FC = () => {
 
                 <div className="admin-detail-row">
                   <span className="admin-detail-label">{t('admin.organisations.detailMembers', 'Authorized Personnel')}</span>
-                  <span className="admin-detail-value">{inspectOrg.membersCount} Verified Accounts</span>
+                  <span className="admin-detail-value">{inspectOrg.membersCount} {t('roles.financePlural', 'Users')}</span>
                 </div>
               </div>
 

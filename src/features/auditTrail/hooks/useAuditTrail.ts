@@ -14,15 +14,13 @@ export const useAuditTrail = (
   options?: { enabled?: boolean }
 ) => {
   const { isAuthenticated } = useAuth()
-  const baseEnabled = params === undefined || Boolean(params?.engagementId)
   return useQuery({
     queryKey: auditTrailQueryKeys.list(params),
     queryFn: () => auditTrailService.getAuditTrail(params),
-    // Query is active when authenticated and (engagementId is specified or fetching overall authorized records)
     enabled:
       options?.enabled !== undefined
         ? options.enabled
-        : isAuthenticated && baseEnabled,
+        : isAuthenticated,
     staleTime: 60 * 1000,
   })
 }

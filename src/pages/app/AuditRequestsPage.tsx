@@ -13,7 +13,7 @@ import { useAuth } from '@/features/auth/hooks/useAuth'
 import { useAuditRequests } from '@/features/auditRequests/hooks/useAuditRequests'
 import type { AuditRequestStatus, AuditRequestPriority } from '@/features/auditRequests/types'
 import { getDeadlineInfo, formatDate } from '@/utils/dateUtils'
-import { localizeRecordText } from '@/i18n/localizeRecord'
+import { localizeCategory } from '@/i18n/localizeCategory'
 import './AuditRequestsPage.css'
 
 const AUDIT_REQUESTS_PAGE_SIZE = 8
@@ -319,8 +319,7 @@ export const AuditRequestsPage: React.FC = () => {
             {pagedRequests.map((req) => {
               const deadline = getDeadlineInfo(req.dueDate)
               const isOverdue = deadline.status === 'overdue' && req.status !== 'ACCEPTED'
-              const localizedTitle = localizeRecordText(t, 'auditRequests', req.id, req.title)
-              const localizedCategory = localizeRecordText(t, 'categories', req.category, req.category)
+              const localizedCategory = localizeCategory(t, req.category)
 
               return (
                 <article key={req.id} className="audit-request-item-card">
@@ -332,7 +331,7 @@ export const AuditRequestsPage: React.FC = () => {
                     </div>
                   </div>
 
-                  <h3 className="audit-request-card-title">{localizedTitle}</h3>
+                  <h3 className="audit-request-card-title">{req.title}</h3>
 
                   <div className="audit-request-card-meta">
                     <div className="audit-request-card-meta-item">

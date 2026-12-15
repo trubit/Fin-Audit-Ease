@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { useAuthStore } from '@/store/authStore'
 import { useSessionStore } from '@/store/sessionStore'
 import { authService } from '../services/authService'
+import { AppApiError } from '@/services/api/apiErrors'
 import type { UserProfile } from '../types'
 
 /**
@@ -20,11 +21,11 @@ export const useInitializeAuth = () => {
   const setAuthenticatedUser = useAuthStore((s) => s.setAuthenticatedUser)
   const setUnauthenticated = useAuthStore((s) => s.setUnauthenticated)
   const setLoading = useAuthStore((s) => s.setLoading)
+  const setAuthenticationError = useAuthStore((s) => s.setAuthenticationError)
 
   useEffect(() => {
-    // If already authenticated (e.g. dev preview session restored synchronously from sessionStorage)
+    // Login has already established the session during this application lifetime.
     if (useAuthStore.getState().isAuthenticated) {
-      setLoading(false)
       return
     }
 
@@ -52,9 +53,12 @@ export const useInitializeAuth = () => {
         } else {
           setUnauthenticated()
         }
-      } catch {
-        if (!abortController.signal.aborted) {
+      } catch (error: unknown) {
+        if (abortController.signal.aborted) return
+        if (error instanceof AppApiError && (error.status === 401 || error.code === 'UNAUTHORIZED')) {
           setUnauthenticated()
+        } else {
+          setAuthenticationError()
         }
       }
     }
@@ -64,5 +68,5 @@ export const useInitializeAuth = () => {
     return () => {
       abortController.abort()
     }
-  }, [setAuthenticatedUser, setUnauthenticated, setLoading])
+  }, [setAuthenticatedUser, setUnauthenticated, setLoading, setAuthenticationError])
 }

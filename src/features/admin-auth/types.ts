@@ -25,7 +25,6 @@ export interface AdminAuthState {
   readonly adminUser: AdminProfile | null
   readonly status: AdminAuthStatus
   readonly isAuthenticated: boolean
-  readonly authMode?: 'real' | 'development'
 }
 
 export interface AdminLoginCredentials {

@@ -50,7 +50,7 @@ describe('Communication Service — Audit Communication and Meeting Centre', () 
     expect(result.data?.[0].type).toBe('GROUP')
   })
 
-  it('gracefully handles un-provisioned backend conversations endpoint returning genuine empty state without fabricating fake chats', async () => {
+  it('propagates an unavailable conversations endpoint instead of claiming an empty result', async () => {
     const error404 = new AppApiError({
       code: 'NOT_FOUND',
       status: 404,
@@ -58,12 +58,10 @@ describe('Communication Service — Audit Communication and Meeting Centre', () 
     })
     vi.mocked(apiClient.get).mockRejectedValueOnce(error404)
 
-    const result = await communicationService.getConversations('eng-100')
-    expect(result.success).toBe(true)
-    expect(result.data).toEqual([])
+    await expect(communicationService.getConversations('eng-100')).rejects.toBe(error404)
   })
 
-  it('gracefully handles un-provisioned messages endpoint without inventing fake messages', async () => {
+  it('propagates an unavailable messages endpoint', async () => {
     const error501 = new AppApiError({
       code: 'SERVER_ERROR',
       status: 501,
@@ -71,9 +69,7 @@ describe('Communication Service — Audit Communication and Meeting Centre', () 
     })
     vi.mocked(apiClient.get).mockRejectedValueOnce(error501)
 
-    const result = await communicationService.getMessages('conv-001')
-    expect(result.success).toBe(true)
-    expect(result.data).toEqual([])
+    await expect(communicationService.getMessages('conv-001')).rejects.toBe(error501)
   })
 
   it('dispatches meeting scheduling payload to the meeting endpoint', async () => {
@@ -154,7 +150,7 @@ describe('Communication Service — Audit Communication and Meeting Centre', () 
     expect(result.success).toBe(true)
   })
 
-  it('inspects meeting provider readiness returning un-provisioned status when backend gateway is not deployed', async () => {
+  it('propagates provider status errors rather than inventing configuration state', async () => {
     const error404 = new AppApiError({
       code: 'NOT_FOUND',
       status: 404,
@@ -162,14 +158,10 @@ describe('Communication Service — Audit Communication and Meeting Centre', () 
     })
     vi.mocked(apiClient.get).mockRejectedValueOnce(error404)
 
-    const result = await communicationService.getProviderStatus()
-    expect(result.success).toBe(true)
-    expect(result.data?.isConfigured).toBe(false)
-    expect(result.data?.gatewayStatus).toBe('UNPROVISIONED')
-    expect(result.data?.serverRecordingPipeline).toBe(false)
+    await expect(communicationService.getProviderStatus()).rejects.toBe(error404)
   })
 
-  it('fetches recordings returning honest empty list when backend pipeline has delivered none', async () => {
+  it('propagates recording endpoint errors rather than reporting a false empty list', async () => {
     const error404 = new AppApiError({
       code: 'NOT_FOUND',
       status: 404,
@@ -177,9 +169,7 @@ describe('Communication Service — Audit Communication and Meeting Centre', () 
     })
     vi.mocked(apiClient.get).mockRejectedValueOnce(error404)
 
-    const result = await communicationService.getRecordings({ engagementId: 'eng-100' })
-    expect(result.success).toBe(true)
-    expect(result.data).toEqual([])
+    await expect(communicationService.getRecordings({ engagementId: 'eng-100' })).rejects.toBe(error404)
   })
 
   it('fails closed on 403 unauthorized error when sending a message instead of swallowing errors', async () => {

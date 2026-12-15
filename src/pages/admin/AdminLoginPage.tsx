@@ -1,14 +1,12 @@
 import React, { useState } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom'
-import { AlertTriangle, ShieldCheck, Loader2, ArrowLeft, KeyRound, ArrowRight } from 'lucide-react'
+import { AlertTriangle, ShieldCheck, Loader2, ArrowLeft, KeyRound } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { useAdminAuth } from '@/features/admin-auth/hooks/useAdminAuth'
 import { PasswordInput } from '@/features/auth/components/PasswordInput/PasswordInput'
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher/LanguageSwitcher'
 import { BrandHierarchyLockup } from '@/components/common/BrandHierarchyLockup/BrandHierarchyLockup'
 import { AppApiError } from '@/services/api/apiErrors'
-import { isDevAuthEnabled } from '@/features/dev-auth/utils/isDevAuthEnabled'
-import { devAuthService } from '@/features/dev-auth/services/devAuthService'
 import './AdminLoginPage.css'
 
 export const AdminLoginPage: React.FC = () => {
@@ -25,16 +23,6 @@ export const AdminLoginPage: React.FC = () => {
   const [errorMessage, setErrorMessage] = useState<string | null>(null)
 
   const returnPath = (location.state as { from?: { pathname?: string } })?.from?.pathname || '/admin/dashboard'
-
-  const handleDevLogin = () => {
-    devAuthService.loginAsDev('ADMIN')
-    navigate(returnPath, { replace: true })
-  }
-
-  const handleAutoFillDemo = () => {
-    setEmail('admin.platform@finauditease.ng')
-    setPassword('AdminSecurePassword2026!')
-  }
 
   const handleSubmitCredentials = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -56,6 +44,8 @@ export const AdminLoginPage: React.FC = () => {
         setTemporaryToken(response.temporaryToken)
       } else if (response.adminUser) {
         navigate(returnPath, { replace: true })
+      } else {
+        setErrorMessage(t('admin.auth.genericError', 'An unexpected error occurred during administrative authentication.'))
       }
     } catch (err: unknown) {
       if (err instanceof AppApiError) {
@@ -96,6 +86,8 @@ export const AdminLoginPage: React.FC = () => {
 
       if (response.adminUser) {
         navigate(returnPath, { replace: true })
+      } else {
+        setErrorMessage(t('admin.auth.invalid2FACode', 'Invalid or expired 6-digit authentication code.'))
       }
     } catch (err: unknown) {
       if (err instanceof AppApiError) {
@@ -169,37 +161,6 @@ export const AdminLoginPage: React.FC = () => {
             <div className="admin-login-error-alert" role="alert">
               <AlertTriangle size={16} aria-hidden="true" />
               <span>{errorMessage}</span>
-            </div>
-          )}
-
-          {/* Development Preview Mode Box */}
-          {isDevAuthEnabled() && !temporaryToken && (
-            <div className="admin-dev-preview-box">
-              <div className="admin-dev-preview-header">
-                <ShieldCheck size={18} className="admin-dev-preview-icon" aria-hidden="true" />
-                <span className="admin-dev-preview-title">{t('devAuth.bannerTitle', 'DEVELOPMENT PREVIEW MODE')}</span>
-              </div>
-              <p className="admin-dev-preview-desc">
-                {t('devAuth.adminPreviewDesc', 'Instant administrator preview access is enabled for frontend inspection. Bypass credentials and enter the console directly.')}
-              </p>
-              <div className="admin-dev-preview-actions">
-                <button
-                  type="button"
-                  className="admin-dev-preview-btn admin-dev-enter-btn"
-                  onClick={handleDevLogin}
-                >
-                  <ShieldCheck size={15} aria-hidden="true" />
-                  <span>{t('devAuth.enterAdmin', 'Enter Admin Platform')}</span>
-                  <ArrowRight size={14} aria-hidden="true" />
-                </button>
-                <button
-                  type="button"
-                  className="admin-dev-preview-btn admin-dev-autofill-btn"
-                  onClick={handleAutoFillDemo}
-                >
-                  <span>{t('devAuth.autoFillDemo', 'Auto-fill Demo Credentials')}</span>
-                </button>
-              </div>
             </div>
           )}
 

@@ -22,7 +22,6 @@ import {
   useSubmitChecklistForReview,
   useSignOffChecklist,
   ForwardFlowModal,
-  type ForwardTargetStage,
 } from '@/features/checklists'
 import { ChecklistTable } from '@/features/checklists/components/ChecklistTable/ChecklistTable'
 import './WeeklyChecklistPage.css'
@@ -143,10 +142,6 @@ export const WeeklyChecklistPage: React.FC = () => {
         },
       }
     )
-  }
-
-  const handleForwardSuccess = (_targetStage: ForwardTargetStage) => {
-    void refetch()
   }
 
   return (
@@ -362,7 +357,6 @@ export const WeeklyChecklistPage: React.FC = () => {
           itemTitle={checklist.title}
           itemCategory="Weekly Operational Postings"
           sourceStage="WEEKLY"
-          onForwardSuccess={handleForwardSuccess}
         />
       )}
     </PageContainer>

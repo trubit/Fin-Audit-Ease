@@ -17,7 +17,6 @@ import type { Conversation, ConversationType, AuditMeeting, MeetingRecording } f
 import type { Engagement, EngagementMember } from '@/features/engagements/types'
 import { formatUserRole } from '@/features/auth/utils/roleUtils'
 import { formatDate } from '@/utils/dateUtils'
-import { localizeRecordText } from '@/i18n/localizeRecord'
 import './ConversationList.css'
 
 export type SidebarFilter = 'ALL' | 'UNREAD' | 'MEETINGS' | 'GROUP' | 'PRIVATE'
@@ -187,7 +186,7 @@ export const ConversationList: React.FC<ConversationListProps> = ({
             <div className="teams-chat-bottom-row">
               <span className="teams-chat-preview">
                 {c.lastMessage
-                  ? localizeRecordText(t, 'messages', c.lastMessage.id, c.lastMessage.content, 'content')
+                  ? c.lastMessage.content
                   : hasProcessedRecording
                   ? t('communication.recordingReady', 'Recording is ready')
                   : isGroup
@@ -273,7 +272,7 @@ export const ConversationList: React.FC<ConversationListProps> = ({
           </div>
         )}
 
-        {/* Filter Pills (Teams-style: All, Unread, Meeting chats, Group, Private) */}
+        {/* Filter Pills (All, Unread, Meeting chats, Group Chat, People) */}
         <div className="teams-filter-pills" role="tablist" aria-label={t('communication.channelTypes')}>
           <button
             type="button"

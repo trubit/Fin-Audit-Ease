@@ -161,6 +161,9 @@ describe('Teams-Inspired Communication UI Suite', () => {
     expect(html).toContain('Chat')
     expect(html).toContain('Unread')
     expect(html).toContain('Meeting chats')
+    expect(html).toContain('Group Chat')
+    expect(html).toContain('People')
+    expect(html).not.toContain('Private 1-on-1')
     expect(html).toContain('Sabi Commerce Ltd • Engagement Team Channel')
   })
 

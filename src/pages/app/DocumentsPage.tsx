@@ -651,7 +651,6 @@ export const DocumentsPage: React.FC = () => {
           isOpen={forwardDoc !== null}
           onClose={() => setForwardDoc(null)}
           itemTitle={forwardDoc.originalFileName || forwardDoc.fileName}
-          documentId={forwardDoc.id}
           documentName={forwardDoc.originalFileName || forwardDoc.fileName}
           sourceStage="DOCUMENT"
         />

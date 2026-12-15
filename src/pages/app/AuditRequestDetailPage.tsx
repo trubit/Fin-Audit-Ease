@@ -16,7 +16,7 @@ import {
   Globe,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { localizeRecordText } from '@/i18n/localizeRecord'
+import { localizeCategory } from '@/i18n/localizeCategory'
 import { useLanguage } from '@/hooks/useLanguage'
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher/LanguageSwitcher'
 import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
@@ -176,17 +176,6 @@ export const AuditRequestDetailPage: React.FC = () => {
           ...(isApprove ? { reviewNotes: notes } : { rejectionReason: notes }),
         },
       })
-      if (isApprove) {
-        documentService.forwardDocument({
-          title: request.title,
-          fileName: `${request.referenceCode}_${request.category.replace(/[^a-zA-Z0-9_-]/g, '_')}_Evidence.pdf`,
-          classification: 'RECONCILIATION_SCHEDULE',
-          engagementId: request.engagementId,
-          source: 'AUDIT_APPROVAL',
-          approverOrForwarderName: user?.fullName || 'Lead Auditor',
-          notes: notes || 'Audit request approved and evidentiary requirements verified by auditor.',
-        })
-      }
       setModalAction(null)
       setActionSuccessMessage(
         isApprove
@@ -298,8 +287,8 @@ export const AuditRequestDetailPage: React.FC = () => {
 
   return (
     <PageContainer
-      title={localizeRecordText(t, 'auditRequests', request.id, request.title)}
-      subtitle={`${request.referenceCode} | ${localizeRecordText(t, 'categories', request.category, request.category)}`}
+      title={request.title}
+      subtitle={`${request.referenceCode} | ${localizeCategory(t, request.category)}`}
       actions={
         isAuditor && !isCompletedEngagement ? (
           <div style={{ display: 'flex', gap: 'var(--spacing-2)', flexWrap: 'wrap' }}>
@@ -748,35 +737,6 @@ export const AuditRequestDetailPage: React.FC = () => {
                       <span>{t('auditRequests.approveRequestBtn', 'Approve Request')}</span>
                     </button>
                   </>
-                )}
-                {request.status === 'ACCEPTED' && (
-                  <button
-                    type="button"
-                    className="btn btn-primary btn-md"
-                    onClick={() => {
-                      documentService.forwardDocument({
-                        title: request.title,
-                        fileName: `${request.referenceCode}_${request.category.replace(/[^a-zA-Z0-9_-]/g, '_')}_Evidence.pdf`,
-                        classification: 'RECONCILIATION_SCHEDULE',
-                        engagementId: request.engagementId,
-                        source: 'AUDIT_APPROVAL',
-                        approverOrForwarderName: user?.fullName || 'Lead Auditor',
-                        notes: request.reviewNotes || 'Approved by statutory auditor.',
-                      })
-                      showToast({
-                        type: 'success',
-                        title: t('pipeline.forwardSuccessTitle', 'Successfully Forwarded'),
-                        message: t('pipeline.forwardSuccessMsg', '{{title}} was forwarded to Document Repository.', {
-                          title: request.title,
-                          target: t('documents.title', 'Document Repository'),
-                        }),
-                      })
-                    }}
-                    style={{ display: 'inline-flex', alignItems: 'center', gap: 'var(--spacing-2)' }}
-                  >
-                    <FolderLock size={16} aria-hidden="true" />
-                    <span>{t('documents.forwardToRepo', 'Forward to Document Repository')}</span>
-                  </button>
                 )}
                 <Link to="/review" className="btn btn-outline btn-md">
                   <span>{t('auditRequests.goToReview', 'Go to Review Workspace')}</span>

@@ -1,35 +1,85 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import {
   Lock,
   CheckCircle2,
   Save,
 } from 'lucide-react'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 import { useTranslation } from 'react-i18next'
 import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs/Breadcrumbs'
 import { LanguageSwitcher } from '@/components/navigation/LanguageSwitcher/LanguageSwitcher'
+import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
+import { PageError } from '@/components/feedback/PageError/PageError'
+import { apiClient } from '@/services/api/apiClient'
+import { AppApiError } from '@/services/api/apiErrors'
+import { API_ENDPOINTS } from '@/services/api/endpoints'
 import { LANGUAGE_OPTIONS } from '@/i18n'
 import './AdminPages.css'
 
+interface AdminSettings {
+  readonly sessionTimeoutMinutes: number
+  readonly enforce2FA: boolean
+  readonly retentionYears: number
+  readonly emailNotifications: boolean
+  readonly statutoryEscalations: boolean
+  readonly platformName?: string
+  readonly operatingEntity?: string
+  readonly cryptographicAlgorithm?: string
+}
+
 export const AdminSettingsPage: React.FC = () => {
   const { t } = useTranslation()
+  const queryClient = useQueryClient()
 
   const [activeTab, setActiveTab] = useState<'general' | 'roles' | 'security' | 'languages' | 'notifications'>('general')
   const [saveSuccess, setSaveSuccess] = useState(false)
+  const [saveError, setSaveError] = useState<string | null>(null)
+  const [settingsDraft, setSettingsDraft] = useState<AdminSettings | null>(null)
 
-  // Settings form state
-  const [sessionTimeoutMinutes, setSessionTimeoutMinutes] = useState('15')
-  const [enforce2FA, setEnforce2FA] = useState(true)
-  const [retentionYears, setRetentionYears] = useState('7')
-  const [emailNotifications, setEmailNotifications] = useState(true)
-  const [statutoryEscalations, setStatutoryEscalations] = useState(true)
+  const { data: settings, isLoading, isError, refetch } = useQuery({
+    queryKey: ['admin', 'settings'],
+    queryFn: async () => {
+      const response = await apiClient.get<AdminSettings>(API_ENDPOINTS.ADMIN.SETTINGS.GET)
+      if (!response.data || typeof response.data !== 'object') {
+        throw new Error('Invalid settings response')
+      }
+      return response.data
+    },
+  })
+
+  useEffect(() => {
+    if (settings) setSettingsDraft(settings)
+  }, [settings])
+
+  const saveSettings = useMutation({
+    mutationFn: (updatedSettings: AdminSettings) =>
+      apiClient.put(API_ENDPOINTS.ADMIN.SETTINGS.UPDATE, updatedSettings),
+    onSuccess: async () => {
+      await queryClient.invalidateQueries({ queryKey: ['admin', 'settings'] })
+      setSaveSuccess(true)
+      setSaveError(null)
+      setTimeout(() => setSaveSuccess(false), 4000)
+    },
+    onError: (error: unknown) => {
+      setSaveError(error instanceof AppApiError ? error.userMessage : t('errors.generic'))
+      setSaveSuccess(false)
+    },
+  })
 
   const handleSaveSettings = (e: React.FormEvent) => {
     e.preventDefault()
-    setSaveSuccess(true)
-    setTimeout(() => {
-      setSaveSuccess(false)
-    }, 4000)
+    if (!settingsDraft) return
+    setSaveError(null)
+    saveSettings.mutate(settingsDraft)
+  }
+
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
+
+  if (isLoading || !settingsDraft) {
+    return <LoadingSkeleton height="24rem" />
   }
 
   return (
@@ -133,15 +183,11 @@ export const AdminSettingsPage: React.FC = () => {
           <CheckCircle2 size={18} className="admin-notice-icon" aria-hidden="true" />
           <div className="admin-notice-content">
             <div className="admin-notice-title">{t('admin.settings.saveSuccessTitle', 'Platform Governance Settings Saved')}</div>
-            <div>
-              {t(
-                'admin.settings.saveSuccessDesc',
-                'Updated governance preferences have been saved to local platform state and registered for next backend synchronization.'
-              )}
-            </div>
+            <div>{t('admin.settings.saveSuccessDesc', 'Updated governance preferences have been saved.')}</div>
           </div>
         </div>
       )}
+      {saveError && <p role="alert">{saveError}</p>}
 
       {/* TAB 1: GENERAL & IDENTITY */}
       {activeTab === 'general' && (
@@ -161,7 +207,7 @@ export const AdminSettingsPage: React.FC = () => {
               <input
                 type="text"
                 className="admin-search-input"
-                defaultValue="FinAuditEase"
+                value={settingsDraft.platformName || '—'}
                 readOnly
                 aria-label="Platform Name"
               />
@@ -174,7 +220,7 @@ export const AdminSettingsPage: React.FC = () => {
               <input
                 type="text"
                 className="admin-search-input"
-                defaultValue="Sabi Africa Innovations Limited"
+                value={settingsDraft.operatingEntity || '—'}
                 readOnly
                 aria-label="Operating Entity"
               />
@@ -187,8 +233,8 @@ export const AdminSettingsPage: React.FC = () => {
               <select
                 className="admin-filter-select"
                 style={{ width: '100%' }}
-                value={retentionYears}
-                onChange={(e) => setRetentionYears(e.target.value)}
+                value={String(settingsDraft.retentionYears)}
+                onChange={(e) => setSettingsDraft({ ...settingsDraft, retentionYears: Number(e.target.value) })}
                 aria-label="Statutory Evidence Retention Period"
               >
                 <option value="7">7 Years (Mandatory under statutory audit regulations)</option>
@@ -203,14 +249,14 @@ export const AdminSettingsPage: React.FC = () => {
               <input
                 type="text"
                 className="admin-search-input"
-                defaultValue="SHA-256 (WORM Tamper-Evident Ledger)"
+                value={settingsDraft.cryptographicAlgorithm || '—'}
                 readOnly
                 aria-label="Cryptographic Algorithm"
               />
             </div>
           </div>
 
-          <button type="submit" className="btn btn-primary">
+          <button type="submit" className="btn btn-primary" disabled={saveSettings.isPending}>
             <Save size={15} aria-hidden="true" />
             <span>{t('admin.settings.saveGeneralBtn', 'Save Platform Settings')}</span>
           </button>
@@ -305,11 +351,11 @@ export const AdminSettingsPage: React.FC = () => {
               <select
                 className="admin-filter-select"
                 style={{ width: '100%' }}
-                value={sessionTimeoutMinutes}
-                onChange={(e) => setSessionTimeoutMinutes(e.target.value)}
+                value={String(settingsDraft.sessionTimeoutMinutes)}
+                onChange={(e) => setSettingsDraft({ ...settingsDraft, sessionTimeoutMinutes: Number(e.target.value) })}
                 aria-label="Session Inactivity Timeout"
               >
-                <option value="15">15 Minutes (Enterprise Compliance Default)</option>
+                <option value="15">15 Minutes</option>
                 <option value="30">30 Minutes</option>
                 <option value="60">60 Minutes</option>
               </select>
@@ -319,8 +365,8 @@ export const AdminSettingsPage: React.FC = () => {
               <input
                 type="checkbox"
                 id="enforce2fa-cb"
-                checked={enforce2FA}
-                onChange={(e) => setEnforce2FA(e.target.checked)}
+                checked={settingsDraft.enforce2FA}
+                onChange={(e) => setSettingsDraft({ ...settingsDraft, enforce2FA: e.target.checked })}
                 style={{ marginTop: '3px' }}
               />
               <label htmlFor="enforce2fa-cb" style={{ fontSize: '13px', color: 'var(--brand-charcoal)', lineHeight: 1.4 }}>
@@ -332,7 +378,7 @@ export const AdminSettingsPage: React.FC = () => {
             </div>
           </div>
 
-          <button type="submit" className="btn btn-primary">
+          <button type="submit" className="btn btn-primary" disabled={saveSettings.isPending}>
             <Save size={15} aria-hidden="true" />
             <span>{t('admin.settings.saveSecurityBtn', 'Apply Security Policies')}</span>
           </button>
@@ -405,8 +451,8 @@ export const AdminSettingsPage: React.FC = () => {
               <input
                 type="checkbox"
                 id="emailnotif-cb"
-                checked={emailNotifications}
-                onChange={(e) => setEmailNotifications(e.target.checked)}
+                checked={settingsDraft.emailNotifications}
+                onChange={(e) => setSettingsDraft({ ...settingsDraft, emailNotifications: e.target.checked })}
                 style={{ marginTop: '3px' }}
               />
               <label htmlFor="emailnotif-cb" style={{ fontSize: '13px', color: 'var(--brand-charcoal)', lineHeight: 1.4 }}>
@@ -421,8 +467,8 @@ export const AdminSettingsPage: React.FC = () => {
               <input
                 type="checkbox"
                 id="statutory-cb"
-                checked={statutoryEscalations}
-                onChange={(e) => setStatutoryEscalations(e.target.checked)}
+                checked={settingsDraft.statutoryEscalations}
+                onChange={(e) => setSettingsDraft({ ...settingsDraft, statutoryEscalations: e.target.checked })}
                 style={{ marginTop: '3px' }}
               />
               <label htmlFor="statutory-cb" style={{ fontSize: '13px', color: 'var(--brand-charcoal)', lineHeight: 1.4 }}>
@@ -434,7 +480,7 @@ export const AdminSettingsPage: React.FC = () => {
             </div>
           </div>
 
-          <button type="submit" className="btn btn-primary">
+          <button type="submit" className="btn btn-primary" disabled={saveSettings.isPending}>
             <Save size={15} aria-hidden="true" />
             <span>{t('admin.settings.saveNotifBtn', 'Save Notification Preferences')}</span>
           </button>

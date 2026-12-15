@@ -4,7 +4,6 @@ import { envConfig } from '@/config/env.config'
 import { useSessionStore } from '@/store/sessionStore'
 import { useAuthStore } from '@/store/authStore'
 import { queryClient } from '@/lib/queryClient'
-import { isDevAuthEnabled } from '@/features/dev-auth/utils/isDevAuthEnabled'
 
 /**
  * 30-Minute Inactivity Session Hook.
@@ -38,15 +37,10 @@ export const useSessionTimeout = (isAuthenticated = false) => {
 
       if (timeRemaining <= 0) {
         // Session Expired: clear query cache, clear auth state, trigger expired notice, and route to login
-        const currentAuthMode = useAuthStore.getState().authMode
         queryClient.clear()
         useAuthStore.getState().setUnauthenticated()
         triggerSessionExpired()
-        if (isDevAuthEnabled() && currentAuthMode === 'development') {
-          navigate('/dev-login?session_expired=true', { replace: true })
-        } else {
-          navigate('/login?session_expired=true', { replace: true })
-        }
+        navigate('/login?session_expired=true', { replace: true })
       } else if (timeRemaining <= envConfig.sessionWarningMs) {
         // Warning threshold reached
         openWarningModal()

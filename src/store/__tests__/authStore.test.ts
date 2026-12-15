@@ -7,7 +7,7 @@ describe('Auth Store State Transitions', () => {
     useAuthStore.getState().setUnauthenticated()
   })
 
-  it('initializes in an unauthenticated state with null user', () => {
+  it('resets to an unauthenticated state with null user', () => {
     const state = useAuthStore.getState()
     expect(state.isAuthenticated).toBe(false)
     expect(state.user).toBeNull()

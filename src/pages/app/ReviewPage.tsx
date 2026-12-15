@@ -21,7 +21,6 @@ import { StatusBadge } from '@/components/common/StatusBadge/StatusBadge'
 import { AttentionCard } from '@/components/common/AttentionCard/AttentionCard'
 import { Pagination } from '@/components/common/Pagination'
 import { formatDate, getDeadlineInfo } from '@/utils/dateUtils'
-import { localizeRecordText } from '@/i18n/localizeRecord'
 import { useReviews } from '@/features/review'
 import type { ReviewStatus, ReviewItem } from '@/features/review'
 import './ReviewPage.css'
@@ -326,14 +325,6 @@ export const ReviewPage: React.FC = () => {
               const isOverdue = Boolean(
                 item.dueDate && deadlineInfo.status === 'overdue' && item.status !== 'APPROVED',
               )
-              const localizedTitle = localizeRecordText(t, 'reviews', item.id, item.title)
-              const localizedEngagement = localizeRecordText(
-                t,
-                'engagements',
-                item.engagementId,
-                item.engagementName || item.engagementId,
-              )
-
               return (
                 <article key={item.id} className="review-item-card">
                   <div className="review-card-header">
@@ -347,10 +338,10 @@ export const ReviewPage: React.FC = () => {
                   </div>
 
                   <div className="review-card-body">
-                    <h3 className="review-card-title">{localizedTitle}</h3>
+                    <h3 className="review-card-title">{item.title}</h3>
                     <div className="review-card-engagement">
                       <Building size={13} style={{ flexShrink: 0, color: 'var(--color-slate-400)' }} aria-hidden="true" />
-                      <span>{localizedEngagement}</span>
+                      <span>{item.engagementName || item.engagementId}</span>
                     </div>
                   </div>
 

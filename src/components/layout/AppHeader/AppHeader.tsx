@@ -133,7 +133,7 @@ export const AppHeader: React.FC<AppHeaderProps> = ({ isAppView = false }) => {
             aria-label={
               isAppView || isAuthenticated
                 ? `${t('navigation.dashboard')} | FinAuditEase`
-                : 'FinAuditEase | Powered by Sabi Africa Innovations Limited'
+                : `FinAuditEase | ${t('common.poweredBySabi', 'Powered by Sabi Africa Innovations Limited')}`
             }
             onClick={() => setPublicMenuOpen(false)}
           >

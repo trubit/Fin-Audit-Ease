@@ -1,5 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { apiClient } from '@/services/api/apiClient'
+import { AppApiError } from '@/services/api/apiErrors'
 import { documentService } from '../services/documentService'
 import { API_ENDPOINTS } from '@/services/api/endpoints'
 import { validateUploadFile, formatBytes } from '../utils/validation'
@@ -48,6 +49,17 @@ describe('Documents, Secure Uploads & Permanent Version History (Phase 7)', () =
       expect(result.data).toHaveLength(1)
       expect(result.data[0].fileName).toBe('bank_statement_q3.pdf')
       expect(result.data[0].version).toBe(1)
+    })
+
+    it('propagates document list errors instead of falling back to browser-stored records', async () => {
+      const error404 = new AppApiError({
+        code: 'NOT_FOUND',
+        status: 404,
+        userMessage: 'Document endpoint not found',
+      })
+      vi.mocked(apiClient.get).mockRejectedValueOnce(error404)
+
+      await expect(documentService.getDocuments()).rejects.toBe(error404)
     })
 
     it('fetches document details by ID using canonical endpoint', async () => {

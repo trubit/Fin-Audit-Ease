@@ -76,6 +76,11 @@
   max-width: 54rem;
 }
 
+.auth-card-container .brand-hierarchy-row {
+  justify-content: center;
+  gap: clamp(1.25rem, 5vw, 4rem);
+}
+
 .auth-card-header {
   margin-bottom: 1.75rem;
   text-align: center;

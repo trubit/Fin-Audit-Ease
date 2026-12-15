@@ -13,7 +13,6 @@ vi.mock('@/features/auth/hooks/useAuth', () => ({
     user: mockCurrentUser,
     isAuthenticated: !!mockCurrentUser,
     isLoading: false,
-    authMode: 'real',
     status: mockCurrentUser ? 'authenticated' : 'unauthenticated',
   }),
 }))

@@ -23,7 +23,6 @@ import { EmptyState } from '@/components/feedback/EmptyState/EmptyState'
 import { Badge } from '@/components/common/Badge/Badge'
 import { Pagination } from '@/components/common/Pagination'
 import { formatDate, formatDateTime, formatRelativeTime } from '@/utils/dateUtils'
-import { localizeRecordText } from '@/i18n/localizeRecord'
 import {
   useNotifications,
   useMarkAsRead,
@@ -357,7 +356,7 @@ export const NotificationsPage: React.FC = () => {
                       )}
                       {getSeverityBadge(item.severity)}
                       <h3 className="notification-title">
-                        {localizeRecordText(t, 'notifications', item.id, item.title)}
+                        {item.title}
                       </h3>
                       <span
                         className="notification-meta-time"
@@ -369,7 +368,7 @@ export const NotificationsPage: React.FC = () => {
                     </div>
 
                     <p className="notification-message">
-                      {localizeRecordText(t, 'notifications', item.id, item.message, 'message')}
+                      {item.message}
                     </p>
 
                     {/* Context Metadata Tags */}
@@ -378,11 +377,11 @@ export const NotificationsPage: React.FC = () => {
                         {item.engagementName && (
                           <span
                             className="notification-context-tag"
-                            title={localizeRecordText(t, 'engagements', item.engagementId, item.engagementName)}
+                            title={item.engagementName}
                           >
                             <Building size={11} aria-hidden="true" />
                             <span>
-                              {localizeRecordText(t, 'engagements', item.engagementId, item.engagementName)}
+                              {item.engagementName}
                             </span>
                           </span>
                         )}

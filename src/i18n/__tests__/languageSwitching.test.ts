@@ -65,6 +65,35 @@ describe('Language Switching & Persistence Regression Suite (Phase B & C)', () =
     expect(i18n.t('common.cancel')).toBe('Cancel')
   })
 
+  it('translates footer branding and copyright across all supported languages', () => {
+    const expectedPoweredBy: Record<SupportedLocale, string> = {
+      en: 'Powered by Sabi Africa Innovations Limited',
+      yo: 'Sabi Africa Innovations Limited',
+      ig: 'Sabi Africa Innovations Limited',
+      ha: 'Sabi Africa Innovations Limited',
+      pcm: 'Sabi Africa Innovations Limited',
+    }
+
+    const expectedCopyright: Record<SupportedLocale, string> = {
+      en: '© 2026 Sabi Africa Innovations Limited. FinAuditEase is powered by Sabi Africa Innovations Limited. All rights reserved.',
+      yo: '© 2026 Sabi Africa Innovations Limited. Gbogbo ẹ̀tọ́ ni a ti fi pamọ́.',
+      ig: '© 2026 Sabi Africa Innovations Limited. A na-echekwa ikike niile.',
+      ha: '© 2026 Sabi Africa Innovations Limited. An kiyaye duk haƙƙoƙi.',
+      pcm: '© 2026 Sabi Africa Innovations Limited. Dem dey protect every right.',
+    }
+
+    for (const locale of ['en', 'yo', 'ig', 'ha', 'pcm'] as const) {
+      setAppLanguage(locale)
+      expect(i18n.t('common.poweredBySabi')).toBe(expectedPoweredBy[locale])
+      const copyright = i18n.t('landing.footer.copyright', { year: 2026 })
+      expect(copyright).toBe(expectedCopyright[locale])
+      if (locale !== 'en') {
+        expect(copyright.toLowerCase()).not.toContain('all rights reserved')
+        expect(copyright.toLowerCase()).not.toContain('powered')
+      }
+    }
+  })
+
   it('persists selected language in localStorage and updates document.documentElement.lang', () => {
     const targetLocales: SupportedLocale[] = ['yo', 'ig', 'ha', 'pcm', 'en']
 

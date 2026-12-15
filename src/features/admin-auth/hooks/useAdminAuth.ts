@@ -15,7 +15,6 @@ export const useAdminAuth = () => {
   const adminUser = useAdminAuthStore((state) => state.adminUser)
   const status = useAdminAuthStore((state) => state.status)
   const isAuthenticated = useAdminAuthStore((state) => state.isAuthenticated)
-  const authMode = useAdminAuthStore((state) => state.authMode)
   const setAuthenticatedAdmin = useAdminAuthStore((state) => state.setAuthenticatedAdmin)
   const setUnauthenticatedAdmin = useAdminAuthStore((state) => state.setUnauthenticatedAdmin)
   const setAdminLoading = useAdminAuthStore((state) => state.setAdminLoading)
@@ -70,13 +69,13 @@ export const useAdminAuth = () => {
     adminUser,
     status,
     isAuthenticated,
-    authMode,
     isLoading: status === 'loading',
     login,
     verify2FA,
     logout,
     setAuthenticatedAdmin,
     setUnauthenticatedAdmin,
+    setAdminLoading,
   }
 }
 

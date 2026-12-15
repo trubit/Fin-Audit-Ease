@@ -21,7 +21,6 @@ import {
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 import { formatDateTime, formatDate } from '@/utils/dateUtils'
-import { localizeRecordText } from '@/i18n/localizeRecord'
 import type { AuditTrailRecord, AuditActionType } from '../../types'
 import './AuditTrailTimeline.css'
 
@@ -193,7 +192,7 @@ export const AuditTrailTimeline: React.FC<AuditTrailTimelineProps> = ({ records 
 
                         {record.description && (
                           <p className="audit-event-desc">
-                            {localizeRecordText(t, 'auditTrail', record.id, record.description, 'description')}
+                            {record.description}
                           </p>
                         )}
 

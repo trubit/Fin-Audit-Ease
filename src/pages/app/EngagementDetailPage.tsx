@@ -19,7 +19,6 @@ import {
   MessagesSquare,
 } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
-import { localizeRecordText } from '@/i18n/localizeRecord'
 import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs/Breadcrumbs'
 import { Badge } from '@/components/common/Badge/Badge'
@@ -630,7 +629,7 @@ export const EngagementDetailPage: React.FC = () => {
                         {req.referenceCode}
                       </td>
                       <td style={{ padding: 'var(--spacing-3) var(--spacing-4)', fontWeight: 500 }}>
-                        {localizeRecordText(t, 'auditRequests', req.id, req.title)}
+                        {req.title}
                       </td>
                       <td style={{ padding: 'var(--spacing-3) var(--spacing-4)' }}>
                         <StatusBadge status={req.priority} size="sm" />
@@ -697,7 +696,7 @@ export const EngagementDetailPage: React.FC = () => {
                           color: milestone.isCompleted ? 'var(--text-muted)' : 'inherit',
                         }}
                       >
-                        {localizeRecordText(t, 'milestones', milestone.id, milestone.title)}
+                        {milestone.title}
                       </span>
                     </div>
                     <span style={{ fontSize: 'var(--font-size-xs)', color: 'var(--text-muted)' }}>

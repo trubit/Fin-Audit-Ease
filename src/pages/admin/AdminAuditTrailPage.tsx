@@ -1,7 +1,6 @@
 import React, { useState, useMemo } from 'react'
 import {
   Search,
-  Lock,
   FileDown,
   RefreshCw,
   AlertCircle,
@@ -14,8 +13,8 @@ import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSk
 import { EmptyState } from '@/components/feedback/EmptyState/EmptyState'
 import { Pagination } from '@/components/common/Pagination'
 import { useAuditTrail, useExportAuditTrail, type AuditTrailFilterParams } from '@/features/auditTrail'
+import { formatUserRole } from '@/features/auth/utils/roleUtils'
 import { formatDate } from '@/utils/dateUtils'
-import { localizeRecordText } from '@/i18n/localizeRecord'
 import './AdminPages.css'
 
 const PAGE_SIZE = 10
@@ -146,25 +145,9 @@ export const AdminAuditTrailPage: React.FC = () => {
               <span>
                 {exportMutation.isPending
                   ? t('common.processing', 'Exporting...')
-                  : t('admin.auditTrail.exportPdfBtn', 'Export Certified Audit Trail (PDF)')}
+                  : t('admin.auditTrail.exportPdfBtn', 'Export Audit Trail (PDF)')}
               </span>
             </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Statutory Immutability Policy Banner */}
-      <div className="admin-notice-banner compliance-banner" role="region" aria-label="Immutability Policy">
-        <Lock size={20} className="admin-notice-icon" aria-hidden="true" />
-        <div className="admin-notice-content">
-          <div className="admin-notice-title">
-            {t('admin.auditTrail.immutabilityTitle', 'Statutory WORM (Write Once, Read Many) Evidentiary Standard')}
-          </div>
-          <div>
-            {t(
-              'admin.auditTrail.immutabilityDesc',
-              'Under Nigerian Financial Reporting Council and international audit assurance regulations, audit trail records are permanent and tamper-evident. Ordinary users, administrators, and database operators cannot delete, truncate, or alter audit logs. Each record carries cryptographic SHA-256 verification.'
-            )}
           </div>
         </div>
       </div>
@@ -272,7 +255,7 @@ export const AdminAuditTrailPage: React.FC = () => {
                   <th>{t('admin.auditTrail.tableActor', 'Actor & Role')}</th>
                   <th>{t('admin.auditTrail.tableAction', 'Action Type')}</th>
                   <th>{t('admin.auditTrail.tableDetails', 'Activity Description & Resource')}</th>
-                  <th>{t('admin.auditTrail.tableIntegrity', 'IP & Cryptographic Integrity')}</th>
+                  <th>{t('admin.auditTrail.tableIntegrity', 'IP & Verification')}</th>
                 </tr>
               </thead>
               <tbody>
@@ -298,7 +281,7 @@ export const AdminAuditTrailPage: React.FC = () => {
                         <div>
                           <span className="admin-cell-title">{record.actorName}</span>
                           <span className="admin-cell-subtitle">
-                            {record.actorRole || 'System'} {record.actorEmail ? `• ${record.actorEmail}` : ''}
+                            {record.actorRole ? formatUserRole(record.actorRole, t) : '—'} {record.actorEmail ? `• ${record.actorEmail}` : ''}
                           </span>
                         </div>
                       </td>
@@ -320,7 +303,7 @@ export const AdminAuditTrailPage: React.FC = () => {
                       <td>
                         <div>
                           <span style={{ fontSize: '13px', color: 'var(--slate)', display: 'block' }}>
-                            {record.description ? localizeRecordText(t, 'auditTrail', record.id, record.description, 'description') : record.action}
+                            {record.description || record.action}
                           </span>
                           {record.resourceType && (
                             <span style={{ fontSize: '11px', color: 'var(--muted)' }}>
@@ -333,12 +316,21 @@ export const AdminAuditTrailPage: React.FC = () => {
                       <td>
                         <div>
                           <span style={{ fontSize: '11px', color: 'var(--slate)', fontFamily: 'Manrope' }}>
-                            {record.ipAddress || '102.89.44.12'}
+                            {record.ipAddress || '—'}
                           </span>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '4px', marginTop: '2px' }}>
-                            <ShieldCheck size={12} style={{ color: 'var(--brand-green-800)' }} aria-hidden="true" />
-                            <span style={{ fontSize: '10px', color: 'var(--brand-green-800)', fontWeight: 700 }}>
-                              {record.hash ? record.hash.slice(0, 12) + '...' : 'SHA-256 Verified'}
+                            {record.isVerified === true ? (
+                              <ShieldCheck size={12} style={{ color: 'var(--brand-green-800)' }} aria-hidden="true" />
+                            ) : (
+                              <AlertCircle size={12} style={{ color: 'var(--muted)' }} aria-hidden="true" />
+                            )}
+                            <span style={{ fontSize: '10px', color: 'var(--slate)', fontWeight: 700 }}>
+                              {record.isVerified === true
+                                ? t('admin.auditTrail.verified', 'Verified')
+                                : record.isVerified === false
+                                ? t('admin.auditTrail.failed', 'Failed')
+                                : t('admin.auditTrail.unverified', 'Unverified')}
+                              {record.hash ? ` · ${record.hash.slice(0, 12)}...` : ''}
                             </span>
                           </div>
                         </div>

@@ -24,7 +24,6 @@ import { useUIStore } from '@/store/uiStore'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import { useAdminAuth } from '@/features/admin-auth/hooks/useAdminAuth'
 import { formatUserRole } from '@/features/auth/utils/roleUtils'
-import { localizeRecordText } from '@/i18n/localizeRecord'
 import './AdminSidebar.css'
 
 interface AdminNavItem {
@@ -210,9 +209,7 @@ export const AdminSidebar: React.FC = () => {
         <div className="admin-sidebar-content">
           {/* Admin Role Orientation Card */}
           {activeUser && (() => {
-            const localizedOrg = activeUser.organizationName
-              ? localizeRecordText(t, 'organizations', activeUser.organizationName, activeUser.organizationName)
-              : 'Sabi Africa Innovations Limited'
+            const localizedOrg = activeUser.organizationName || 'Sabi Africa Innovations Limited'
             return (
               <div
                 className="admin-sidebar-role-card"

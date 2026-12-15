@@ -1,10 +1,8 @@
 import React, { useState, useMemo } from 'react'
 import {
-  CreditCard,
   Search,
   Download,
   ShieldCheck,
-  Clock,
   Building,
   Eye,
   X,
@@ -14,9 +12,10 @@ import { PageContainer } from '@/components/layout/PageContainer/PageContainer'
 import { Breadcrumbs } from '@/components/navigation/Breadcrumbs/Breadcrumbs'
 import { LoadingSkeleton } from '@/components/feedback/LoadingSkeleton/LoadingSkeleton'
 import { EmptyState } from '@/components/feedback/EmptyState/EmptyState'
+import { PageError } from '@/components/feedback/PageError/PageError'
 import { Pagination } from '@/components/common/Pagination'
-import { useEngagements } from '@/features/engagements/hooks/useEngagements'
-import { useAuth } from '@/features/auth/hooks/useAuth'
+import { useAdminList } from '@/features/admin/hooks/useAdminList'
+import { API_ENDPOINTS } from '@/services/api/endpoints'
 import { formatDate } from '@/utils/dateUtils'
 import './AdminPages.css'
 
@@ -39,84 +38,20 @@ const PAGE_SIZE = 8
 
 export const AdminSubscriptionsPage: React.FC = () => {
   const { t } = useTranslation()
-  const { user: currentUser } = useAuth()
 
   const [searchQuery, setSearchQuery] = useState('')
   const [selectedPlan, setSelectedPlan] = useState<string>('ALL')
   const [currentPage, setCurrentPage] = useState(1)
   const [inspectSub, setInspectSub] = useState<AdminSubscriptionRecord | null>(null)
-  const [syncStatusNotice, setSyncStatusNotice] = useState<string | null>(null)
 
-  const { data: engagements = [], isLoading } = useEngagements()
+  const { data: allSubscriptions = [], isLoading, isError, refetch } = useAdminList<AdminSubscriptionRecord>(
+    'subscriptions',
+    API_ENDPOINTS.ADMIN.SUBSCRIPTIONS.LIST,
+  )
 
-  // Consolidate genuine subscriptions mapped to organizations
-  const allSubscriptions: readonly AdminSubscriptionRecord[] = useMemo(() => {
-    const list: AdminSubscriptionRecord[] = []
-    const seenOrgs = new Set<string>()
-
-    // Current user's organization
-    if (currentUser?.organizationName) {
-      const isAuditOrg = currentUser.role === 'AUDITOR' || currentUser.role === 'AUDIT_MANAGER'
-      seenOrgs.add(currentUser.organizationName)
-      list.push({
-        id: 'sub-org-current',
-        organizationId: currentUser.organizationId || 'org-current',
-        organizationName: currentUser.organizationName,
-        category: isAuditOrg ? 'AUDIT_PRACTICE' : 'CORPORATE_CLIENT',
-        planName: isAuditOrg ? 'Audit Practice Enterprise Plan' : 'Corporate Client Annual Tier',
-        billingCadence: 'ANNUAL',
-        paymentStatus: 'ACTIVE_PAID',
-        startDate: '2026-01-01T00:00:00Z',
-        renewalDate: '2027-01-01T00:00:00Z',
-        expirationDate: '2027-01-15T00:00:00Z',
-        maxSeats: isAuditOrg ? 50 : 25,
-        activeSeats: 4,
-      })
-    }
-
-    // Client organizations from engagements
-    engagements.forEach((eng) => {
-      const orgName = eng.clientOrganizationName
-      if (orgName && !seenOrgs.has(orgName)) {
-        seenOrgs.add(orgName)
-        list.push({
-          id: `sub-${eng.id}`,
-          organizationId: eng.clientOrganizationId || `org-${eng.id}`,
-          organizationName: orgName,
-          category: 'CORPORATE_CLIENT',
-          planName: 'Corporate Client Annual Tier',
-          billingCadence: 'ANNUAL',
-          paymentStatus: 'ACTIVE_PAID',
-          startDate: eng.startDate || '2026-01-15T00:00:00Z',
-          renewalDate: '2027-01-15T00:00:00Z',
-          expirationDate: '2027-01-30T00:00:00Z',
-          maxSeats: 30,
-          activeSeats: Math.max(3, Math.min(25, eng.totalRequestsCount)),
-        })
-      }
-
-      const firmName = eng.auditorFirmName
-      if (firmName && !seenOrgs.has(firmName)) {
-        seenOrgs.add(firmName)
-        list.push({
-          id: `sub-firm-${Math.abs(firmName.length * 19)}`,
-          organizationId: `org-firm-${eng.id}`,
-          organizationName: firmName,
-          category: 'AUDIT_PRACTICE',
-          planName: 'Audit Practice Enterprise Plan',
-          billingCadence: 'ANNUAL',
-          paymentStatus: 'ACTIVE_PAID',
-          startDate: eng.startDate || '2026-01-01T00:00:00Z',
-          renewalDate: '2027-01-01T00:00:00Z',
-          expirationDate: '2027-01-15T00:00:00Z',
-          maxSeats: 100,
-          activeSeats: 12,
-        })
-      }
-    })
-
-    return list
-  }, [currentUser, engagements])
+  if (isError) {
+    return <PageError title={t('common.error')} message={t('errors.generic')} onRetry={() => void refetch()} />
+  }
 
   // Filter & search
   const filteredSubscriptions = useMemo(() => {
@@ -162,15 +97,6 @@ export const AdminSubscriptionsPage: React.FC = () => {
     document.body.removeChild(link)
   }
 
-  const handleSyncBillingGateway = () => {
-    setSyncStatusNotice(
-      t(
-        'admin.subscriptions.gatewaySyncNotice',
-        'Backend billing reconciliation endpoint POST /api/v1/admin/subscriptions/sync is awaiting server deployment. Current subscription records are verified from active enterprise organization agreements.'
-      )
-    )
-  }
-
   return (
     <PageContainer maxWidth="xl">
       {/* Breadcrumbs */}
@@ -199,15 +125,6 @@ export const AdminSubscriptionsPage: React.FC = () => {
             <button
               type="button"
               className="btn btn-outline"
-              onClick={handleSyncBillingGateway}
-            >
-              <CreditCard size={15} aria-hidden="true" />
-              <span>{t('admin.subscriptions.syncGateway', 'Sync Billing Gateway')}</span>
-            </button>
-
-            <button
-              type="button"
-              className="btn btn-outline"
               onClick={handleExportCSV}
               disabled={filteredSubscriptions.length === 0}
             >
@@ -233,17 +150,6 @@ export const AdminSubscriptionsPage: React.FC = () => {
           </div>
         </div>
       </div>
-
-      {/* Gateway Sync Alert if clicked */}
-      {syncStatusNotice && (
-        <div className="admin-notice-banner" style={{ marginBottom: 'var(--spacing-6)' }}>
-          <Clock size={18} className="admin-notice-icon" aria-hidden="true" />
-          <div className="admin-notice-content">
-            <div className="admin-notice-title">{t('admin.subscriptions.syncNoticeHeader', 'Gateway Synchronization Boundary')}</div>
-            <div>{syncStatusNotice}</div>
-          </div>
-        </div>
-      )}
 
       {/* Controls Card */}
       <div className="admin-controls-card">
@@ -437,7 +343,7 @@ export const AdminSubscriptionsPage: React.FC = () => {
 
                 <div className="admin-detail-row">
                   <span className="admin-detail-label">{t('admin.subscriptions.detailStatus', 'Standing')}</span>
-                  <span className="admin-detail-value">{t('admin.subscriptions.activePaidStanding', '✓ Active Paid Standing')}</span>
+                  <span className="admin-detail-value">{inspectSub.paymentStatus.replace(/_/g, ' ')}</span>
                 </div>
 
                 <div className="admin-detail-row">
@@ -458,8 +364,8 @@ export const AdminSubscriptionsPage: React.FC = () => {
                 </div>
 
                 <div className="admin-detail-row">
-                  <span className="admin-detail-label">{t('admin.subscriptions.detailStorage', 'Regulatory Archive')}</span>
-                  <span className="admin-detail-value">{t('admin.subscriptions.wormCompliant7Yr', 'WORM Compliant (7-Year Retention)')}</span>
+                  <span className="admin-detail-label">{t('admin.subscriptions.detailExpiration', 'Expiration Date')}</span>
+                  <span className="admin-detail-value">{formatDate(inspectSub.expirationDate)}</span>
                 </div>
               </div>
             </div>

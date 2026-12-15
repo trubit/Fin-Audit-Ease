@@ -2,11 +2,6 @@ import React from 'react'
 import { Outlet } from 'react-router-dom'
 import { AdminHeader } from '@/components/layout/AdminHeader/AdminHeader'
 import { AdminSidebar } from '@/components/layout/AdminSidebar/AdminSidebar'
-import { DevRoleSwitcher } from '@/features/dev-auth/components/DevRoleSwitcher/DevRoleSwitcher'
-import { isDevAuthEnabled } from '@/features/dev-auth/utils/isDevAuthEnabled'
-import { DevMockBanner } from '@/mocks/components/DevMockBanner'
-import { isMockDataEnabled } from '@/mocks/mock-config'
-import { ErrorBoundary } from '@/components/feedback/ErrorBoundary/ErrorBoundary'
 import './AdminLayout.css'
 
 export const AdminLayout: React.FC = () => {
@@ -21,16 +16,6 @@ export const AdminLayout: React.FC = () => {
       }}
     >
       <AdminHeader />
-      {isMockDataEnabled() && (
-        <ErrorBoundary fallback={null}>
-          <DevMockBanner />
-        </ErrorBoundary>
-      )}
-      {isDevAuthEnabled() && (
-        <ErrorBoundary fallback={null}>
-          <DevRoleSwitcher />
-        </ErrorBoundary>
-      )}
       <div className="admin-layout-body" style={{ display: 'flex', flex: 1, minHeight: 'calc(100vh - 4.25rem)' }}>
         <AdminSidebar />
         <main
